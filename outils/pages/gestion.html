@@ -10,6 +10,49 @@
         <button class="btn" type="submit">Entrer</button>
         <p class="err" id="loginErr" role="alert" hidden></p>
       </form>
+      <details class="keygen panel" id="keygen" hidden>
+        <summary>🎰 Clés du casino <small>noms illisibles pour l'enclume</small></summary>
+        <div class="keygen-body">
+          <p class="muted">Chaque clé reçoit un nom unique, fait de signes étranges de la police de Minecraft. Renomme l'objet à l'enclume en collant ce nom. Le code de la clé se recalcule toujours à partir de son nom.</p>
+          <div class="keygen-controls">
+            <label for="kgLen">Longueur du nom : <b id="kgLenVal">30</b> caractères</label>
+            <input type="range" id="kgLen" min="8" max="50" value="30">
+            <button class="btn btn-accent" type="button" id="kgGen">Générer une clé</button>
+          </div>
+          <div class="kg-result" id="kgResult" hidden>
+            <div class="kg-row">
+              <span class="kg-label">Nom à coller dans l'enclume</span>
+              <div class="kg-name" id="kgName" dir="ltr"></div>
+              <p class="muted kg-meta" id="kgMeta"></p>
+              <button class="btn btn-sm" type="button" id="kgCopyName">Copier le nom</button>
+            </div>
+            <div class="kg-row">
+              <span class="kg-label">Code de la clé</span>
+              <div class="kg-code" id="kgCode"></div>
+              <button class="btn btn-sm" type="button" id="kgCopyCode">Copier le code</button>
+            </div>
+          </div>
+          <div class="kg-list" id="kgList" hidden>
+            <div class="kg-list-head">
+              <b id="kgCount"></b>
+              <span class="kg-actions">
+                <button class="btn btn-sm" type="button" id="kgDownload">Télécharger la liste (.txt)</button>
+                <button class="btn btn-sm" type="button" id="kgClear">Vider la liste</button>
+              </span>
+            </div>
+            <p class="muted ed-help">Rien n'est enregistré sur le site ni dans ce navigateur : télécharge la liste avant de quitter la page.</p>
+            <div class="panel-dark table-wrap"><table class="table">
+              <tr><th>Code</th><th>Nom</th><th></th></tr>
+              <tbody id="kgRows"></tbody>
+            </table></div>
+          </div>
+          <div class="kg-find">
+            <label for="kgFind">Retrouver le code d'une clé</label>
+            <input class="field" id="kgFind" type="text" autocomplete="off" spellcheck="false" placeholder="Colle ici le nom de la clé">
+            <p class="muted" id="kgFound" role="status"></p>
+          </div>
+        </div>
+      </details>
       <div id="dash" hidden></div>
       <div id="editor" hidden></div>
     </div>

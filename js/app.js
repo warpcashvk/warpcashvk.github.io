@@ -777,13 +777,113 @@ async function login(token, remember, auto) {
   tokenSet(token, remember);
   S.staff = true; $("#ghLogin").value = ""; loginError(""); showStaff();
 }
-function logout() { tokenSet(""); S.staff = false; E.draft = null; E.dirty = false; showStaff(); }
+function logout() { tokenSet(""); S.staff = false; E.draft = null; E.dirty = false; keyReset(); showStaff(); }
 function showStaff() {
   if (PAGE !== "gestion") return;
   const ok = staffUnlocked();
-  $("#lockForm").hidden = ok; $("#dash").hidden = !ok; $("#editor").hidden = !ok;
+  $("#lockForm").hidden = ok; $("#keygen").hidden = !ok; $("#dash").hidden = !ok; $("#editor").hidden = !ok;
   if (ok) { renderDash(); renderEditor(); } else setTimeout(() => $("#ghLogin").focus(), 50);
 }
+// ---------- Générateur de noms de clés (casino) ----------
+// Un nom = des signes de la police de base de Minecraft (atlas bitmap : étroits, toujours affichables, un seul
+// caractère Java chacun), tirés avec crypto.getRandomValues. Le code est une empreinte du nom : on le retrouve
+// toujours depuis le nom. Rien n'est envoyé ni gardé : la liste ne vit qu'en mémoire, le temps de la page.
+// Largeurs d'affichage en pixels (espacement compris) → liste de points de code en hexadécimal.
+const KEY_GLYPHS = {
+  2: "a6,1c0,1c3,456,16c1,1d09,23fd",
+  3: "26d,3b9,56c,16f5,a781",
+  4: "19a,1c1,234,268,26a,287-288,399,406,4c0,16a8,16ad-16ae,16b2,16bd,16bf,16c2,16c6,16ca,16cd,16d0,16d3,16d9-16da,2052,2225,22c6,23f4-23f5,23f8,25d8,2640,2669,266d-266e",
+  5: "138,236,25f,26c,29e,3ba,433,43a,53c,552,567,582,10ef,16a0,16a6-16a7,16a9-16ab,16b1,16b3-16b4,16b9,16c8,16d1-16d2,16d4-16d5,16db,16e9,16f4,1e9c-1e9d,1efd,2201,2321,258c,25cf,a75b",
+  6: "ac,d7-d8,de-df,f0,f7-f8,fe,186,18e-190,192,19b,19e-19f,1a7-1aa,1b2,1b7-1b9,1bb-1bf,1c2,1dd,1f7,21c-21d,220,224-225,23a-23c,23e,241-242,245-246,250-255,258-259,25b-25c,25e,261-262,264-267,26b,26e-271,274-275,278-27a,27c,27e-281,285,28a-28f,291-29a,29c-29d,29f,2a1-2a2,2ac,391-398,39a-3a1,3a3-3a9,3b1-3b8,3bb-3c2,3c4-3c8,3db,404-405,408,410-413,415,417-418,41a-423,425,427,42c-42d,42f-432,435-438,43b-448,44c-44d,44f,454-455,458,472-473,493,49b,4ae-4b1,4ba-4bb,4d8-4d9,4e8-4e9,500,531-532,535-538,53b,53e-541,543,545-54b,54d-551,553-556,560-562,565,568-569,56b,56e-571,573,575,577-57d,580-581,585-586,10a0,10a3-10a4,10a8-10a9,10ac,10b1-10b2,10b4-10ba,10bc-10bf,10c1-10c4,10c7,10cd,10d0-10d9,10db-10ee,10f0,10f2-10fa,10fd-10ff,15e1,15fa,1614,16a2-16a5,16ac,16af-16b0,16b6-16b8,16ba-16bc,16be,16c0,16c4-16c5,16c7,16c9,16cb,16ce-16cf,16d6-16d8,16dc-16de,16e1,16e3-16e6,16e8,16f1-16f2,16f6-16f8,1d00,1d04-1d05,1d07,1d0a-1d0b,1d0d,1d0f,1d18,1d1a-1d1c,1d20-1d22,1d77,1e9e-1e9f,1efc,1efe,2132,2141,2144,214b,2191,2193,2202-2204,2208-2209,220b-220c,2211,2227-2229,222b,222e,2260,2264-2265,2282-2287,22a2,22a4-22a5,22a8,22bb-22bd,22c3,23cf,23f6-23f7,23f9-23fa,2502,2510,2518,2524,2555,255b,2561,25a0-25a1,25b2-25b3,25bc-25bd,25c6-25c7,25cb,2630-2637,2639-263a,2642,2660-2667,266a,266f,26a1,26a5,2763,27d8,295d,2c66,2c6d,2c6f,2d00,2d03-2d05,2d07-2d0d,2d10-2d1c,2d1e-2d25,3012,3125,a726-a727,a730-a731,a75a,a779,a780,a7a9,a7af-a7b0",
+  7: "184-185,189,191,23d,243,247-24d,256-257,260,272-273,27b,284,286,29b,2a0,3c3,40a-40b,414,426,42a,434,449-44b,45a,462-463,474-475,492,497,49a,4a2-4a3,533-534,539-53a,53d,542,544,54c,563-564,566,56a,56d,572,574,576,57e,584,588,10ab,10af,10f1,16c3,16df,1d91,1eff,21f5,221a,221d,2248,2261-2262,23e9-23ea,23ef,25b6-25b7,25c0-25c1,26c4,2714,2718,274c,2c65,2d01-2d02,2d06,2d0e-2d0f,2d1d,a729,a7a8",
+  8: "a9,ae,181,221,235,244,24e-24f,25a,25d,277,289,3c9,402,409,416,424,428,42b,42e,44e,459,57f,583,10a1-10a2,10a5-10a7,10aa,10ad-10ae,10b0,10b3,10bb,10c0,10c5,10da,16e0,16e2,16ea,16f3,2117,2190,2192,21c4,2200,2205,221b-221c,221e,2254,2300,2302,2318,231a-231b,2320,23ed-23ee,23f3,23fb-23fc,2551,2556-2557,255c-255d,2562-2563,2591,25ce,2602-2606,2608,2614,2620,263b,266b-266c,2680-2685,2690-2691,2693-2694,2697,26e8,2702,2709,270e,2744,2764,29c8,2b50,2b58,2bea-2beb,2c71,a728,fffd",
+};
+const KEY_MIN = 8, KEY_MAX = 50;   // l'enclume accepte 50 caractères au plus
+const KEY_CODE_ALPHA = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";   // 32 signes, sans O/0 ni I/1
+const KEY = { chars: [], width: new Map(), list: [], cur: null, unsaved: false };
+for (const [w, spec] of Object.entries(KEY_GLYPHS)) {
+  for (const part of spec.split(",")) {
+    const [a, b = a] = part.split("-").map(h => parseInt(h, 16));
+    for (let cp = a; cp <= b; cp++) { const c = String.fromCodePoint(cp); KEY.chars.push(c); KEY.width.set(c, +w); }
+  }
+}
+function randBelow(n) {   // tirage uniforme, sans biais de modulo
+  const lim = Math.floor(2 ** 32 / n) * n, buf = new Uint32Array(1);
+  do crypto.getRandomValues(buf); while (buf[0] >= lim);
+  return buf[0] % n;
+}
+const keyName = len => Array.from({ length: len }, () => KEY.chars[randBelow(KEY.chars.length)]).join("");
+const keyWidth = name => [...name].reduce((a, c) => a + (KEY.width.get(c) || 0), 0);
+const keyIsOurs = name => name.length >= KEY_MIN && name.length <= KEY_MAX && [...name].every(c => KEY.width.has(c));
+async function keyCode(name) {
+  const h = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode("warpcash-cle:" + name)));
+  const code = Array.from({ length: 8 }, (_, i) => KEY_CODE_ALPHA[h[i] & 31]).join("");
+  return code.slice(0, 4) + "-" + code.slice(4);
+}
+function keyReset() { KEY.list = []; KEY.cur = null; KEY.unsaved = false; if (PAGE === "gestion") renderKeys(); }
+function renderKeys() {
+  const cur = KEY.cur;
+  $("#kgResult").hidden = !cur;
+  if (!cur) { $("#kgName").textContent = ""; $("#kgMeta").textContent = ""; $("#kgCode").textContent = ""; $("#kgFind").value = ""; $("#kgFound").textContent = ""; }
+  if (cur) {
+    $("#kgName").textContent = cur.name;
+    $("#kgMeta").textContent = `${cur.name.length}/${KEY_MAX} caractères · largeur ≈ ${keyWidth(cur.name)} px (échelle d'interface 1, ×2 ou ×3 selon l'écran)`;
+    $("#kgCode").textContent = cur.code;
+  }
+  $("#kgList").hidden = !KEY.list.length;
+  $("#kgCount").textContent = `${KEY.list.length} clé${KEY.list.length > 1 ? "s" : ""} générée${KEY.list.length > 1 ? "s" : ""}`;
+  $("#kgRows").innerHTML = KEY.list.map((k, i) => `<tr>
+    <td><span class="kg-code-sm">${esc(k.code)}</span></td>
+    <td class="kg-cell-name" dir="ltr" title="${esc(k.name)}">${esc(k.name)}</td>
+    <td><button class="btn btn-sm" type="button" data-kg-copy="${i}">Copier le nom</button></td>
+  </tr>`).reverse().join("");
+}
+async function keyGenerate() {
+  if (!window.crypto?.subtle) { toast("Ouvre le site en https pour générer"); return; }
+  const len = Math.min(KEY_MAX, Math.max(KEY_MIN, +$("#kgLen").value || 30));
+  let name;
+  do name = keyName(len); while (KEY.list.some(k => k.name === name));
+  KEY.cur = { name, code: await keyCode(name) };
+  KEY.list.push(KEY.cur); KEY.unsaved = true;
+  renderKeys();
+  toast(`Clé ${KEY.cur.code} générée`);
+}
+function keyDownload() {
+  if (!KEY.list.length) return;
+  const text = KEY.list.map(k => `${k.code}\t${k.name}`).join("\n") + "\n";
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([text], { type: "text/plain;charset=utf-8" }));
+  a.download = `cles-casino-${new Date().toISOString().slice(0, 10)}.txt`;
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  KEY.unsaved = false;
+  toast("Liste téléchargée");
+}
+async function keyFind() {
+  const name = $("#kgFind").value.trim(), out = $("#kgFound");
+  if (!name) { out.textContent = ""; return; }
+  if (!window.crypto?.subtle) { out.textContent = "Ouvre le site en https pour calculer un code."; return; }
+  out.textContent = keyIsOurs(name)
+    ? `Code de cette clé : ${await keyCode(name)}`
+    : "Ce nom ne ressemble pas à une clé de ce générateur (signes ou longueur différents).";
+}
+function bindKeygen() {
+  $("#kgLen").addEventListener("input", e => { $("#kgLenVal").textContent = e.target.value; });
+  $("#kgGen").addEventListener("click", keyGenerate);
+  $("#kgCopyName").addEventListener("click", () => KEY.cur && copy(KEY.cur.name, "Nom de la clé"));
+  $("#kgCopyCode").addEventListener("click", () => KEY.cur && copy(KEY.cur.code, "Code"));
+  $("#kgDownload").addEventListener("click", keyDownload);
+  $("#kgClear").addEventListener("click", () => {
+    if (KEY.unsaved && !confirm("Vider la liste ? Les clés non téléchargées seront perdues.")) return;
+    keyReset();
+  });
+  $("#kgRows").addEventListener("click", e => {
+    const b = e.target.closest("[data-kg-copy]"); if (!b) return;
+    const k = KEY.list[+b.dataset.kgCopy]; if (k) copy(k.name, `Nom de la clé ${k.code}`);
+  });
+  $("#kgFind").addEventListener("input", keyFind);
+}
+
 function renderDash() {
   if (!S.ours.length) { $("#dash").innerHTML = `<p class="loading">Chargement…</p>`; return; }
   const sells = S.ours.filter(s => s.type === "sell"), buys = S.ours.filter(s => s.type === "buy");
@@ -981,7 +1081,7 @@ function bindEditor() {
     else if (t.dataset.edDel !== undefined) edDelCat(+t.dataset.edDel);
     else if (t.id === "edSave") edSave();
     else if (t.id === "edReset") { E.dirty = false; renderEditor(); }
-    else if (t.id === "edLogout" && (!E.dirty || confirm("Tes modifications non enregistrées seront perdues. Se déconnecter ?"))) logout();
+    else if (t.id === "edLogout" && ((!E.dirty && !KEY.unsaved) || confirm("Tes modifications ou tes clés non téléchargées seront perdues. Se déconnecter ?"))) logout();
   });
   box.addEventListener("submit", e => {
     if (e.target.id !== "edAdd") return;
@@ -992,7 +1092,7 @@ function bindEditor() {
     c.splice(Math.max(0, c.indexOf("Divers")), 0, name);
     edTouch(); renderEditor();
   });
-  window.addEventListener("beforeunload", e => { if (E.dirty && staffUnlocked()) e.preventDefault(); });
+  window.addEventListener("beforeunload", e => { if ((E.dirty || KEY.unsaved) && staffUnlocked()) e.preventDefault(); });
 }
 
 // ---------- Menu ☰ (téléphone) ----------
@@ -1051,6 +1151,7 @@ function bind() {
   });
   if (PAGE === "gestion") {
     bindEditor();
+    bindKeygen();
     const saved = tokenGet();
     if (saved) login(saved, remembered(), true);   // jeton déjà enregistré : on revérifie auprès de GitHub
   }
