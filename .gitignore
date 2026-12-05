@@ -1,2 +1,8 @@
 # Notes privées de l'équipe : jamais sur le dépôt public
 NOTES-EQUIPE.md
+
+# Cache Python
+__pycache__/
+
+# pages de maquette (dev, non publiées)
+apercu-3d/

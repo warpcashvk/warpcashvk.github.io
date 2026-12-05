@@ -23,7 +23,8 @@
 <meta name="twitter:title" content="Warp Cash VikingCraft – shops de GambaleSempai et shadowyahit">
 <meta name="twitter:description" content="Le warp Cash sur VikingCraft FR (/warp cash) : les shops et fermes de GambaleSempai et shadowyahit, avec prix et stocks en direct.">
 <meta name="twitter:image" content="https://warpcashvk.github.io/img/og.jpg">
-<meta name="theme-color" content="#c6f548">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f4f6f9">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -55,123 +56,161 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/img/icones/emeraude-192.png">
 <link rel="apple-touch-icon" href="/img/icones/apple-touch-icon.png">
 <link rel="preload" href="/polices/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/polices.css?v=18">
-<link rel="stylesheet" href="/css/style.css?v=18">
-<script src="/js/theme.js?v=18"></script>
+<link rel="preload" href="/polices/unbounded.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="/js/maquette.js?v=54">
+<link rel="stylesheet" href="/css/polices.css?v=54">
+<link rel="stylesheet" href="/css/style.css?v=54">
+<script src="/js/theme.js?v=54"></script>
 </head>
 <body data-page="accueil">
 
+<a class="skip" href="#main">Aller au contenu</a>
 <header class="topbar" id="topbar">
-  <a class="brand" href="/">
-    <img src="https://cdn.jsdelivr.net/gh/InventivetalentDev/minecraft-assets@1.21.1/assets/minecraft/textures/item/emerald.png" alt="">
-    <span>Warp Cash</span>
+  <a class="brand" href="/" aria-label="Warp Cash, accueil">
+    <span class="medal"><img src="https://cdn.jsdelivr.net/gh/InventivetalentDev/minecraft-assets@1.21.1/assets/minecraft/textures/item/emerald.png" alt="" width="20" height="20"></span>
+    <span class="brand-name">Warp Cash</span>
   </a>
   <nav class="nav" id="nav" aria-label="Menu">
-    <a href="/" class="on" aria-current="page">Accueil</a>
-    <a href="/zones/">Zones</a>
-    <a href="/prix/">Prix</a>
-    <a href="/carte/">Coordonnées</a>
-    <a href="/equipe/">Équipe</a>
-    <a href="/classements/">Classements</a>
-    <a href="/guide/">Guide</a>
+    <div class="nav-grp ici nav-plat">
+      <button class="nav-btn" type="button" aria-expanded="false" aria-controls="menu-warp">Le warp<svg class="nav-chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></button>
+      <div class="nav-panneau large" id="menu-warp">
+        <p class="nav-titre">Le warp</p>
+        <a class="nav-lien on" href="/" aria-current="page"><span class="nav-ico"><img src="https://cdn.jsdelivr.net/gh/InventivetalentDev/minecraft-assets@1.21.1/assets/minecraft/textures/item/emerald.png" alt="" width="22" height="22"></span><span class="nav-txt"><b>Accueil</b><small>Le warp en 3D, shop par shop</small></span></a>
+        <a class="nav-lien" href="/zones/"><span class="nav-ico"><img src="https://cdn.jsdelivr.net/gh/InventivetalentDev/minecraft-assets@1.21.1/assets/minecraft/textures/item/map.png" alt="" width="22" height="22"></span><span class="nav-txt"><b>Zones</b><small>La visite du warp en images</small></span></a>
+        <a class="nav-lien" href="/prix/"><span class="nav-ico"><img src="https://cdn.jsdelivr.net/gh/InventivetalentDev/minecraft-assets@1.21.1/assets/minecraft/textures/item/gold_ingot.png" alt="" width="22" height="22"></span><span class="nav-txt"><b>Prix</b><small>Nos prix en direct, comparés</small></span></a>
+        <a class="nav-lien" href="/carte/"><span class="nav-ico"><img src="https://cdn.jsdelivr.net/gh/InventivetalentDev/minecraft-assets@1.21.1/assets/minecraft/textures/item/compass_00.png" alt="" width="22" height="22"></span><span class="nav-txt"><b>Coordonnées</b><small>Les X Y Z de chaque shop</small></span></a>
+        <a class="nav-lien" href="/equipe/"><span class="nav-ico"><img src="https://cdn.jsdelivr.net/gh/InventivetalentDev/minecraft-assets@1.21.1/assets/minecraft/textures/item/name_tag.png" alt="" width="22" height="22"></span><span class="nav-txt"><b>Équipe</b><small>Les fondateurs, qui est en ligne</small></span></a>
+        <a class="nav-lien" href="/guide/"><span class="nav-ico"><img src="https://cdn.jsdelivr.net/gh/InventivetalentDev/minecraft-assets@1.21.1/assets/minecraft/textures/item/book.png" alt="" width="22" height="22"></span><span class="nav-txt"><b>Guide</b><small>Venir, acheter et vendre</small></span></a>
+      </div>
+    </div>
+    <div class="nav-grp" data-grp>
+      <button class="nav-btn" type="button" aria-expanded="false" aria-controls="menu-serveur">Outils serveur<svg class="nav-chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></button>
+      <div class="nav-panneau" id="menu-serveur">
+        <p class="nav-titre">Outils serveur</p>
+        <a class="nav-lien" href="/classements/"><span class="nav-ico"><img src="https://cdn.jsdelivr.net/gh/InventivetalentDev/minecraft-assets@1.21.1/assets/minecraft/textures/item/totem_of_undying.png" alt="" width="22" height="22"></span><span class="nav-txt"><b>Classements</b><small>Les tops de VikingCraft</small></span></a>
+        <a class="nav-lien" href="/cabine/"><span class="nav-ico"><img src="https://cdn.jsdelivr.net/gh/InventivetalentDev/minecraft-assets@1.21.1/assets/minecraft/textures/item/armor_stand.png" alt="" width="22" height="22"></span><span class="nav-txt"><b>Cabine d&#x27;essayage</b><small>Armures et armes du serveur en 3D</small></span></a>
+      </div>
+    </div>
   </nav>
-  <button class="btn btn-sm btn-accent cart-toggle" id="cartBtn" type="button" aria-controls="cart">
-    <img src="https://cdn.jsdelivr.net/gh/InventivetalentDev/minecraft-assets@1.21.1/assets/minecraft/textures/item/bundle.png" alt="">
-    <span class="cart-label">Panier</span> <b id="cartCount">0</b>
-  </button>
-  <button class="menu-btn" id="menuBtn" type="button" aria-controls="nav" aria-expanded="false" aria-label="Ouvrir le menu">
-    <span></span><span></span><span></span>
-  </button>
+  <div class="bar-actions" id="barActions">
+    <button class="icon-btn mode-btn" id="modeBtn" type="button" aria-label="Passer en mode sombre" title="Mode sombre">
+      <svg class="i-lune" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+      <svg class="i-soleil" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+    </button>
+    <button class="cart-toggle" id="cartBtn" type="button" aria-controls="cart" aria-label="Panier" title="Panier">
+      <img src="https://cdn.jsdelivr.net/gh/InventivetalentDev/minecraft-assets@1.21.1/assets/minecraft/textures/item/bundle.png" alt="" width="18" height="18">
+      <span class="cart-label">Panier</span> <b id="cartCount">0</b>
+    </button>
+    <button class="menu-btn" id="menuBtn" type="button" aria-controls="nav" aria-expanded="false" aria-label="Ouvrir le menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
 </header>
 
 <main id="main">
 
-  <section class="hero">
-    <div class="hero-card">
-      <div class="hero-inner">
-        <p class="over">VikingCraft FR · Shops &amp; fermes</p>
-        <h1 class="logo">
-          <span class="logo-text">WARP<br>CASH</span>
-          <span class="splash">Prix en direct !</span>
-        </h1>
-        <p class="tagline">Fermes géantes, shops en libre-service et stocks suivis en direct.</p>
+  <section class="hero3d" id="hero" aria-label="Le Warp Cash en 3D">
+    <div class="scene" id="scene" aria-hidden="true"></div>
+    <div class="voile" aria-hidden="true"></div>
+    <div class="reperes" id="reperes" role="group" aria-label="Boutiques sur la maquette"></div>
 
+    <div class="hero-in">
+      <div class="hero-txt">
+        <p class="pastilles"><span class="sur">VikingCraft FR · Shops &amp; fermes</span><span class="saison" hidden></span></p>
+        <h1 class="titre"><span>WARP</span> <span class="t2">CASH</span></h1>
+        <p class="accroche">Fermes géantes, shops en libre-service et stocks suivis en direct. Fais le tour de l'île en 3D.</p>
         <div class="warps" id="warps"></div>
-
         <div class="hero-cta">
-          <a class="btn btn-accent" href="/prix/">Voir les prix</a>
-          <a class="btn" href="/zones/">Visiter les zones</a>
-          <a class="btn" href="/guide/">📖 Comment ça marche ?</a>
+          <button class="btn btn-blanc" id="visiteBtn" type="button">▶ Visite guidée</button>
+          <a class="btn btn-verre" href="/prix/">Voir les prix</a>
         </div>
+        <p class="direct"><span class="point" aria-hidden="true"></span><span id="nbShops">Boutiques en direct…</span></p>
       </div>
-
-      <a class="hero-peek" href="/zones/" aria-label="Visiter les zones">
-        <img src="/img/zones/canne.webp" alt="">
-        <span class="play" aria-hidden="true">▶</span>
-        <b>VISITE</b>
-      </a>
     </div>
 
-    <div class="stats">
-      <div class="stat"><b id="stShops">…</b><span>shops actifs</span></div>
-      <div class="stat"><b id="stStock">…</b><span>items en stock</span></div>
-      <div class="stat"><b id="stOnline">…</b><span>fondateurs en ligne</span></div>
-      <div class="stat"><b id="stCheap">…</b><span>prix les plus bas du serveur</span></div>
-    </div>
+    <form class="chercher" id="chercher" role="search" autocomplete="off">
+      <div class="chercher-champ">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+        <label class="sr" for="cherche">Chercher un objet dans les boutiques</label>
+        <input id="cherche" type="search" placeholder="Chercher un objet… (sucre, os, fusées)" aria-controls="resultats" enterkeyhint="search">
+        <button class="effacer" id="effacer" type="button" aria-label="Effacer la recherche" hidden>✕</button>
+      </div>
+      <div class="resultats" id="resultats" hidden></div>
+    </form>
+
+    <aside class="fiche" id="fiche" hidden aria-labelledby="ficheTitre"></aside>
+
+    <div class="visite" id="visite" hidden role="region" aria-label="Visite guidée" aria-live="polite"></div>
+
+    <p class="charge" id="charge" role="status">Construction de la maquette 3D…</p>
+    <a class="defile" href="#suite">Défile</a>
   </section>
 
-  <section class="section">
+  <div class="apres" id="suite">
     <div class="wrap">
-      <div class="peek-head">
-        <div><p class="over">Le shop</p><h2 class="h2">Les bonnes affaires</h2></div>
-        <a class="btn" href="/prix/">Tous les prix →</a>
+      <div class="stats">
+        <div class="stat"><b id="stShops">…</b><span>shops actifs</span></div>
+        <div class="stat"><b id="stStock">…</b><span>items en stock</span></div>
+        <div class="stat"><b id="stOnline">…</b><span>fondateurs en ligne</span></div>
+        <div class="stat"><b id="stCheap">…</b><span>prix les plus bas du serveur</span></div>
       </div>
-      <p class="lead">Ce que personne d'autre sur le serveur ne vend moins cher, en direct. <span class="muted" id="shopsUpdated"></span></p>
-      <div class="cards" id="deals"><p class="loading">Chargement des shops…</p></div>
     </div>
-  </section>
 
-  <section class="section">
-    <div class="wrap">
-      <div class="peek-head">
-        <div><p class="over">Le warp</p><h2 class="h2">Visite des zones</h2></div>
-        <a class="btn" href="/zones/">Toutes les zones →</a>
+    <section class="section">
+      <div class="wrap">
+        <div class="peek-head">
+          <div><p class="over">Le shop</p><h2 class="h2">Les bonnes affaires</h2></div>
+          <a class="btn" href="/prix/">Tous les prix →</a>
+        </div>
+        <p class="lead">Ce que personne d'autre sur le serveur ne vend moins cher, en direct. <span class="muted" id="shopsUpdated"></span></p>
+        <div class="cards" id="deals"><p class="loading">Chargement des shops…</p></div>
       </div>
-      <div class="zones" id="zonesGrid" data-limit="3"></div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section">
-    <div class="wrap">
-      <div class="peek-head">
-        <div><p class="over">Les fondateurs</p><h2 class="h2">L'équipe</h2></div>
-        <a class="btn" href="/equipe/">Nous contacter →</a>
+    <section class="section">
+      <div class="wrap">
+        <div class="peek-head">
+          <div><p class="over">Le warp</p><h2 class="h2">Visite des zones</h2></div>
+          <a class="btn" href="/zones/">Toutes les zones →</a>
+        </div>
+        <div class="zones" id="zonesGrid" data-limit="3"></div>
       </div>
-      <div class="team-peek" id="teamPeek"></div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section">
-    <div class="wrap quick">
-      <a class="quick-card panel" href="/carte/">
-        <img src="https://cdn.jsdelivr.net/gh/InventivetalentDev/minecraft-assets@1.21.1/assets/minecraft/textures/item/map.png" alt="">
-        <b>Coordonnées des shops</b><span>Chaque coffre avec ses X Y Z, par secteur</span>
-      </a>
-      <a class="quick-card panel" href="/classements/">
-        <img src="https://cdn.jsdelivr.net/gh/InventivetalentDev/minecraft-assets@1.21.1/assets/minecraft/textures/item/gold_ingot.png" alt="">
-        <b>Nos classements</b><span>Là où on est dans le top 100 du serveur</span>
-      </a>
-      <a class="quick-card panel" href="/guide/">
-        <img src="https://cdn.jsdelivr.net/gh/InventivetalentDev/minecraft-assets@1.21.1/assets/minecraft/textures/item/writable_book.png" alt="">
-        <b>Guide du joueur</b><span>Venir, acheter, nous vendre tes items</span>
-      </a>
-    </div>
-  </section>
+    <section class="section">
+      <div class="wrap">
+        <div class="peek-head">
+          <div><p class="over">Les fondateurs</p><h2 class="h2">L'équipe</h2></div>
+          <a class="btn" href="/equipe/">Nous contacter →</a>
+        </div>
+        <div class="team-peek" id="teamPeek"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap quick">
+        <a class="quick-card panel" href="/carte/">
+          <img src="https://cdn.jsdelivr.net/gh/InventivetalentDev/minecraft-assets@1.21.1/assets/minecraft/textures/item/map.png" alt="">
+          <b>Coordonnées des shops</b><span>Chaque coffre avec ses X Y Z, par secteur</span>
+        </a>
+        <a class="quick-card panel" href="/classements/">
+          <img src="https://cdn.jsdelivr.net/gh/InventivetalentDev/minecraft-assets@1.21.1/assets/minecraft/textures/item/gold_ingot.png" alt="">
+          <b>Nos classements</b><span>Là où on est dans le top 100 du serveur</span>
+        </a>
+        <a class="quick-card panel" href="/guide/">
+          <img src="https://cdn.jsdelivr.net/gh/InventivetalentDev/minecraft-assets@1.21.1/assets/minecraft/textures/item/writable_book.png" alt="">
+          <b>Guide du joueur</b><span>Venir, acheter, nous vendre tes items</span>
+        </a>
+      </div>
+    </section>
+  </div>
 
 </main>
 
 <footer class="footer">
-  <p class="footer-nav"><a href="/">Accueil</a> · <a href="/zones/">Zones</a> · <a href="/prix/">Prix</a> · <a href="/carte/">Coordonnées</a> · <a href="/equipe/">Équipe</a> · <a href="/classements/">Classements</a> · <a href="/guide/">Guide</a></p>
+  <p class="footer-brand"><span class="medal"><img src="https://cdn.jsdelivr.net/gh/InventivetalentDev/minecraft-assets@1.21.1/assets/minecraft/textures/item/emerald.png" alt="" width="20" height="20"></span> Warp Cash</p>
+  <p class="footer-nav"><span>Le warp</span> <a href="/">Accueil</a> · <a href="/zones/">Zones</a> · <a href="/prix/">Prix</a> · <a href="/carte/">Coordonnées</a> · <a href="/equipe/">Équipe</a> · <a href="/guide/">Guide</a></p>
+  <p class="footer-nav"><span>Outils serveur</span> <a href="/classements/">Classements</a> · <a href="/cabine/">Cabine d&#x27;essayage</a></p>
   <p>Site de joueurs fait par et pour le warp Cash · non affilié à VikingCraft · données <a href="https://api.vikingcraft.fr" target="_blank" rel="noopener">api.vikingcraft.fr</a></p>
   <p class="muted">Site non officiel Minecraft, ni approuvé par Mojang ou Microsoft, ni associé à eux. Minecraft et ses textures © Mojang AB.</p>
   <p><a href="/mentions-legales/">Mentions légales &amp; confidentialité</a> · <a href="/gestion/" class="staff-link">Espace équipe</a></p>
@@ -203,7 +242,8 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="/js/config.js?v=18"></script>
-<script src="/js/app.js?v=18"></script>
+<script src="/js/config.js?v=54"></script>
+<script src="/js/app.js?v=54"></script>
+<script type="module" src="/js/accueil.js?v=54"></script>
 </body>
 </html>

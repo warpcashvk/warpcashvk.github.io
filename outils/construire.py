@@ -11,24 +11,31 @@ import html
 import io
 import os
 
-VERSION = "18"
+VERSION = "54"
 SITE = "https://warpcashvk.github.io"
 TEX = "https://cdn.jsdelivr.net/gh/InventivetalentDev/minecraft-assets@1.21.1/assets/minecraft/textures/"
 ICI = os.path.dirname(os.path.abspath(__file__))
 RACINE = os.path.dirname(ICI)
 
-MENU = [
-    ("accueil", "/", "Accueil"),
-    ("zones", "/zones/", "Zones"),
-    ("prix", "/prix/", "Prix"),
-    ("carte", "/carte/", "Coordonnées"),
-    ("equipe", "/equipe/", "Équipe"),
-    ("classements", "/classements/", "Classements"),
-    ("guide", "/guide/", "Guide"),
+# menu en deux catégories : (clé, titre, [(page, lien, nom, icône Minecraft, phrase), …])
+GROUPES = [
+    ("warp", "Le warp", [
+        ("accueil", "/", "Accueil", "item/emerald", "Le warp en 3D, shop par shop"),
+        ("zones", "/zones/", "Zones", "item/map", "La visite du warp en images"),
+        ("prix", "/prix/", "Prix", "item/gold_ingot", "Nos prix en direct, comparés"),
+        ("carte", "/carte/", "Coordonnées", "item/compass_00", "Les X Y Z de chaque shop"),
+        ("equipe", "/equipe/", "Équipe", "item/name_tag", "Les fondateurs, qui est en ligne"),
+        ("guide", "/guide/", "Guide", "item/book", "Venir, acheter et vendre"),
+    ]),
+    ("serveur", "Outils serveur", [
+        ("classements", "/classements/", "Classements", "item/totem_of_undying", "Les tops de VikingCraft"),
+        ("cabine", "/cabine/", "Cabine d'essayage", "item/armor_stand", "Armures et armes du serveur en 3D"),
+    ]),
 ]
+MENU = [(k, u, n) for _, _, liens in GROUPES for k, u, n, _, _ in liens]
 
 PAGES = [
-    dict(page="accueil", dossier="", titre="Warp Cash VikingCraft – shops de GambaleSempai et shadowyahit",
+    dict(page="accueil", dossier="", module="accueil", titre="Warp Cash VikingCraft – shops de GambaleSempai et shadowyahit",
          desc="Le warp Cash sur VikingCraft FR (/warp cash) : les shops et fermes de GambaleSempai et shadowyahit, avec prix et stocks en direct."),
     dict(page="zones", dossier="zones", titre="Visite du warp Cash – VikingCraft FR",
          desc="Le warp Cash de VikingCraft FR en images : le hall, les fermes à canne, la tour des cultures, la mob farm et la salle des coffres."),
@@ -38,8 +45,10 @@ PAGES = [
          desc="Les coordonnées X Y Z de tous les shops de GambaleSempai et shadowyahit sur VikingCraft FR, rangées par secteur, avec prix et stock."),
     dict(page="equipe", dossier="equipe", titre="L'équipe du warp Cash – GambaleSempai et shadowyahit",
          desc="GambaleSempai et shadowyahit, les fondateurs du warp Cash sur VikingCraft FR : qui est en ligne et comment les contacter sur Discord."),
-    dict(page="classements", dossier="classements", titre="Classements de GambaleSempai et shadowyahit – VikingCraft FR",
-         desc="Les places de GambaleSempai et shadowyahit dans le top 100 des classements de VikingCraft FR : fortune, niveau, collections…"),
+    dict(page="classements", dossier="classements", titre="Classements VikingCraft FR – le top 100 de chaque classement",
+         desc="Le top 100 de tous les classements publics de VikingCraft FR (fortune, niveau, mini-jeux, collections…), avec les places de GambaleSempai et shadowyahit."),
+    dict(page="cabine", dossier="cabine", module="cabine", titre="Cabine d'essayage VikingCraft – essaie les armures du serveur en 3D",
+         desc="Tape ton pseudo Minecraft et essaie en 3D, sur ton skin, toutes les armures moddées de VikingCraft FR, pièce par pièce."),
     dict(page="guide", dossier="guide", titre="Guide du joueur – Warp Cash VikingCraft", classe="guide",
          desc="Venir au warp Cash (/warp cash), acheter et vendre sur les shops de GambaleSempai et shadowyahit, les retrouver avec /market : le guide du joueur sur VikingCraft FR."),
     dict(page="mentions", dossier="mentions-legales", titre="Mentions légales et confidentialité – Warp Cash", classe="guide",
@@ -117,7 +126,8 @@ def head(p):
             f'<meta name="twitter:description" content="{d}">',
             f'<meta name="twitter:image" content="{SITE}/img/og.jpg">',
         ]
-    lignes.append('<meta name="theme-color" content="#c6f548">')
+    lignes += ['<meta name="color-scheme" content="light dark">',
+               '<meta name="theme-color" content="#f4f6f9">']
     out = "\n".join(lignes) + "\n"
     if p["page"] == "accueil":
         out += JSON_LD
@@ -127,6 +137,9 @@ def head(p):
             '<link rel="apple-touch-icon" href="/img/icones/apple-touch-icon.png">\n')
     # Polices hébergées sur le site : aucun appel à Google Fonts (RGPD)
     out += '<link rel="preload" href="/polices/inter-latin.woff2" as="font" type="font/woff2" crossorigin>\n'
+    out += '<link rel="preload" href="/polices/unbounded.woff2" as="font" type="font/woff2" crossorigin>\n'
+    if p.get("module") == "accueil":
+        out += f'<link rel="modulepreload" href="/js/maquette.js?v={VERSION}">\n'
     out += f'<link rel="stylesheet" href="/css/polices.css?v={VERSION}">\n'
     out += f'<link rel="stylesheet" href="/css/style.css?v={VERSION}">\n'
     out += f'<script src="/js/theme.js?v={VERSION}"></script>\n'
@@ -134,31 +147,58 @@ def head(p):
 
 
 def entete(p):
-    liens = "\n".join(
-        f'    <a href="{u}"{" class=\"on\" aria-current=\"page\"" if k == p["page"] else ""}>{n}</a>' for k, u, n in MENU)
-    return f"""<header class="topbar" id="topbar">
-  <a class="brand" href="/">
-    <img src="{TEX}item/emerald.png" alt="">
-    <span>Warp Cash</span>
+    chevron = '<svg class="nav-chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg>'
+    blocs = []
+    for cle, titre, items in GROUPES:
+        ici = any(k == p["page"] for k, *_ in items)
+        liens = "\n".join(
+            f'        <a class="nav-lien{" on" if k == p["page"] else ""}" href="{u}"{" aria-current=\"page\"" if k == p["page"] else ""}>'
+            f'<span class="nav-ico"><img src="{TEX}{ico}.png" alt="" width="22" height="22"></span>'
+            f'<span class="nav-txt"><b>{html.escape(n)}</b><small>{html.escape(d)}</small></span></a>'
+            for k, u, n, ico, d in items)
+        # « Le warp » : liens posés directement dans la barre (PC) ; les autres catégories en menu
+        plat = cle == "warp"
+        blocs.append(f"""    <div class="nav-grp{" ici" if ici else ""}{" nav-plat" if plat else ""}"{"" if plat else " data-grp"}>
+      <button class="nav-btn" type="button" aria-expanded="false" aria-controls="menu-{cle}">{titre}{chevron}</button>
+      <div class="nav-panneau{" large" if len(items) > 3 else ""}" id="menu-{cle}">
+        <p class="nav-titre">{titre}</p>
+{liens}
+      </div>
+    </div>""")
+    liens = "\n".join(blocs)
+    return f"""<a class="skip" href="#main">Aller au contenu</a>
+<header class="topbar" id="topbar">
+  <a class="brand" href="/" aria-label="Warp Cash, accueil">
+    <span class="medal"><img src="{TEX}item/emerald.png" alt="" width="20" height="20"></span>
+    <span class="brand-name">Warp Cash</span>
   </a>
   <nav class="nav" id="nav" aria-label="Menu">
 {liens}
   </nav>
-  <button class="btn btn-sm btn-accent cart-toggle" id="cartBtn" type="button" aria-controls="cart">
-    <img src="{TEX}item/bundle.png" alt="">
-    <span class="cart-label">Panier</span> <b id="cartCount">0</b>
-  </button>
-  <button class="menu-btn" id="menuBtn" type="button" aria-controls="nav" aria-expanded="false" aria-label="Ouvrir le menu">
-    <span></span><span></span><span></span>
-  </button>
+  <div class="bar-actions" id="barActions">
+    <button class="icon-btn mode-btn" id="modeBtn" type="button" aria-label="Passer en mode sombre" title="Mode sombre">
+      <svg class="i-lune" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+      <svg class="i-soleil" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+    </button>
+    <button class="cart-toggle" id="cartBtn" type="button" aria-controls="cart" aria-label="Panier" title="Panier">
+      <img src="{TEX}item/bundle.png" alt="" width="18" height="18">
+      <span class="cart-label">Panier</span> <b id="cartCount">0</b>
+    </button>
+    <button class="menu-btn" id="menuBtn" type="button" aria-controls="nav" aria-expanded="false" aria-label="Ouvrir le menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
 </header>
 """
 
 
 def pied():
-    liens = " · ".join(f'<a href="{u}">{n}</a>' for k, u, n in MENU)
+    liens = "\n".join(
+        f'  <p class="footer-nav"><span>{titre}</span> ' + " · ".join(f'<a href="{u}">{html.escape(n)}</a>' for k, u, n, _, _ in items) + "</p>"
+        for _, titre, items in GROUPES)
     return f"""<footer class="footer">
-  <p class="footer-nav">{liens}</p>
+  <p class="footer-brand"><span class="medal"><img src="{TEX}item/emerald.png" alt="" width="20" height="20"></span> Warp Cash</p>
+{liens}
   <p>Site de joueurs fait par et pour le warp Cash · non affilié à VikingCraft · données <a href="https://api.vikingcraft.fr" target="_blank" rel="noopener">api.vikingcraft.fr</a></p>
   <p class="muted">Site non officiel Minecraft, ni approuvé par Mojang ou Microsoft, ni associé à eux. Minecraft et ses textures © Mojang AB.</p>
   <p><a href="/mentions-legales/">Mentions légales &amp; confidentialité</a> · <a href="/gestion/" class="staff-link">Espace équipe</a></p>
@@ -196,6 +236,8 @@ def page(p):
     contenu = io.open(os.path.join(ICI, "pages", p["page"] + ".html"), encoding="utf-8").read().rstrip() + "\n"
     classe = f' class="{p["classe"]}"' if p.get("classe") else ""
     scripts = f'<script src="/js/config.js?v={VERSION}"></script>\n<script src="/js/app.js?v={VERSION}"></script>\n'
+    if p.get("module"):
+        scripts += f'<script type="module" src="/js/{p["module"]}.js?v={VERSION}"></script>\n'
     return ("<!doctype html>\n<html lang=\"fr\">\n<head>\n<!-- Page générée par outils/construire.py : modifier outils/pages/"
             + p["page"] + ".html puis relancer le script. -->\n"
             + head(p) + "</head>\n"
@@ -218,6 +260,24 @@ def sitemap():
     return "\n".join(lignes) + "\n"
 
 
+def versionne_modules():
+    """Les modules JS s'importent entre eux : on ajoute ?v=VERSION à ces imports
+    pour que les navigateurs ne gardent pas une ancienne maquette 3D en cache."""
+    import re
+    regles = [
+        ("js/accueil.js", r'from "\./maquette\.js(\?v=\w+)?"', f'from "./maquette.js?v={VERSION}"'),
+        ("js/maquette.js", r'"\./maquette-worker\.js(\?v=\w+)?"', f'"./maquette-worker.js?v={VERSION}"'),
+    ]
+    for fichier, motif, remplace in regles:
+        chemin = os.path.join(RACINE, fichier)
+        texte = io.open(chemin, encoding="utf-8").read()
+        neuf = re.sub(motif, remplace, texte)
+        if neuf != texte:
+            with io.open(chemin, "w", encoding="utf-8", newline="\n") as f:
+                f.write(neuf)
+
+
+versionne_modules()
 for p in PAGES:
     dossier = os.path.join(RACINE, p["dossier"])
     os.makedirs(dossier, exist_ok=True)

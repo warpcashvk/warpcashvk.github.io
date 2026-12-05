@@ -1,0 +1,1144 @@
+{
+ "tenues": [
+  {
+   "id": "anniversaire",
+   "nom": "Anniversaire",
+   "pieces": {},
+   "outils": [
+    "sword",
+    "axe",
+    "pickaxe",
+    "shovel",
+    "hoe",
+    "bow"
+   ]
+  },
+  {
+   "id": "anniv_black_2025",
+   "nom": "Anniversaire Black 2025",
+   "pieces": {
+    "casque": true,
+    "plastron": true,
+    "jambieres": true,
+    "bottes": true
+   },
+   "haut": true,
+   "bas": true,
+   "outils": [
+    "sword",
+    "axe",
+    "pickaxe",
+    "shovel",
+    "hoe",
+    "hammer",
+    "scythe",
+    "spear",
+    "trident",
+    "staff",
+    "bow",
+    "crossbow",
+    "fishing_rod",
+    "shield"
+   ]
+  },
+  {
+   "id": "anniv_sandra_2025",
+   "nom": "Anniversaire Sandra 2025",
+   "pieces": {
+    "casque": true,
+    "plastron": true,
+    "jambieres": true,
+    "bottes": true
+   },
+   "haut": true,
+   "bas": true,
+   "outils": [
+    "sword",
+    "axe",
+    "pickaxe",
+    "shovel",
+    "hoe",
+    "hammer",
+    "scythe",
+    "spear",
+    "trident",
+    "staff",
+    "bow",
+    "crossbow",
+    "fishing_rod",
+    "shield"
+   ]
+  },
+  {
+   "id": "anniv_slassh_2025",
+   "nom": "Anniversaire Slassh 2025",
+   "pieces": {
+    "casque": true,
+    "plastron": true,
+    "jambieres": true,
+    "bottes": true
+   },
+   "haut": true,
+   "bas": true,
+   "outils": [
+    "sword",
+    "axe",
+    "pickaxe",
+    "shovel",
+    "hoe",
+    "hammer",
+    "scythe",
+    "spear",
+    "trident",
+    "staff",
+    "bow",
+    "crossbow",
+    "fishing_rod",
+    "shield"
+   ]
+  },
+  {
+   "id": "arlequin",
+   "nom": "Arlequin",
+   "pieces": {
+    "casque": true,
+    "plastron": true,
+    "jambieres": true,
+    "bottes": true
+   },
+   "haut": true,
+   "bas": true,
+   "outils": [
+    "sword",
+    "axe",
+    "pickaxe",
+    "shovel",
+    "hoe",
+    "hammer",
+    "scythe",
+    "spear",
+    "trident",
+    "staff",
+    "bow",
+    "crossbow",
+    "fishing_rod",
+    "shield"
+   ]
+  },
+  {
+   "id": "as2pik",
+   "nom": "As de pique",
+   "pieces": {
+    "casque": true,
+    "plastron": true,
+    "jambieres": true,
+    "bottes": true
+   },
+   "haut": true,
+   "bas": true,
+   "outils": [
+    "sword",
+    "axe",
+    "pickaxe",
+    "shovel",
+    "hoe",
+    "hammer",
+    "scythe",
+    "spear",
+    "trident",
+    "staff",
+    "bow",
+    "crossbow",
+    "fishing_rod",
+    "shield"
+   ]
+  },
+  {
+   "id": "athena",
+   "nom": "Athena",
+   "pieces": {
+    "casque": true,
+    "plastron": true,
+    "jambieres": true,
+    "bottes": true
+   },
+   "haut": true,
+   "bas": true,
+   "outils": [
+    "sword",
+    "axe",
+    "pickaxe",
+    "shovel",
+    "hoe",
+    "hammer",
+    "spear",
+    "bow",
+    "crossbow",
+    "fishing_rod",
+    "shield"
+   ]
+  },
+  {
+   "id": "axolotl",
+   "nom": "Axolotl",
+   "pieces": {
+    "casque": true,
+    "plastron": true,
+    "jambieres": true,
+    "bottes": true
+   },
+   "haut": true,
+   "bas": true,
+   "outils": [
+    "sword",
+    "axe",
+    "pickaxe",
+    "shovel",
+    "hoe",
+    "hammer",
+    "scythe",
+    "spear",
+    "trident",
+    "staff",
+    "bow",
+    "crossbow",
+    "fishing_rod",
+    "shield"
+   ]
+  },
+  {
+   "id": "canard",
+   "nom": "Canard",
+   "pieces": {
+    "casque": true,
+    "plastron": true,
+    "jambieres": true,
+    "bottes": true
+   },
+   "haut": true,
+   "bas": true,
+   "outils": [
+    "sword",
+    "axe",
+    "pickaxe",
+    "shovel",
+    "hoe",
+    "hammer",
+    "spear",
+    "staff",
+    "bow",
+    "crossbow",
+    "fishing_rod",
+    "shield"
+   ]
+  },
+  {
+   "id": "capybara",
+   "nom": "Capybara",
+   "pieces": {
+    "casque": true,
+    "plastron": true,
+    "jambieres": true,
+    "bottes": true
+   },
+   "haut": true,
+   "bas": true,
+   "outils": [
+    "sword",
+    "axe",
+    "pickaxe",
+    "shovel",
+    "hoe",
+    "hammer",
+    "scythe",
+    "spear",
+    "trident",
+    "staff",
+    "bow",
+    "crossbow",
+    "fishing_rod",
+    "shield"
+   ]
+  },
+  {
+   "id": "cryostase",
+   "nom": "Cryostase",
+   "pieces": {
+    "casque": true,
+    "plastron": true,
+    "jambieres": true,
+    "bottes": true
+   },
+   "haut": true,
+   "bas": true,
+   "outils": [
+    "sword",
+    "axe",
+    "pickaxe",
+    "shovel",
+    "hoe",
+    "hammer",
+    "scythe",
+    "spear",
+    "trident",
+    "staff",
+    "bow",
+    "crossbow",
+    "fishing_rod",
+    "shield"
+   ]
+  },
+  {
+   "id": "cupidon",
+   "nom": "Cupidon",
+   "pieces": {
+    "casque": true,
+    "plastron": true,
+    "jambieres": true,
+    "bottes": true
+   },
+   "haut": true,
+   "bas": true,
+   "outils": [
+    "sword",
+    "axe",
+    "pickaxe",
+    "shovel",
+    "hoe",
+    "bow",
+    "crossbow",
+    "fishing_rod",
+    "shield"
+   ]
+  },
+  {
+   "id": "celeste",
+   "nom": "Céleste",
+   "pieces": {
+    "casque": true,
+    "plastron": true,
+    "jambieres": true,
+    "bottes": true
+   },
+   "haut": true,
+   "bas": true,
+   "outils": [
+    "sword",
+    "greatsword",
+    "axe",
+    "pickaxe",
+    "shovel",
+    "hoe",
+    "hammer",
+    "scythe",
+    "spear",
+    "trident",
+    "staff",
+    "bow",
+    "crossbow",
+    "fishing_rod",
+    "shield"
+   ]
+  },
+  {
+   "id": "demoniaque",
+   "nom": "Démoniaque",
+   "pieces": {
+    "casque": true,
+    "plastron": true,
+    "jambieres": true,
+    "bottes": true
+   },
+   "haut": true,
+   "bas": true,
+   "outils": [
+    "sword",
+    "axe",
+    "pickaxe",
+    "shovel",
+    "hoe",
+    "hammer",
+    "spear",
+    "trident",
+    "staff",
+    "bow",
+    "crossbow",
+    "fishing_rod",
+    "shield"
+   ]
+  },
+  {
+   "id": "halloween_2023",
+   "nom": "Halloween 2023",
+   "pieces": {
+    "casque": false,
+    "plastron": false,
+    "jambieres": false,
+    "bottes": false
+   },
+   "haut": true,
+   "bas": true,
+   "outils": [
+    "sword",
+    "axe",
+    "pickaxe",
+    "shovel",
+    "hoe",
+    "hammer",
+    "scythe",
+    "spear",
+    "trident",
+    "staff",
+    "bow",
+    "fishing_rod"
+   ]
+  },
+  {
+   "id": "halloween_2024",
+   "nom": "Halloween 2024",
+   "pieces": {
+    "casque": true,
+    "plastron": true,
+    "jambieres": true,
+    "bottes": true
+   },
+   "haut": true,
+   "bas": true,
+   "outils": [
+    "sword",
+    "axe",
+    "pickaxe",
+    "shovel",
+    "hoe",
+    "hammer",
+    "trident",
+    "bow",
+    "crossbow",
+    "fishing_rod",
+    "shield"
+   ]
+  },
+  {
+   "id": "halloween_2025",
+   "nom": "Halloween 2025",
+   "pieces": {
+    "casque": true,
+    "plastron": true,
+    "jambieres": true,
+    "bottes": true
+   },
+   "haut": true,
+   "bas": true,
+   "outils": [
+    "sword",
+    "greatsword",
+    "axe",
+    "pickaxe",
+    "shovel",
+    "hoe",
+    "hammer",
+    "scythe",
+    "spear",
+    "trident",
+    "staff",
+    "bow",
+    "crossbow",
+    "fishing_rod",
+    "shield"
+   ]
+  },
+  {
+   "id": "halloween_2026",
+   "nom": "Halloween 2026",
+   "pieces": {
+    "casque": true,
+    "plastron": true,
+    "jambieres": true,
+    "bottes": true
+   },
+   "haut": true,
+   "bas": true,
+   "outils": [
+    "sword",
+    "axe",
+    "pickaxe",
+    "shovel",
+    "hoe",
+    "hammer",
+    "scythe",
+    "spear",
+    "trident",
+    "staff",
+    "bow",
+    "crossbow",
+    "fishing_rod",
+    "shield"
+   ]
+  },
+  {
+   "id": "paques_lapin",
+   "nom": "Lapin de Pâques",
+   "pieces": {
+    "casque": false,
+    "plastron": false,
+    "jambieres": false,
+    "bottes": false
+   },
+   "haut": true,
+   "bas": true,
+   "outils": [
+    "sword",
+    "axe",
+    "pickaxe",
+    "shovel",
+    "hoe",
+    "hammer",
+    "spear",
+    "staff",
+    "bow",
+    "fishing_rod",
+    "shield"
+   ]
+  },
+  {
+   "id": "licorne",
+   "nom": "Licorne",
+   "pieces": {
+    "casque": true,
+    "plastron": true,
+    "jambieres": true,
+    "bottes": true
+   },
+   "haut": true,
+   "bas": true,
+   "outils": [
+    "sword",
+    "axe",
+    "pickaxe",
+    "shovel",
+    "hoe",
+    "hammer",
+    "scythe",
+    "spear",
+    "trident",
+    "staff",
+    "bow",
+    "crossbow",
+    "fishing_rod",
+    "shield"
+   ]
+  },
+  {
+   "id": "morphee",
+   "nom": "Morphee",
+   "pieces": {
+    "casque": true,
+    "plastron": true,
+    "jambieres": true,
+    "bottes": true
+   },
+   "haut": true,
+   "bas": true,
+   "outils": [
+    "sword",
+    "greatsword",
+    "axe",
+    "pickaxe",
+    "shovel",
+    "hoe",
+    "hammer",
+    "scythe",
+    "spear",
+    "trident",
+    "staff",
+    "bow",
+    "crossbow",
+    "fishing_rod",
+    "shield"
+   ]
+  },
+  {
+   "id": "muertos",
+   "nom": "Muertos",
+   "pieces": {
+    "casque": true,
+    "plastron": true,
+    "jambieres": true,
+    "bottes": true
+   },
+   "haut": true,
+   "bas": true,
+   "outils": [
+    "sword",
+    "axe",
+    "pickaxe",
+    "shovel",
+    "hoe",
+    "hammer",
+    "spear",
+    "trident",
+    "staff",
+    "bow",
+    "crossbow",
+    "fishing_rod",
+    "shield"
+   ]
+  },
+  {
+   "id": "nitro",
+   "nom": "Nitro",
+   "pieces": {
+    "casque": true,
+    "plastron": true,
+    "jambieres": true,
+    "bottes": true
+   },
+   "haut": true,
+   "bas": true,
+   "outils": [
+    "sword",
+    "greatsword",
+    "axe",
+    "pickaxe",
+    "shovel",
+    "hoe",
+    "hammer",
+    "scythe",
+    "spear",
+    "trident",
+    "staff",
+    "bow",
+    "crossbow",
+    "fishing_rod",
+    "shield"
+   ]
+  },
+  {
+   "id": "noel",
+   "nom": "Noel",
+   "pieces": {},
+   "outils": [
+    "sword",
+    "greatsword",
+    "axe",
+    "pickaxe",
+    "shovel",
+    "hoe",
+    "hammer",
+    "scythe",
+    "spear",
+    "trident",
+    "staff"
+   ]
+  },
+  {
+   "id": "nouvel_an_2025",
+   "nom": "Nouvel an 2025",
+   "pieces": {
+    "casque": true,
+    "plastron": true,
+    "jambieres": true,
+    "bottes": true
+   },
+   "haut": true,
+   "bas": true,
+   "outils": [
+    "sword",
+    "axe",
+    "pickaxe",
+    "shovel",
+    "hoe",
+    "hammer",
+    "bow",
+    "crossbow",
+    "fishing_rod",
+    "shield"
+   ]
+  },
+  {
+   "id": "noel_2023",
+   "nom": "Noël 2023",
+   "pieces": {
+    "casque": true,
+    "plastron": true,
+    "jambieres": true,
+    "bottes": true
+   },
+   "haut": true,
+   "bas": true,
+   "outils": [
+    "sword",
+    "greatsword",
+    "axe",
+    "pickaxe",
+    "shovel",
+    "hoe",
+    "hammer",
+    "scythe",
+    "spear",
+    "trident",
+    "staff",
+    "bow",
+    "crossbow",
+    "fishing_rod",
+    "shield"
+   ]
+  },
+  {
+   "id": "noel_2024",
+   "nom": "Noël 2024",
+   "pieces": {
+    "casque": true,
+    "plastron": true,
+    "jambieres": true,
+    "bottes": true
+   },
+   "haut": true,
+   "bas": true,
+   "outils": [
+    "sword",
+    "axe",
+    "pickaxe",
+    "shovel",
+    "hoe",
+    "hammer",
+    "bow",
+    "crossbow",
+    "fishing_rod",
+    "shield"
+   ]
+  },
+  {
+   "id": "noel_2025",
+   "nom": "Noël 2025",
+   "pieces": {
+    "casque": true,
+    "plastron": true,
+    "jambieres": true,
+    "bottes": true
+   },
+   "haut": true,
+   "bas": true,
+   "outils": [
+    "sword",
+    "axe",
+    "pickaxe",
+    "shovel",
+    "hoe",
+    "hammer",
+    "scythe",
+    "spear",
+    "trident",
+    "staff",
+    "bow",
+    "crossbow",
+    "fishing_rod",
+    "shield"
+   ]
+  },
+  {
+   "id": "panda",
+   "nom": "Panda",
+   "pieces": {
+    "casque": true,
+    "plastron": true,
+    "jambieres": true,
+    "bottes": true
+   },
+   "haut": true,
+   "bas": true,
+   "outils": [
+    "sword",
+    "axe",
+    "pickaxe",
+    "shovel",
+    "hoe",
+    "spear",
+    "bow",
+    "crossbow",
+    "fishing_rod",
+    "shield"
+   ]
+  },
+  {
+   "id": "pandora",
+   "nom": "Pandora",
+   "pieces": {
+    "casque": true,
+    "plastron": true,
+    "jambieres": true,
+    "bottes": true
+   },
+   "haut": true,
+   "bas": true,
+   "outils": [
+    "sword",
+    "axe",
+    "pickaxe",
+    "shovel",
+    "hoe",
+    "hammer",
+    "spear",
+    "bow",
+    "crossbow",
+    "fishing_rod",
+    "shield"
+   ]
+  },
+  {
+   "id": "paques_2024",
+   "nom": "Pâques 2024",
+   "pieces": {
+    "casque": true,
+    "plastron": true,
+    "jambieres": true,
+    "bottes": true
+   },
+   "haut": true,
+   "bas": true,
+   "outils": [
+    "sword",
+    "axe",
+    "pickaxe",
+    "shovel",
+    "hoe",
+    "bow",
+    "crossbow",
+    "fishing_rod",
+    "shield"
+   ]
+  },
+  {
+   "id": "paques_2025",
+   "nom": "Pâques 2025",
+   "pieces": {
+    "casque": true,
+    "plastron": true,
+    "jambieres": true,
+    "bottes": true
+   },
+   "haut": true,
+   "bas": true,
+   "outils": [
+    "sword",
+    "greatsword",
+    "axe",
+    "pickaxe",
+    "shovel",
+    "hoe",
+    "hammer",
+    "scythe",
+    "spear",
+    "trident",
+    "staff",
+    "bow",
+    "crossbow",
+    "fishing_rod",
+    "shield"
+   ]
+  },
+  {
+   "id": "paques_2026",
+   "nom": "Pâques 2026",
+   "pieces": {
+    "casque": true,
+    "plastron": true,
+    "jambieres": true,
+    "bottes": true
+   },
+   "haut": true,
+   "bas": true,
+   "outils": [
+    "sword",
+    "axe",
+    "pickaxe",
+    "shovel",
+    "hoe",
+    "hammer",
+    "spear",
+    "trident",
+    "staff",
+    "bow",
+    "crossbow",
+    "fishing_rod",
+    "shield"
+   ]
+  },
+  {
+   "id": "renard",
+   "nom": "Renard",
+   "pieces": {
+    "casque": true,
+    "plastron": true,
+    "jambieres": true,
+    "bottes": true
+   },
+   "haut": true,
+   "bas": true,
+   "outils": [
+    "sword",
+    "greatsword",
+    "axe",
+    "pickaxe",
+    "shovel",
+    "hoe",
+    "hammer",
+    "scythe",
+    "spear",
+    "trident",
+    "staff",
+    "bow",
+    "crossbow",
+    "fishing_rod",
+    "shield"
+   ]
+  },
+  {
+   "id": "reveillon",
+   "nom": "Réveillon",
+   "pieces": {
+    "casque": true,
+    "plastron": true,
+    "jambieres": true,
+    "bottes": true
+   },
+   "haut": true,
+   "bas": true,
+   "outils": [
+    "sword",
+    "axe",
+    "pickaxe",
+    "shovel",
+    "hoe",
+    "spear",
+    "staff",
+    "bow",
+    "crossbow",
+    "fishing_rod",
+    "shield"
+   ]
+  },
+  {
+   "id": "spectre",
+   "nom": "Spectre",
+   "pieces": {
+    "casque": true,
+    "plastron": true,
+    "jambieres": true,
+    "bottes": true
+   },
+   "haut": true,
+   "bas": true,
+   "outils": [
+    "sword",
+    "axe",
+    "pickaxe",
+    "shovel",
+    "hoe",
+    "hammer",
+    "scythe",
+    "spear",
+    "trident",
+    "staff",
+    "bow",
+    "crossbow",
+    "fishing_rod",
+    "shield"
+   ]
+  },
+  {
+   "id": "sucre_dorge",
+   "nom": "Sucre d'orge",
+   "pieces": {
+    "casque": true,
+    "plastron": true,
+    "jambieres": true,
+    "bottes": true
+   },
+   "haut": true,
+   "bas": true,
+   "outils": [
+    "sword",
+    "axe",
+    "pickaxe",
+    "shovel",
+    "hoe",
+    "hammer",
+    "spear",
+    "bow",
+    "crossbow",
+    "fishing_rod",
+    "shield"
+   ]
+  },
+  {
+   "id": "tengu",
+   "nom": "Tengu",
+   "pieces": {
+    "casque": true,
+    "plastron": true,
+    "jambieres": true,
+    "bottes": true
+   },
+   "haut": true,
+   "bas": true,
+   "outils": [
+    "sword",
+    "axe",
+    "pickaxe",
+    "shovel",
+    "hoe",
+    "hammer",
+    "spear",
+    "trident",
+    "staff",
+    "bow",
+    "crossbow",
+    "fishing_rod",
+    "shield"
+   ]
+  },
+  {
+   "id": "valentin_2025",
+   "nom": "Valentin 2025",
+   "pieces": {
+    "casque": true,
+    "plastron": true,
+    "jambieres": true,
+    "bottes": true
+   },
+   "haut": true,
+   "bas": true,
+   "outils": [
+    "sword",
+    "axe",
+    "pickaxe",
+    "shovel",
+    "hoe",
+    "hammer",
+    "scythe",
+    "spear",
+    "trident",
+    "staff",
+    "bow",
+    "crossbow",
+    "fishing_rod",
+    "shield"
+   ]
+  },
+  {
+   "id": "valentin_2026",
+   "nom": "Valentin 2026",
+   "pieces": {
+    "casque": true,
+    "plastron": true,
+    "jambieres": true,
+    "bottes": true
+   },
+   "haut": true,
+   "bas": true,
+   "outils": [
+    "sword",
+    "axe",
+    "pickaxe",
+    "shovel",
+    "hoe",
+    "hammer",
+    "spear",
+    "trident",
+    "staff",
+    "bow",
+    "crossbow",
+    "fishing_rod",
+    "shield"
+   ]
+  },
+  {
+   "id": "valentin_outils",
+   "nom": "Valentin outils",
+   "pieces": {},
+   "outils": [
+    "sword",
+    "axe",
+    "pickaxe",
+    "shovel",
+    "hoe"
+   ]
+  },
+  {
+   "id": "venom",
+   "nom": "Venom",
+   "pieces": {
+    "casque": true,
+    "plastron": true,
+    "jambieres": true,
+    "bottes": true
+   },
+   "haut": true,
+   "bas": true,
+   "outils": [
+    "sword",
+    "greatsword",
+    "axe",
+    "pickaxe",
+    "shovel",
+    "hoe",
+    "hammer",
+    "scythe",
+    "spear",
+    "trident",
+    "staff",
+    "bow",
+    "crossbow",
+    "fishing_rod",
+    "shield"
+   ]
+  },
+  {
+   "id": "ete_2026",
+   "nom": "Été 2026",
+   "pieces": {
+    "casque": true,
+    "plastron": true,
+    "jambieres": true,
+    "bottes": true
+   },
+   "haut": true,
+   "bas": true,
+   "outils": [
+    "sword",
+    "greatsword",
+    "axe",
+    "pickaxe",
+    "shovel",
+    "hoe",
+    "hammer",
+    "scythe",
+    "spear",
+    "trident",
+    "staff",
+    "bow",
+    "crossbow",
+    "fishing_rod",
+    "shield"
+   ]
+  }
+ ],
+ "outils": {
+  "sword": "Épée",
+  "greatsword": "Grande épée",
+  "axe": "Hache",
+  "pickaxe": "Pioche",
+  "shovel": "Pelle",
+  "hoe": "Houe",
+  "hammer": "Marteau",
+  "scythe": "Faux",
+  "spear": "Lance",
+  "trident": "Trident",
+  "staff": "Bâton",
+  "bow": "Arc",
+  "crossbow": "Arbalète",
+  "fishing_rod": "Canne à pêche",
+  "shield": "Bouclier"
+ }
+}

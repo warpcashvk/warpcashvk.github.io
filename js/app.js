@@ -371,6 +371,9 @@ function renderAll() {
   if ($("#coords")) renderCoords();
   renderCart();
   if (PAGE === "gestion" && staffUnlocked()) { renderDash(); if (!E.dirty) renderEditor(); }
+  // la maquette 3D de l'accueil (js/accueil.js) lit les shops ici
+  WC.shops = S.ours;
+  document.dispatchEvent(new CustomEvent("wc:shops", { detail: S.ours }));
   const up = $("#shopsUpdated");
   if (up && S.base.length) {
     const t = S.refreshed ? new Date(S.refreshed) : new Date();
@@ -382,7 +385,7 @@ function renderAll() {
 function renderWarps() {
   if (!$("#warps")) return;
   $("#warps").innerHTML = C.warps.map(w =>
-    `<button class="cmd" type="button" data-copy="${esc(w.commande)}"><div><code>${esc(w.commande)}</code><span>${esc(w.texte)} · cliquer pour copier</span></div></button>`).join("");
+    `<button class="warp" type="button" data-copy="${esc(w.commande)}" title="Copier ${esc(w.commande)}"><b>${esc(w.commande)}</b><small>${esc(w.texte)} · clique pour copier</small></button>`).join("");
 }
 function renderHeroStats() {
   const sells = S.ours.filter(s => s.type === "sell");
@@ -436,17 +439,20 @@ function renderFilters() {
   $("#nBuy").textContent = `(${S.ours.filter(s => s.type === "buy").length})`;
 }
 
+// Ligne de comparaison des cartes publiques : affichée seulement quand elle est à notre
+// avantage (choix de l'équipe). Si c'est moins cher ou pareil ailleurs, rien n'est affiché.
+// L'Espace équipe garde toutes les comparaisons.
 function cmpLine(s) {
   const c = s.cmp, u = unit(s);
-  if (c.verdict === "variante") return { cls: "", txt: "Prix non comparable" };
+  if (c.verdict === "variante") return null;
   if (s.type === "sell") {
     const lows = [c.min, c.hdvMin].filter(v => v != null);
     if (!lows.length) return { cls: "good", txt: "Personne d'autre n'en vend" };
     const low = Math.min(...lows);
-    return { cls: u < low ? "good" : u > low ? "bad" : "", txt: `Ailleurs dès ${money(low)}` };
+    return u < low ? { cls: "good", txt: `Ailleurs dès ${money(low)}` } : null;
   }
   if (!c.n) return { cls: "good", txt: "Personne d'autre ne le rachète" };
-  return { cls: u > c.max ? "good" : u < c.max ? "bad" : "", txt: `Ailleurs jusqu'à ${money(c.max)}` };
+  return u > c.max ? { cls: "good", txt: `Ailleurs jusqu'à ${money(c.max)}` } : null;
 }
 
 function shopCard(s) {
@@ -467,7 +473,7 @@ function shopCard(s) {
     ${s.note ? `<p class="card-note">${esc(s.note)}</p>` : ""}
     <div class="card-price"><b>${money(u)}</b><small>/ unité</small></div>
     <div class="card-stack">x64 : <b>${money(u * 64)}</b></div>
-    <div class="card-cmp tip ${cmp.cls}" tabindex="0" data-tip="${esc(compareTip(s))}">${esc(cmp.txt)}</div>
+    ${cmp ? `<div class="card-cmp tip ${cmp.cls}" tabindex="0" data-tip="${esc(compareTip(s))}">${esc(cmp.txt)}</div>` : ""}
     <div class="card-foot">
       <div class="card-stock">${stockTxt}<div class="bar ${barCls}"><i style="width:${pct}%"></i></div></div>
       ${sell ? `<button class="add${inCart ? " in" : ""}" type="button" data-add="${esc(s.id)}" ${out ? "disabled" : ""} aria-label="${inCart ? "Retirer" : "Ajouter"} ${esc(s.name)} ${inCart ? "du" : "au"} panier" title="${inCart ? "Dans le panier (cliquer pour retirer)" : "Ajouter au panier"}">${inCart ? "✓" : "+"}</button>` : ""}
@@ -485,7 +491,7 @@ function renderShops() {
   };
   const list = visibleShops(true).sort(sorters[v.sort]);
   $("#modeHint").textContent = v.mode === "sell"
-    ? "Ce que tu peux acheter sur nos shops. Survole « Ailleurs dès » pour le détail des autres shops et de l'HDV."
+    ? "Ce que tu peux acheter sur nos shops. Survole « Ailleurs dès » (quand il apparaît) pour le détail des autres shops et de l'HDV."
     : "Ce qu'on te rachète : viens vendre tes items sur ces shops.";
   if (!list.length) { $("#shopList").innerHTML = `<p class="empty panel">Aucun shop ne correspond.</p>`; return; }
   $("#shopList").innerHTML = catOrder(new Set(list.map(s => s.cat))).map(c => {
@@ -521,6 +527,7 @@ function renderTeamPeek() {
 function refreshCards() {
   if ($("#shopList")) renderShops();
   if ($("#deals")) renderDeals();
+  document.dispatchEvent(new Event("wc:panier"));
 }
 
 // ---------- Panier ----------
@@ -695,60 +702,172 @@ const BOARD_INFO = {
 };
 const GAME_NAMES = { combo: "Combo", deacoudre: "Dé à coudre", duel: "Duel", spleef: "Spleef", sumo: "Sumo", tnttag: "TNT Tag" };
 const HOUSE_NAMES = { armurier: "Armurier", bucheron: "Bûcheron", chasseur: "Chasseur", enchanteur: "Enchanteur", fermier: "Fermier", mineur: "Mineur", pecheur: "Pêcheur" };
+// l'outil du métier de chaque maison
+const HOUSE_ICONS = {
+  armurier: "item/iron_chestplate", bucheron: "item/iron_axe", chasseur: "item/bow", enchanteur: "item/enchanted_book",
+  fermier: "item/wheat", mineur: "item/iron_pickaxe", pecheur: "item/fishing_rod",
+};
+const EVENT_NAMES = { noel: "Noël", halloween: "Halloween", paques: "Pâques", ete: "Été", christmas: "Noël" };
+// « noel-2026 » → « Noël 2026 »
+const eventName = s => String(s).split(/[-_]/).map(p => EVENT_NAMES[p] || (/^\d+$/.test(p) ? p : p.charAt(0).toUpperCase() + p.slice(1))).join(" ");
 function boardInfo(id, apiName) {
   if (BOARD_INFO[id]) return BOARD_INFO[id];
   let m = id.match(/slimegames_(\w+?)_wins$/); if (m) return [`Victoires ${GAME_NAMES[m[1]] || m[1]}`, "item/golden_sword"];
-  m = id.match(/house_(\w+?)_participations$/); if (m) return [`Maison ${HOUSE_NAMES[m[1]] || m[1]}`, "item/oak_door"];
-  m = id.match(/cosmeticdust_(\w+)$/); if (m) return [`Poussière ${m[1]}`, "item/glowstone_dust"];
+  m = id.match(/house_(\w+?)_participations$/); if (m) return [`Maison ${HOUSE_NAMES[m[1]] || m[1]}`, HOUSE_ICONS[m[1]] || "item/oak_door"];
+  m = id.match(/cosmeticdust_(\w+)$/); if (m) return [`Poussière ${m[1] === "christmas" ? "de Noël" : m[1] === "halloween" ? "d'Halloween" : m[1]}`, "item/glowstone_dust"];
+  m = id.match(/^slimebp_palier_(.+)$/); if (m) return [`Passe de combat · ${eventName(m[1])}`, "item/map"];
+  m = id.match(/^slimetycoon_(.+)_delivered$/); if (m) return [`Tycoon ${eventName(m[1])} · livraisons`, "item/chest_minecart"];
+  m = id.match(/^slimetycoon_(.+)_level$/); if (m) return [`Tycoon ${eventName(m[1])} · niveau`, "item/experience_bottle"];
+  if (/afktickets$/.test(id)) return ["Tickets AFK", "item/paper"];
   return [apiName, "item/paper"];
 }
+// rubriques de la page, dans l'ordre d'affichage
+const BOARD_CATS = [
+  ["eco", "Économie"], ["jeux", "Mini-jeux"], ["event", "Événements"], ["maison", "Maisons"],
+  ["collection", "Collections"], ["aventure", "Aventure"], ["autre", "Autres"],
+];
+function boardCat(id) {
+  if (/balance|shopcouronnes|afktickets/.test(id)) return "eco";
+  if (/slimegames_|chatgames|eventkill/.test(id)) return "jeux";
+  if (/^slimebp_|^slimetycoon_|cosmeticdust/.test(id)) return "event";
+  if (/house_/.test(id)) return "maison";
+  if (/collection_levels|donjonskills|^skill_/.test(id)) return "collection";
+  if (/^level$|^statistic_|quests|recommandation/.test(id)) return "aventure";
+  return "autre";
+}
 
+// LB : liste des classements, leurs entrées (top 100), le classement affiché
+const LB = { list: [], entries: new Map(), sel: null, cat: null, q: "", complet: false };
+const monPseudo = () => { try { return (localStorage.getItem("wc_pseudo") || "").toLowerCase(); } catch { return ""; } };
 let lbStarted = false;
 async function loadBoards() {
   if (lbStarted) return; lbStarted = true;
-  const cached = store.get("wc_boards", null);
-  if (cached && Array.isArray(cached.rows) && Date.now() - cached.t < 3600e3) {
-    renderBoards(cached.rows.map(r => ({ id: String(r.id), name: String(r.name), hits: (r.hits || []).map(cleanEntry) })), false);
+  bindBoards();
+  const cached = store.get("wc_boards2", null);
+  if (cached && Array.isArray(cached.list) && Date.now() - cached.t < 3600e3) {
+    LB.list = cached.list.map(b => ({ id: String(b.id), name: String(b.name) }));
+    for (const [id, rows] of Object.entries(cached.entries || {}))
+      LB.entries.set(id, rows.map(([position, playerName, formattedScore]) => cleanEntry({ position, playerName, formattedScore })));
+    LB.complet = true;
+    renderBoards();
     return;
   }
   const prog = $("#lbProgress"); prog.hidden = false;
   try {
-    const list = [...((await api("/module/leaderboard/boards?limit=100"))?.boards || [])];
+    const list = [...((await api("/module/leaderboard/boards?limit=100"))?.boards || [])].map(b => ({ id: String(b.id), name: String(b.name) }));
     const prio = id => (BOARD_INFO[id] ? Object.keys(BOARD_INFO).indexOf(id) : 100);
     list.sort((a, b) => prio(a.id) - prio(b.id));
-    const rows = [];
+    LB.list = list;
+    renderBoards();
     let done = 0;
     await Promise.all(list.map(async b => {
       const d = await api(`/module/leaderboard/boards/${encodeURIComponent(b.id)}/entries?limit=100`).catch(() => null);
-      const hits = (Array.isArray(d?.entries) ? d.entries : []).map(cleanEntry).filter(e => isOurs(e.playerName));
-      if (hits.length) { rows.push({ id: String(b.id), name: String(b.name), hits }); renderBoards(rows, true); }
+      LB.entries.set(b.id, (Array.isArray(d?.entries) ? d.entries : []).map(cleanEntry).sort((x, y) => x.position - y.position));
       done++;
       $("#lbBar").style.width = `${done / list.length * 100}%`;
       $("#lbText").textContent = `Lecture des classements… ${done} / ${list.length}`;
+      if (b.id === LB.sel || done % 10 === 0) renderBoards();
     }));
-    store.set("wc_boards", { t: Date.now(), rows });
+    LB.list = list.filter(b => LB.entries.get(b.id)?.length);   // on retire les classements vides
+    LB.complet = true;
+    const compact = {};
+    for (const [id, rows] of LB.entries) if (rows.length) compact[id] = rows.map(e => [e.position, e.playerName, e.formattedScore]);
+    store.set("wc_boards2", { t: Date.now(), list: LB.list, entries: compact });
     prog.hidden = true;
-    renderBoards(rows, false);
+    renderBoards();
   } catch (err) {
     console.error(err);
     $("#lbText").textContent = "Classements indisponibles pour le moment.";
   }
 }
-function renderBoards(rows, partial) {
-  const best = r => Math.min(...r.hits.map(h => h.position));
-  const sorted = [...rows].sort((a, b) => best(a) - best(b));
-  $("#boards").innerHTML = sorted.map(r => {
-    const [label, ico] = boardInfo(r.id, r.name);
-    const lines = C.fondateurs.map(f => {
-      const h = r.hits.find(x => x.playerName.toLowerCase() === f.pseudo.toLowerCase());
-      return h
-        ? `<div class="board-line">${head(f.pseudo, 20)}<span>${esc(f.pseudo)}<br><span class="score">${esc(h.formattedScore)}</span></span><span class="pos${h.position <= 3 ? " top3" : ""}">#${h.position}</span></div>`
-        : `<div class="board-line none">${head(f.pseudo, 20)}<span>${esc(f.pseudo)}</span><span class="pos" style="color:var(--muted);font:600 13px var(--body)">hors top 100</span></div>`;
-    }).join("");
-    return `<div class="board panel"><h3><img src="${TEX + ico}.png" alt="">${esc(label)}</h3>${lines}</div>`;
-  }).join("") || (partial ? "" : `<p class="empty panel">Aucun classement trouvé pour le moment.</p>`);
+// rang → classe de couleur : or / argent / bronze, top 10, reste
+const rangCls = p => (p === 1 ? "or" : p === 2 ? "argent" : p === 3 ? "bronze" : p <= 10 ? "top10" : "");
+function bindBoards() {
+  const box = $("#boards");
+  box.addEventListener("click", e => {
+    const b = e.target.closest("[data-board],[data-lbcat]");
+    if (!b) return;
+    if (b.dataset.lbcat) { LB.cat = b.dataset.lbcat; LB.sel = LB.list.find(x => boardCat(x.id) === LB.cat)?.id || LB.sel; }
+    else { LB.sel = b.dataset.board; LB.cat = boardCat(LB.sel); }
+    renderBoards();
+    if (b.dataset.board && b.closest(".forts")) $("#lbTable")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  box.addEventListener("input", e => {
+    if (e.target.id !== "lbCherche") return;
+    LB.q = e.target.value.trim().toLowerCase();
+    renderTable();
+  });
 }
+function renderBoards() {
+  const box = $("#boards");
+  if (!LB.list.length) { box.innerHTML = ""; return; }
+  if (!LB.sel) { LB.sel = LB.list[0].id; LB.cat = boardCat(LB.sel); }
+  const fonds = C.fondateurs;
 
+  // nos meilleures places, tous classements confondus (une tuile par classement)
+  const tous = [];
+  for (const b of LB.list) for (const h of LB.entries.get(b.id) || []) {
+    const f = fonds.find(x => x.pseudo.toLowerCase() === h.playerName.toLowerCase());
+    if (f) tous.push({ b, f, h });
+  }
+  const tops = [...tous].sort((a, b) => a.h.position - b.h.position).filter((x, i, t) => t.findIndex(o => o.b === x.b) === i).slice(0, 4);
+  const podiums = tous.filter(x => x.h.position <= 3).length;
+  const forts = tops.map(({ b, f, h }) => {
+    const [label, ico] = boardInfo(b.id, b.name);
+    return `<button type="button" class="fort ${rangCls(h.position)}" data-board="${esc(b.id)}" title="Voir ce classement">
+      <div class="fort-rang"><small>#</small>${h.position}</div>
+      <p class="fort-titre"><img src="${TEX + ico}.png" alt="">${esc(label)}</p>
+      <p class="fort-qui">${head(f.pseudo, 22)}<span>${esc(f.pseudo)}</span><b>${esc(h.formattedScore)}</b></p>
+    </button>`;
+  }).join("");
+
+  const cats = BOARD_CATS.filter(([cle]) => LB.list.some(b => boardCat(b.id) === cle));
+  const boards = LB.list.filter(b => boardCat(b.id) === LB.cat);
+  box.innerHTML = `
+    ${tous.length ? `<h2 class="rubrique-titre">Nos meilleures places</h2>
+    <p class="bilan">On apparaît dans <b>${new Set(tous.map(x => x.b)).size}</b> classement${tous.length > 1 ? "s" : ""} · <b>${podiums}</b> podium${podiums > 1 ? "s" : ""}${LB.complet ? "" : " · <span class='muted'>lecture en cours…</span>"}</p>
+    <div class="forts">${forts}</div>` : ""}
+    <div class="lb-choix" id="lbTable">
+      <div class="lb-cats" role="group" aria-label="Catégorie">${cats.map(([cle, nom]) =>
+        `<button type="button" class="lb-cat" data-lbcat="${cle}" aria-pressed="${cle === LB.cat}">${esc(nom)}</button>`).join("")}</div>
+      <div class="lb-boards" role="group" aria-label="Classement">${boards.map(b => {
+        const [label, ico] = boardInfo(b.id, b.name);
+        return `<button type="button" class="lb-board" data-board="${esc(b.id)}" aria-pressed="${b.id === LB.sel}"><img src="${TEX + ico}.png" alt="">${esc(label)}</button>`;
+      }).join("")}</div>
+    </div>
+    <div class="lb-tableau" id="lbTableau"></div>`;
+  renderTable();
+}
+function renderTable() {
+  const zone = $("#lbTableau");
+  if (!zone) return;
+  const b = LB.list.find(x => x.id === LB.sel);
+  const [label, ico] = boardInfo(b.id, b.name);
+  const rows = LB.entries.get(b.id);
+  const moi = monPseudo();
+  const garde = document.activeElement?.id === "lbCherche";
+  let corps;
+  if (!rows) corps = `<p class="lb-vide">Chargement du classement…</p>`;
+  else {
+    const vus = rows.filter(h => !LB.q || h.playerName.toLowerCase().includes(LB.q));
+    corps = vus.length ? `<ol class="lb-liste">${vus.map(h => {
+      const k = h.playerName.toLowerCase(), nous = isOurs(k), toi = moi && k === moi;
+      return `<li class="lb-ligne${nous ? " nous" : ""}${toi ? " toi" : ""}">
+        <span class="rang ${rangCls(h.position)}">#${h.position}</span>
+        <span class="lb-joueur">${head(h.playerName, 24)}<b>${esc(h.playerName)}</b>${nous ? `<em>Warp Cash</em>` : toi ? `<em>Toi</em>` : ""}</span>
+        <span class="lb-score">${esc(h.formattedScore)}</span></li>`;
+    }).join("")}</ol>` : `<p class="lb-vide">Aucun joueur ne correspond dans ce top 100.</p>`;
+  }
+  const nos = (rows || []).filter(h => isOurs(h.playerName));
+  zone.innerHTML = `<div class="lb-tete">
+      <h2><img src="${TEX + ico}.png" alt="">${esc(label)}</h2>
+      <p>${nos.length ? nos.map(h => `<span class="lb-nous">${esc(h.playerName)} <b>#${h.position}</b></span>`).join("") : `<span class="muted">On n'est pas dans ce top 100… pour l'instant.</span>`}</p>
+      <input class="field lb-cherche" id="lbCherche" type="search" placeholder="Chercher un joueur…" aria-label="Chercher un joueur" value="${esc(LB.q)}">
+    </div>${corps}`;
+  const statut = $("#lbStatut");
+  if (statut) statut.textContent = rows && LB.q ? `${(rows.filter(h => h.playerName.toLowerCase().includes(LB.q))).length} joueur(s) trouvé(s)` : "";
+  if (garde) { const i = $("#lbCherche"); i.focus(); i.setSelectionRange(i.value.length, i.value.length); }
+}
 // ---------- Espace équipe ----------
 // On entre avec son jeton GitHub : GitHub dit si le compte peut modifier le dépôt.
 // Rien de secret n'est écrit dans le code du site, et l'état « connecté » ne vit qu'en mémoire.
@@ -1103,10 +1222,36 @@ function bindMenu() {
     bar.classList.toggle("open", open);
     btn.setAttribute("aria-expanded", String(open));
     btn.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu");
+    document.documentElement.classList.toggle("menu-ouvert", open);   // la page ne défile plus derrière
   };
   btn.addEventListener("click", () => set(!bar.classList.contains("open")));
-  document.addEventListener("keydown", e => { if (e.key === "Escape") set(false); });
-  document.addEventListener("click", e => { if (!bar.contains(e.target)) set(false); });
+  bar.addEventListener("focusout", e => { if (bar.classList.contains("open") && e.relatedTarget && !bar.contains(e.relatedTarget)) set(false); });
+  // catégories (PC) : s'ouvrent au survol ou au clic, une seule à la fois
+  const grps = [...bar.querySelectorAll("[data-grp]")];
+  const survol = matchMedia("(hover: hover) and (min-width: 861px)");
+  const ouvre = (g, oui) => {
+    g.classList.toggle("ouvert", oui);
+    g.querySelector(".nav-btn").setAttribute("aria-expanded", String(oui));
+  };
+  const fermeTout = (sauf) => grps.forEach(g => g !== sauf && ouvre(g, false));
+  for (const g of grps) {
+    let minuteur = 0;
+    g.querySelector(".nav-btn").addEventListener("click", () => { fermeTout(g); ouvre(g, !g.classList.contains("ouvert")); });
+    g.addEventListener("pointerenter", e => { if (e.pointerType !== "mouse" || !survol.matches) return; clearTimeout(minuteur); fermeTout(g); ouvre(g, true); });
+    g.addEventListener("pointerleave", e => { if (e.pointerType !== "mouse" || !survol.matches) return; minuteur = setTimeout(() => ouvre(g, false), 160); });
+    g.addEventListener("focusout", e => { if (!g.contains(e.relatedTarget)) ouvre(g, false); });
+  }
+  document.addEventListener("keydown", e => {
+    if (e.key !== "Escape") return;
+    const g = grps.find(x => x.classList.contains("ouvert"));
+    if (g) { ouvre(g, false); g.querySelector(".nav-btn").focus(); }
+    const dedans = bar.classList.contains("open") && bar.contains(document.activeElement);
+    set(false);
+    if (dedans) btn.focus();   // le focus revient au bouton du menu
+  });
+  document.addEventListener("click", e => {
+    if (!bar.contains(e.target)) { set(false); fermeTout(); }
+  });
 }
 
 // ---------- Événements ----------
@@ -1158,7 +1303,14 @@ function bind() {
 }
 
 // ---------- Démarrage ----------
+// Outils partagés avec les modules de page (js/accueil.js)
+const WC = window.WC = { shops: null, shopCard, money, unit, icon, esc, num, copy, toast };
 S.cart = loadCart();
+// /prix/?q=sucre : recherche déjà remplie (lien depuis la recherche de l'accueil)
+{
+  const q0 = txt(new URLSearchParams(location.search).get("q"), 40);
+  if (q0 && $("#q")) { $("#q").value = q0; S.view.q = q0; }
+}
 loadSkins();
 renderWarps();
 renderZones();

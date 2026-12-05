@@ -6,6 +6,46 @@
 //  avec le petit bouton en bas à gauche (retenu jusqu'à la saison suivante).
 //  Pour tester : ajouter ?theme=halloween, ?theme=noel ou ?theme=classique à l'adresse.
 // =====================================================================
+// ---------- Mode clair / sombre ----------
+// Suit le réglage de l'appareil ; le bouton lune/soleil du menu force l'autre mode
+// (retenu sur cet appareil). Revenir au mode de l'appareil efface le choix.
+(() => {
+"use strict";
+const root = document.documentElement, KEY = "wc_mode";
+const systeme = matchMedia("(prefers-color-scheme: dark)");
+const lu = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
+const mode = () => { const m = lu(); return m === "clair" || m === "sombre" ? m : systeme.matches ? "sombre" : "clair"; };
+function pose() {
+  const m = mode();
+  root.dataset.mode = m;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta && !root.dataset.theme) meta.content = m === "sombre" ? "#070b14" : "#f4f6f9";
+  const b = document.getElementById("modeBtn");
+  if (b) {
+    const t = m === "sombre" ? "Passer en mode clair" : "Passer en mode sombre";
+    b.setAttribute("aria-label", t); b.title = t;
+  }
+  document.dispatchEvent(new CustomEvent("wc:mode", { detail: m }));
+}
+pose();
+systeme.addEventListener("change", pose);
+addEventListener("storage", e => { if (e.key === KEY) pose(); });
+const init = () => {
+  pose();
+  document.getElementById("modeBtn")?.addEventListener("click", () => {
+    const voulu = mode() === "sombre" ? "clair" : "sombre";
+    try {
+      if (voulu === (systeme.matches ? "sombre" : "clair")) localStorage.removeItem(KEY);
+      else localStorage.setItem(KEY, voulu);
+    } catch { /* stockage indisponible */ }
+    root.classList.add("bascule");   // transition douce des couleurs, le temps du changement
+    pose();
+    setTimeout(() => root.classList.remove("bascule"), 500);
+  });
+};
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
+
 (() => {
 "use strict";
 
@@ -45,12 +85,12 @@ let fx = null, lights = null;
 
 function apply(on) {
   if (on) root.dataset.theme = cur.id; else delete root.dataset.theme;
-  const splash = document.querySelector(".splash");
-  if (splash) { saved.splash ??= splash.textContent; splash.textContent = on ? S.splash : saved.splash; }
+  // pastille de saison (accueil) : visible seulement pendant le thème
+  for (const p of document.querySelectorAll(".saison")) { p.textContent = S.splash; p.hidden = !on; }
   const logo = document.querySelector(".brand img");
   if (logo) { saved.logo ??= logo.src; logo.src = on ? TEX + S.logo + ".png" : saved.logo; }
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) { saved.color ??= meta.content; meta.content = on ? S.couleur : saved.color; }
+  if (meta) meta.content = on ? S.couleur : root.dataset.mode === "sombre" ? "#070b14" : "#f4f6f9";
   const btn = document.querySelector(".season-toggle");
   if (btn) {
     btn.classList.toggle("off", !on);
@@ -164,9 +204,10 @@ function startFx() {
 // ---------- Bouton pour couper / remettre le thème ----------
 function init() {
   const btn = document.createElement("button");
-  btn.type = "button"; btn.className = "season-toggle"; btn.textContent = S.emoji;
+  btn.type = "button"; btn.className = "icon-btn season-toggle"; btn.textContent = S.emoji;
   btn.addEventListener("click", () => { const on = !root.dataset.theme; setOff(!on); apply(on); });
-  document.body.append(btn);
+  const barre = document.getElementById("barActions");
+  if (barre) barre.prepend(btn); else document.body.append(btn);
   apply(!isOff());
 }
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();

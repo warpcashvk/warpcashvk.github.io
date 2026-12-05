@@ -1,0 +1,47 @@
+  <section class="section page-tete">
+    <div class="wrap">
+      <p class="over">Essaie avant d'acheter</p>
+      <h1 class="h2">Cabine d'essayage</h1>
+      <p class="lead">Tape ton pseudo, ton skin apparaît : essaie en 3D les armures, les outils et les armes moddés de VikingCraft, pièce par pièce.</p>
+
+      <div class="cabine">
+        <div class="cabine-scene">
+          <div class="cabine-vue" id="cabineVue" role="img" aria-label="Ton personnage en 3D"></div>
+          <p class="cabine-charge" id="cabineCharge">Chargement de la cabine…</p>
+          <div class="cabine-outils">
+            <button class="btn btn-sm" id="marche" type="button" aria-pressed="false">Marcher</button>
+            <button class="btn btn-sm" id="face" type="button">De face</button>
+            <button class="btn btn-sm" id="partage" type="button">Copier le lien</button>
+          </div>
+          <p class="cabine-aide">Glisse pour faire tourner ton perso</p>
+        </div>
+
+        <div class="cabine-panneau">
+          <form class="cabine-pseudo" id="pseudoForm" autocomplete="off">
+            <label for="pseudo">Ton pseudo Minecraft</label>
+            <div class="cabine-pseudo-ligne">
+              <input class="field" id="pseudo" name="pseudo" type="text" maxlength="16" spellcheck="false" placeholder="Ex : shadowyahit" required>
+              <button class="btn btn-accent" type="submit">Essayer</button>
+            </div>
+            <p class="cabine-etat" id="pseudoEtat" role="status"></p>
+          </form>
+
+          <div class="portee" id="portee" aria-label="Ce que tu portes"></div>
+
+          <div class="cabine-onglets" role="group" aria-label="Que veux-tu essayer ?">
+            <button type="button" class="cabine-onglet" data-onglet="armures" aria-pressed="true">Armures</button>
+            <button type="button" class="cabine-onglet" data-onglet="outils" aria-pressed="false">Outils et armes</button>
+          </div>
+          <div class="cabine-liste-tete">
+            <h2>Collections <small id="nbTenues"></small></h2>
+            <input class="field cabine-filtre" id="filtre" type="search" placeholder="Chercher une collection…" aria-label="Chercher une collection">
+          </div>
+          <div class="types-outils" id="typesOutils" role="group" aria-label="Type d'objet" hidden></div>
+          <p class="cabine-astuce" id="astuce">Clique sur le nom pour mettre toute la tenue, ou sur une pièce pour la mettre seule.</p>
+          <div class="tenues" id="tenues"></div>
+        </div>
+      </div>
+
+      <p class="cabine-credit">Textures et modèles des armures, outils et armes © VikingCraft, reprises avec leur accord. Skins fournis par mc-heads.net.</p>
+    </div>
+  </section>

@@ -1,81 +1,95 @@
-  <section class="hero">
-    <div class="hero-card">
-      <div class="hero-inner">
-        <p class="over">VikingCraft FR · Shops &amp; fermes</p>
-        <h1 class="logo">
-          <span class="logo-text">WARP<br>CASH</span>
-          <span class="splash">Prix en direct !</span>
-        </h1>
-        <p class="tagline">Fermes géantes, shops en libre-service et stocks suivis en direct.</p>
+  <section class="hero3d" id="hero" aria-label="Le Warp Cash en 3D">
+    <div class="scene" id="scene" aria-hidden="true"></div>
+    <div class="voile" aria-hidden="true"></div>
+    <div class="reperes" id="reperes" role="group" aria-label="Boutiques sur la maquette"></div>
 
+    <div class="hero-in">
+      <div class="hero-txt">
+        <p class="pastilles"><span class="sur">VikingCraft FR · Shops &amp; fermes</span><span class="saison" hidden></span></p>
+        <h1 class="titre"><span>WARP</span> <span class="t2">CASH</span></h1>
+        <p class="accroche">Fermes géantes, shops en libre-service et stocks suivis en direct. Fais le tour de l'île en 3D.</p>
         <div class="warps" id="warps"></div>
-
         <div class="hero-cta">
-          <a class="btn btn-accent" href="/prix/">Voir les prix</a>
-          <a class="btn" href="/zones/">Visiter les zones</a>
-          <a class="btn" href="/guide/">📖 Comment ça marche ?</a>
+          <button class="btn btn-blanc" id="visiteBtn" type="button">▶ Visite guidée</button>
+          <a class="btn btn-verre" href="/prix/">Voir les prix</a>
         </div>
+        <p class="direct"><span class="point" aria-hidden="true"></span><span id="nbShops">Boutiques en direct…</span></p>
       </div>
-
-      <a class="hero-peek" href="/zones/" aria-label="Visiter les zones">
-        <img src="/img/zones/canne.webp" alt="">
-        <span class="play" aria-hidden="true">▶</span>
-        <b>VISITE</b>
-      </a>
     </div>
 
-    <div class="stats">
-      <div class="stat"><b id="stShops">…</b><span>shops actifs</span></div>
-      <div class="stat"><b id="stStock">…</b><span>items en stock</span></div>
-      <div class="stat"><b id="stOnline">…</b><span>fondateurs en ligne</span></div>
-      <div class="stat"><b id="stCheap">…</b><span>prix les plus bas du serveur</span></div>
-    </div>
+    <form class="chercher" id="chercher" role="search" autocomplete="off">
+      <div class="chercher-champ">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+        <label class="sr" for="cherche">Chercher un objet dans les boutiques</label>
+        <input id="cherche" type="search" placeholder="Chercher un objet… (sucre, os, fusées)" aria-controls="resultats" enterkeyhint="search">
+        <button class="effacer" id="effacer" type="button" aria-label="Effacer la recherche" hidden>✕</button>
+      </div>
+      <div class="resultats" id="resultats" hidden></div>
+    </form>
+
+    <aside class="fiche" id="fiche" hidden aria-labelledby="ficheTitre"></aside>
+
+    <div class="visite" id="visite" hidden role="region" aria-label="Visite guidée" aria-live="polite"></div>
+
+    <p class="charge" id="charge" role="status">Construction de la maquette 3D…</p>
+    <a class="defile" href="#suite">Défile</a>
   </section>
 
-  <section class="section">
+  <div class="apres" id="suite">
     <div class="wrap">
-      <div class="peek-head">
-        <div><p class="over">Le shop</p><h2 class="h2">Les bonnes affaires</h2></div>
-        <a class="btn" href="/prix/">Tous les prix →</a>
+      <div class="stats">
+        <div class="stat"><b id="stShops">…</b><span>shops actifs</span></div>
+        <div class="stat"><b id="stStock">…</b><span>items en stock</span></div>
+        <div class="stat"><b id="stOnline">…</b><span>fondateurs en ligne</span></div>
+        <div class="stat"><b id="stCheap">…</b><span>prix les plus bas du serveur</span></div>
       </div>
-      <p class="lead">Ce que personne d'autre sur le serveur ne vend moins cher, en direct. <span class="muted" id="shopsUpdated"></span></p>
-      <div class="cards" id="deals"><p class="loading">Chargement des shops…</p></div>
     </div>
-  </section>
 
-  <section class="section">
-    <div class="wrap">
-      <div class="peek-head">
-        <div><p class="over">Le warp</p><h2 class="h2">Visite des zones</h2></div>
-        <a class="btn" href="/zones/">Toutes les zones →</a>
+    <section class="section">
+      <div class="wrap">
+        <div class="peek-head">
+          <div><p class="over">Le shop</p><h2 class="h2">Les bonnes affaires</h2></div>
+          <a class="btn" href="/prix/">Tous les prix →</a>
+        </div>
+        <p class="lead">Ce que personne d'autre sur le serveur ne vend moins cher, en direct. <span class="muted" id="shopsUpdated"></span></p>
+        <div class="cards" id="deals"><p class="loading">Chargement des shops…</p></div>
       </div>
-      <div class="zones" id="zonesGrid" data-limit="3"></div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section">
-    <div class="wrap">
-      <div class="peek-head">
-        <div><p class="over">Les fondateurs</p><h2 class="h2">L'équipe</h2></div>
-        <a class="btn" href="/equipe/">Nous contacter →</a>
+    <section class="section">
+      <div class="wrap">
+        <div class="peek-head">
+          <div><p class="over">Le warp</p><h2 class="h2">Visite des zones</h2></div>
+          <a class="btn" href="/zones/">Toutes les zones →</a>
+        </div>
+        <div class="zones" id="zonesGrid" data-limit="3"></div>
       </div>
-      <div class="team-peek" id="teamPeek"></div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section">
-    <div class="wrap quick">
-      <a class="quick-card panel" href="/carte/">
-        <img src="https://cdn.jsdelivr.net/gh/InventivetalentDev/minecraft-assets@1.21.1/assets/minecraft/textures/item/map.png" alt="">
-        <b>Coordonnées des shops</b><span>Chaque coffre avec ses X Y Z, par secteur</span>
-      </a>
-      <a class="quick-card panel" href="/classements/">
-        <img src="https://cdn.jsdelivr.net/gh/InventivetalentDev/minecraft-assets@1.21.1/assets/minecraft/textures/item/gold_ingot.png" alt="">
-        <b>Nos classements</b><span>Là où on est dans le top 100 du serveur</span>
-      </a>
-      <a class="quick-card panel" href="/guide/">
-        <img src="https://cdn.jsdelivr.net/gh/InventivetalentDev/minecraft-assets@1.21.1/assets/minecraft/textures/item/writable_book.png" alt="">
-        <b>Guide du joueur</b><span>Venir, acheter, nous vendre tes items</span>
-      </a>
-    </div>
-  </section>
+    <section class="section">
+      <div class="wrap">
+        <div class="peek-head">
+          <div><p class="over">Les fondateurs</p><h2 class="h2">L'équipe</h2></div>
+          <a class="btn" href="/equipe/">Nous contacter →</a>
+        </div>
+        <div class="team-peek" id="teamPeek"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap quick">
+        <a class="quick-card panel" href="/carte/">
+          <img src="https://cdn.jsdelivr.net/gh/InventivetalentDev/minecraft-assets@1.21.1/assets/minecraft/textures/item/map.png" alt="">
+          <b>Coordonnées des shops</b><span>Chaque coffre avec ses X Y Z, par secteur</span>
+        </a>
+        <a class="quick-card panel" href="/classements/">
+          <img src="https://cdn.jsdelivr.net/gh/InventivetalentDev/minecraft-assets@1.21.1/assets/minecraft/textures/item/gold_ingot.png" alt="">
+          <b>Nos classements</b><span>Là où on est dans le top 100 du serveur</span>
+        </a>
+        <a class="quick-card panel" href="/guide/">
+          <img src="https://cdn.jsdelivr.net/gh/InventivetalentDev/minecraft-assets@1.21.1/assets/minecraft/textures/item/writable_book.png" alt="">
+          <b>Guide du joueur</b><span>Venir, acheter, nous vendre tes items</span>
+        </a>
+      </div>
+    </section>
+  </div>

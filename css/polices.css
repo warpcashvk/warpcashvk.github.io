@@ -1,5 +1,13 @@
 /* Polices hébergées sur le site (pas d'appel à Google Fonts : l'IP des visiteurs n'est pas transmise).
-   Lilita One, Inter, JetBrains Mono, Pixelify Sans : licence SIL Open Font License 1.1 (polices/OFL.txt). */
+   Lilita One, Inter, JetBrains Mono, Pixelify Sans, Unbounded : licence SIL Open Font License 1.1 (polices/OFL.txt). */
+/* Unbounded (titres) – latin, graisses 400 à 900 */
+@font-face {
+  font-family: 'Unbounded';
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url(/polices/unbounded.woff2) format('woff2');
+}
 /* Inter – latin-ext */
 @font-face {
   font-family: 'Inter';

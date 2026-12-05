@@ -23,38 +23,60 @@
 <meta name="twitter:title" content="Mentions légales et confidentialité – Warp Cash">
 <meta name="twitter:description" content="Mentions légales du site du warp Cash (site de joueurs non officiel, non professionnel) et ce qu&#x27;il fait de vos données : aucun cookie, aucun suivi.">
 <meta name="twitter:image" content="https://warpcashvk.github.io/img/og.jpg">
-<meta name="theme-color" content="#c6f548">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f4f6f9">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/img/icones/emeraude-192.png">
 <link rel="apple-touch-icon" href="/img/icones/apple-touch-icon.png">
 <link rel="preload" href="/polices/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/polices.css?v=18">
-<link rel="stylesheet" href="/css/style.css?v=18">
-<script src="/js/theme.js?v=18"></script>
+<link rel="preload" href="/polices/unbounded.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/polices.css?v=54">
+<link rel="stylesheet" href="/css/style.css?v=54">
+<script src="/js/theme.js?v=54"></script>
 </head>
 <body data-page="mentions">
 
+<a class="skip" href="#main">Aller au contenu</a>
 <header class="topbar" id="topbar">
-  <a class="brand" href="/">
-    <img src="https://cdn.jsdelivr.net/gh/InventivetalentDev/minecraft-assets@1.21.1/assets/minecraft/textures/item/emerald.png" alt="">
-    <span>Warp Cash</span>
+  <a class="brand" href="/" aria-label="Warp Cash, accueil">
+    <span class="medal"><img src="https://cdn.jsdelivr.net/gh/InventivetalentDev/minecraft-assets@1.21.1/assets/minecraft/textures/item/emerald.png" alt="" width="20" height="20"></span>
+    <span class="brand-name">Warp Cash</span>
   </a>
   <nav class="nav" id="nav" aria-label="Menu">
-    <a href="/">Accueil</a>
-    <a href="/zones/">Zones</a>
-    <a href="/prix/">Prix</a>
-    <a href="/carte/">Coordonnées</a>
-    <a href="/equipe/">Équipe</a>
-    <a href="/classements/">Classements</a>
-    <a href="/guide/">Guide</a>
+    <div class="nav-grp nav-plat">
+      <button class="nav-btn" type="button" aria-expanded="false" aria-controls="menu-warp">Le warp<svg class="nav-chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></button>
+      <div class="nav-panneau large" id="menu-warp">
+        <p class="nav-titre">Le warp</p>
+        <a class="nav-lien" href="/"><span class="nav-ico"><img src="https://cdn.jsdelivr.net/gh/InventivetalentDev/minecraft-assets@1.21.1/assets/minecraft/textures/item/emerald.png" alt="" width="22" height="22"></span><span class="nav-txt"><b>Accueil</b><small>Le warp en 3D, shop par shop</small></span></a>
+        <a class="nav-lien" href="/zones/"><span class="nav-ico"><img src="https://cdn.jsdelivr.net/gh/InventivetalentDev/minecraft-assets@1.21.1/assets/minecraft/textures/item/map.png" alt="" width="22" height="22"></span><span class="nav-txt"><b>Zones</b><small>La visite du warp en images</small></span></a>
+        <a class="nav-lien" href="/prix/"><span class="nav-ico"><img src="https://cdn.jsdelivr.net/gh/InventivetalentDev/minecraft-assets@1.21.1/assets/minecraft/textures/item/gold_ingot.png" alt="" width="22" height="22"></span><span class="nav-txt"><b>Prix</b><small>Nos prix en direct, comparés</small></span></a>
+        <a class="nav-lien" href="/carte/"><span class="nav-ico"><img src="https://cdn.jsdelivr.net/gh/InventivetalentDev/minecraft-assets@1.21.1/assets/minecraft/textures/item/compass_00.png" alt="" width="22" height="22"></span><span class="nav-txt"><b>Coordonnées</b><small>Les X Y Z de chaque shop</small></span></a>
+        <a class="nav-lien" href="/equipe/"><span class="nav-ico"><img src="https://cdn.jsdelivr.net/gh/InventivetalentDev/minecraft-assets@1.21.1/assets/minecraft/textures/item/name_tag.png" alt="" width="22" height="22"></span><span class="nav-txt"><b>Équipe</b><small>Les fondateurs, qui est en ligne</small></span></a>
+        <a class="nav-lien" href="/guide/"><span class="nav-ico"><img src="https://cdn.jsdelivr.net/gh/InventivetalentDev/minecraft-assets@1.21.1/assets/minecraft/textures/item/book.png" alt="" width="22" height="22"></span><span class="nav-txt"><b>Guide</b><small>Venir, acheter et vendre</small></span></a>
+      </div>
+    </div>
+    <div class="nav-grp" data-grp>
+      <button class="nav-btn" type="button" aria-expanded="false" aria-controls="menu-serveur">Outils serveur<svg class="nav-chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></button>
+      <div class="nav-panneau" id="menu-serveur">
+        <p class="nav-titre">Outils serveur</p>
+        <a class="nav-lien" href="/classements/"><span class="nav-ico"><img src="https://cdn.jsdelivr.net/gh/InventivetalentDev/minecraft-assets@1.21.1/assets/minecraft/textures/item/totem_of_undying.png" alt="" width="22" height="22"></span><span class="nav-txt"><b>Classements</b><small>Les tops de VikingCraft</small></span></a>
+        <a class="nav-lien" href="/cabine/"><span class="nav-ico"><img src="https://cdn.jsdelivr.net/gh/InventivetalentDev/minecraft-assets@1.21.1/assets/minecraft/textures/item/armor_stand.png" alt="" width="22" height="22"></span><span class="nav-txt"><b>Cabine d&#x27;essayage</b><small>Armures et armes du serveur en 3D</small></span></a>
+      </div>
+    </div>
   </nav>
-  <button class="btn btn-sm btn-accent cart-toggle" id="cartBtn" type="button" aria-controls="cart">
-    <img src="https://cdn.jsdelivr.net/gh/InventivetalentDev/minecraft-assets@1.21.1/assets/minecraft/textures/item/bundle.png" alt="">
-    <span class="cart-label">Panier</span> <b id="cartCount">0</b>
-  </button>
-  <button class="menu-btn" id="menuBtn" type="button" aria-controls="nav" aria-expanded="false" aria-label="Ouvrir le menu">
-    <span></span><span></span><span></span>
-  </button>
+  <div class="bar-actions" id="barActions">
+    <button class="icon-btn mode-btn" id="modeBtn" type="button" aria-label="Passer en mode sombre" title="Mode sombre">
+      <svg class="i-lune" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+      <svg class="i-soleil" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+    </button>
+    <button class="cart-toggle" id="cartBtn" type="button" aria-controls="cart" aria-label="Panier" title="Panier">
+      <img src="https://cdn.jsdelivr.net/gh/InventivetalentDev/minecraft-assets@1.21.1/assets/minecraft/textures/item/bundle.png" alt="" width="18" height="18">
+      <span class="cart-label">Panier</span> <b id="cartCount">0</b>
+    </button>
+    <button class="menu-btn" id="menuBtn" type="button" aria-controls="nav" aria-expanded="false" aria-label="Ouvrir le menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
 </header>
 
 <main id="main" class="guide">
@@ -84,6 +106,7 @@
     <div class="callout cta">
       <b>Nous contacter</b>
       <p>Par courrier électronique : <a data-mail href="#">adresse affichée avec JavaScript</a>.</p>
+      <noscript><p>Adresse : warpcashvk [arobase] gmail.com</p></noscript>
       <p>Sur Discord, en ajoutant l'un des comptes suivants :</p>
       <div class="discord-list" data-discord></div>
     </div>
@@ -112,7 +135,7 @@
       <li><b>Minecraft</b>, ses textures et ses images sont la propriété de Mojang AB / Microsoft. Elles sont utilisées dans le respect des <a href="https://www.minecraft.net/fr-fr/usage-guidelines" target="_blank" rel="noopener">règles d'utilisation de Minecraft</a>. Les textures sont chargées depuis le dépôt InventivetalentDev/minecraft-assets.</li>
       <li><b>Données en direct</b> (shops, prix, profils, classements) : API publique de VikingCraft (<a href="https://api.vikingcraft.fr" target="_blank" rel="noopener">api.vikingcraft.fr</a>).</li>
       <li><b>Skins</b> : le skin de shadowyahit provient de minecraftskins.com (auteur : mrjerkthatsnake4). Le personnage et la tête sont dessinés par le site à partir des fichiers de skin.</li>
-      <li><b>Polices</b> : Inter, Lilita One, JetBrains Mono et Pixelify Sans, sous licence <a href="/polices/OFL.txt">SIL Open Font License 1.1</a>.</li>
+      <li><b>Polices</b> : Inter, Lilita One, JetBrains Mono, Pixelify Sans et Unbounded, sous licence <a href="/polices/OFL.txt">SIL Open Font License 1.1</a>.</li>
       <li><b>Photographies du warp</b> : captures d'écran réalisées en jeu par l'équipe du warp Cash.</li>
     </ul>
   </section>
@@ -121,7 +144,7 @@
     <h2 class="h3">Article 6 – Données personnelles</h2>
 
     <h3 class="legal-h">6.1 – Données collectées</h3>
-    <p>Le site ne vous demande <b>aucune information</b> : il ne comporte ni compte, ni formulaire, ni publicité, ni outil de mesure d'audience.</p>
+    <p>Le site ne comporte ni compte, ni publicité, ni outil de mesure d'audience. La seule information que vous pouvez saisir est <b>votre pseudo Minecraft</b>, de façon facultative, dans la Cabine d'essayage : il sert à afficher votre skin et à repérer votre place dans les Classements. Il est conservé uniquement sur votre appareil (voir l'article 7) et peut figurer dans le lien de partage si vous choisissez de le partager. Le site ne nous le transmet jamais.</p>
 
     <h3 class="legal-h">6.2 – Services tiers</h3>
     <p>Comme pour tout site internet, votre navigateur contacte certains services pour afficher les pages. Chacun d'eux reçoit alors votre adresse IP et le type de votre navigateur. Le site ne leur transmet aucune autre information.</p>
@@ -129,12 +152,12 @@
       <li><b>GitHub</b> : hébergement du site. GitHub conserve des journaux techniques à des fins de sécurité. Il est certifié au titre du Data Privacy Framework, qui encadre le transfert de données de l'Union européenne vers les États-Unis. Pour en savoir plus, consultez sa <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">politique de confidentialité</a>.</li>
       <li><b>VikingCraft</b> (api.vikingcraft.fr) : prix, stocks, profils et classements en direct.</li>
       <li><b>jsDelivr</b> : textures des items Minecraft.</li>
-      <li><b>mc-heads.net</b> : uniquement en secours, si le skin d'un fondateur ne peut pas être chargé depuis le site.</li>
+      <li><b>mc-heads.net</b> : skins et têtes des joueurs. Il reçoit le pseudo saisi dans la Cabine, ainsi que les pseudos des joueurs affichés dans les Classements, pour renvoyer leur image.</li>
     </ul>
     <p>Les polices de caractères sont hébergées sur le site lui-même : aucune requête n'est adressée à Google.</p>
 
     <h3 class="legal-h">6.3 – Joueurs présentés sur le site</h3>
-    <p>Le site présente uniquement ses deux fondateurs : leurs pseudonymes et leurs statistiques de jeu publiques, issues de l'API publique de VikingCraft. Les comparaisons de prix n'affichent aucun pseudonyme d'autres joueurs.</p>
+    <p>Le site présente ses deux fondateurs ainsi que, sur la page Classements, les 100 premiers joueurs de chaque classement public du serveur : pseudonyme, tête du skin et score. Ces données sont publiques et proviennent de l'API publique de VikingCraft ; elles ne sont pas stockées par le site, hormis un cache d'une heure sur votre appareil. Ce traitement repose sur l'intérêt légitime (article 6.1.f du RGPD) : présenter les classements du serveur. Tout joueur peut demander que son pseudonyme ne soit plus affiché en nous écrivant à l'adresse indiquée à l'article 1. Les comparaisons de prix n'affichent aucun pseudonyme d'autres joueurs.</p>
 
     <h3 class="legal-h">6.4 – Vos droits</h3>
     <p>Conformément au règlement général sur la protection des données (RGPD) et à la loi Informatique et Libertés, vous disposez d'un droit d'accès, de rectification, d'effacement et d'opposition concernant les données qui vous concernent. Pour l'exercer, il vous suffit de nous écrire à l'adresse indiquée à l'article 1. Vous pouvez également adresser une réclamation à la <a href="https://www.cnil.fr/fr/plaintes" target="_blank" rel="noopener">CNIL</a>.</p>
@@ -150,7 +173,10 @@
           <tr><td><code>wc_cart</code></td><td>Votre panier</td><td>Jusqu'à ce que vous le vidiez</td></tr>
           <tr><td><code>wc_theme_off</code></td><td>Retient que vous avez désactivé le thème de saison</td><td>Jusqu'à la fermeture de l'onglet</td></tr>
           <tr><td><code>wc_shops</code>, <code>wc_players</code></td><td>Conserve les prix déjà chargés, pour passer d'une page à l'autre plus rapidement</td><td>3 minutes, onglet ouvert</td></tr>
-          <tr><td><code>wc_gh_token</code></td><td>Réservé à l'équipe : connexion à l'Espace équipe</td><td>Onglet ouvert, ou jusqu'à la déconnexion</td></tr>
+          <tr><td><code>wc_mode</code></td><td>Retient votre choix entre mode clair et mode sombre</td><td>Jusqu'à ce que vous changiez de mode</td></tr>
+          <tr><td><code>wc_pseudo</code></td><td>Le pseudo que vous avez saisi dans la Cabine (votre skin et votre place dans les Classements)</td><td>Jusqu'à ce que vous l'effaciez de la Cabine ou des réglages du navigateur</td></tr>
+          <tr><td><code>wc_boards2</code></td><td>Conserve les classements déjà chargés</td><td>1 heure</td></tr>
+          <tr><td><code>wc_gh_token</code></td><td>Réservé à l'équipe : connexion à l'Espace équipe</td><td>Onglet ouvert, ou jusqu'à la déconnexion si « Se souvenir sur cet appareil » est coché</td></tr>
         </tbody>
       </table>
     </div>
@@ -165,13 +191,15 @@
   <section id="article-9" class="guide-section wrap">
     <h2 class="h3">Article 9 – Droit applicable</h2>
     <p>Les présentes mentions sont régies par le droit français.</p>
-    <p class="muted">Dernière mise à jour : 26 octobre 2026.</p>
+    <p class="muted">Dernière mise à jour : 5 décembre 2026.</p>
   </section>
 
 </main>
 
 <footer class="footer">
-  <p class="footer-nav"><a href="/">Accueil</a> · <a href="/zones/">Zones</a> · <a href="/prix/">Prix</a> · <a href="/carte/">Coordonnées</a> · <a href="/equipe/">Équipe</a> · <a href="/classements/">Classements</a> · <a href="/guide/">Guide</a></p>
+  <p class="footer-brand"><span class="medal"><img src="https://cdn.jsdelivr.net/gh/InventivetalentDev/minecraft-assets@1.21.1/assets/minecraft/textures/item/emerald.png" alt="" width="20" height="20"></span> Warp Cash</p>
+  <p class="footer-nav"><span>Le warp</span> <a href="/">Accueil</a> · <a href="/zones/">Zones</a> · <a href="/prix/">Prix</a> · <a href="/carte/">Coordonnées</a> · <a href="/equipe/">Équipe</a> · <a href="/guide/">Guide</a></p>
+  <p class="footer-nav"><span>Outils serveur</span> <a href="/classements/">Classements</a> · <a href="/cabine/">Cabine d&#x27;essayage</a></p>
   <p>Site de joueurs fait par et pour le warp Cash · non affilié à VikingCraft · données <a href="https://api.vikingcraft.fr" target="_blank" rel="noopener">api.vikingcraft.fr</a></p>
   <p class="muted">Site non officiel Minecraft, ni approuvé par Mojang ou Microsoft, ni associé à eux. Minecraft et ses textures © Mojang AB.</p>
   <p><a href="/mentions-legales/">Mentions légales &amp; confidentialité</a> · <a href="/gestion/" class="staff-link">Espace équipe</a></p>
@@ -203,7 +231,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="/js/config.js?v=18"></script>
-<script src="/js/app.js?v=18"></script>
+<script src="/js/config.js?v=54"></script>
+<script src="/js/app.js?v=54"></script>
 </body>
 </html>

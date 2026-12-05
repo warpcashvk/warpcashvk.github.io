@@ -6,65 +6,88 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://cdn.jsdelivr.net https://mc-heads.net; connect-src 'self' https://api.vikingcraft.fr https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Classements de GambaleSempai et shadowyahit – VikingCraft FR</title>
-<meta name="description" content="Les places de GambaleSempai et shadowyahit dans le top 100 des classements de VikingCraft FR : fortune, niveau, collections…">
+<title>Classements VikingCraft FR – le top 100 de chaque classement</title>
+<meta name="description" content="Le top 100 de tous les classements publics de VikingCraft FR (fortune, niveau, mini-jeux, collections…), avec les places de GambaleSempai et shadowyahit.">
 <link rel="canonical" href="https://warpcashvk.github.io/classements/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Warp Cash – VikingCraft FR">
 <meta property="og:locale" content="fr_FR">
-<meta property="og:title" content="Classements de GambaleSempai et shadowyahit – VikingCraft FR">
-<meta property="og:description" content="Les places de GambaleSempai et shadowyahit dans le top 100 des classements de VikingCraft FR : fortune, niveau, collections…">
+<meta property="og:title" content="Classements VikingCraft FR – le top 100 de chaque classement">
+<meta property="og:description" content="Le top 100 de tous les classements publics de VikingCraft FR (fortune, niveau, mini-jeux, collections…), avec les places de GambaleSempai et shadowyahit.">
 <meta property="og:url" content="https://warpcashvk.github.io/classements/">
 <meta property="og:image" content="https://warpcashvk.github.io/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Warp Cash sur VikingCraft FR : /warp cash">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Classements de GambaleSempai et shadowyahit – VikingCraft FR">
-<meta name="twitter:description" content="Les places de GambaleSempai et shadowyahit dans le top 100 des classements de VikingCraft FR : fortune, niveau, collections…">
+<meta name="twitter:title" content="Classements VikingCraft FR – le top 100 de chaque classement">
+<meta name="twitter:description" content="Le top 100 de tous les classements publics de VikingCraft FR (fortune, niveau, mini-jeux, collections…), avec les places de GambaleSempai et shadowyahit.">
 <meta name="twitter:image" content="https://warpcashvk.github.io/img/og.jpg">
-<meta name="theme-color" content="#c6f548">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f4f6f9">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/img/icones/emeraude-192.png">
 <link rel="apple-touch-icon" href="/img/icones/apple-touch-icon.png">
 <link rel="preload" href="/polices/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/polices.css?v=18">
-<link rel="stylesheet" href="/css/style.css?v=18">
-<script src="/js/theme.js?v=18"></script>
+<link rel="preload" href="/polices/unbounded.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/polices.css?v=54">
+<link rel="stylesheet" href="/css/style.css?v=54">
+<script src="/js/theme.js?v=54"></script>
 </head>
 <body data-page="classements">
 
+<a class="skip" href="#main">Aller au contenu</a>
 <header class="topbar" id="topbar">
-  <a class="brand" href="/">
-    <img src="https://cdn.jsdelivr.net/gh/InventivetalentDev/minecraft-assets@1.21.1/assets/minecraft/textures/item/emerald.png" alt="">
-    <span>Warp Cash</span>
+  <a class="brand" href="/" aria-label="Warp Cash, accueil">
+    <span class="medal"><img src="https://cdn.jsdelivr.net/gh/InventivetalentDev/minecraft-assets@1.21.1/assets/minecraft/textures/item/emerald.png" alt="" width="20" height="20"></span>
+    <span class="brand-name">Warp Cash</span>
   </a>
   <nav class="nav" id="nav" aria-label="Menu">
-    <a href="/">Accueil</a>
-    <a href="/zones/">Zones</a>
-    <a href="/prix/">Prix</a>
-    <a href="/carte/">Coordonnées</a>
-    <a href="/equipe/">Équipe</a>
-    <a href="/classements/" class="on" aria-current="page">Classements</a>
-    <a href="/guide/">Guide</a>
+    <div class="nav-grp nav-plat">
+      <button class="nav-btn" type="button" aria-expanded="false" aria-controls="menu-warp">Le warp<svg class="nav-chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></button>
+      <div class="nav-panneau large" id="menu-warp">
+        <p class="nav-titre">Le warp</p>
+        <a class="nav-lien" href="/"><span class="nav-ico"><img src="https://cdn.jsdelivr.net/gh/InventivetalentDev/minecraft-assets@1.21.1/assets/minecraft/textures/item/emerald.png" alt="" width="22" height="22"></span><span class="nav-txt"><b>Accueil</b><small>Le warp en 3D, shop par shop</small></span></a>
+        <a class="nav-lien" href="/zones/"><span class="nav-ico"><img src="https://cdn.jsdelivr.net/gh/InventivetalentDev/minecraft-assets@1.21.1/assets/minecraft/textures/item/map.png" alt="" width="22" height="22"></span><span class="nav-txt"><b>Zones</b><small>La visite du warp en images</small></span></a>
+        <a class="nav-lien" href="/prix/"><span class="nav-ico"><img src="https://cdn.jsdelivr.net/gh/InventivetalentDev/minecraft-assets@1.21.1/assets/minecraft/textures/item/gold_ingot.png" alt="" width="22" height="22"></span><span class="nav-txt"><b>Prix</b><small>Nos prix en direct, comparés</small></span></a>
+        <a class="nav-lien" href="/carte/"><span class="nav-ico"><img src="https://cdn.jsdelivr.net/gh/InventivetalentDev/minecraft-assets@1.21.1/assets/minecraft/textures/item/compass_00.png" alt="" width="22" height="22"></span><span class="nav-txt"><b>Coordonnées</b><small>Les X Y Z de chaque shop</small></span></a>
+        <a class="nav-lien" href="/equipe/"><span class="nav-ico"><img src="https://cdn.jsdelivr.net/gh/InventivetalentDev/minecraft-assets@1.21.1/assets/minecraft/textures/item/name_tag.png" alt="" width="22" height="22"></span><span class="nav-txt"><b>Équipe</b><small>Les fondateurs, qui est en ligne</small></span></a>
+        <a class="nav-lien" href="/guide/"><span class="nav-ico"><img src="https://cdn.jsdelivr.net/gh/InventivetalentDev/minecraft-assets@1.21.1/assets/minecraft/textures/item/book.png" alt="" width="22" height="22"></span><span class="nav-txt"><b>Guide</b><small>Venir, acheter et vendre</small></span></a>
+      </div>
+    </div>
+    <div class="nav-grp ici" data-grp>
+      <button class="nav-btn" type="button" aria-expanded="false" aria-controls="menu-serveur">Outils serveur<svg class="nav-chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></button>
+      <div class="nav-panneau" id="menu-serveur">
+        <p class="nav-titre">Outils serveur</p>
+        <a class="nav-lien on" href="/classements/" aria-current="page"><span class="nav-ico"><img src="https://cdn.jsdelivr.net/gh/InventivetalentDev/minecraft-assets@1.21.1/assets/minecraft/textures/item/totem_of_undying.png" alt="" width="22" height="22"></span><span class="nav-txt"><b>Classements</b><small>Les tops de VikingCraft</small></span></a>
+        <a class="nav-lien" href="/cabine/"><span class="nav-ico"><img src="https://cdn.jsdelivr.net/gh/InventivetalentDev/minecraft-assets@1.21.1/assets/minecraft/textures/item/armor_stand.png" alt="" width="22" height="22"></span><span class="nav-txt"><b>Cabine d&#x27;essayage</b><small>Armures et armes du serveur en 3D</small></span></a>
+      </div>
+    </div>
   </nav>
-  <button class="btn btn-sm btn-accent cart-toggle" id="cartBtn" type="button" aria-controls="cart">
-    <img src="https://cdn.jsdelivr.net/gh/InventivetalentDev/minecraft-assets@1.21.1/assets/minecraft/textures/item/bundle.png" alt="">
-    <span class="cart-label">Panier</span> <b id="cartCount">0</b>
-  </button>
-  <button class="menu-btn" id="menuBtn" type="button" aria-controls="nav" aria-expanded="false" aria-label="Ouvrir le menu">
-    <span></span><span></span><span></span>
-  </button>
+  <div class="bar-actions" id="barActions">
+    <button class="icon-btn mode-btn" id="modeBtn" type="button" aria-label="Passer en mode sombre" title="Mode sombre">
+      <svg class="i-lune" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+      <svg class="i-soleil" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+    </button>
+    <button class="cart-toggle" id="cartBtn" type="button" aria-controls="cart" aria-label="Panier" title="Panier">
+      <img src="https://cdn.jsdelivr.net/gh/InventivetalentDev/minecraft-assets@1.21.1/assets/minecraft/textures/item/bundle.png" alt="" width="18" height="18">
+      <span class="cart-label">Panier</span> <b id="cartCount">0</b>
+    </button>
+    <button class="menu-btn" id="menuBtn" type="button" aria-controls="nav" aria-expanded="false" aria-label="Ouvrir le menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
 </header>
 
 <main id="main">
 
-  <section class="section">
+  <section class="section page-tete">
     <div class="wrap">
       <p class="over">Top serveur</p>
-      <h1 class="h2">Nos classements</h1>
-      <p class="lead">Là où on apparaît dans le top 100 des classements publics du serveur.</p>
+      <h1 class="h2">Classements VikingCraft</h1>
+      <p class="lead">Le top 100 de chaque classement public du serveur. Nos places sont surlignées en vert, et la tienne aussi si tu as tapé ton pseudo dans la cabine.</p>
       <div class="progress" id="lbProgress" hidden><div class="progress-bar" id="lbBar"></div><span id="lbText"></span></div>
+      <p class="sr-only" id="lbStatut" role="status" aria-live="polite"></p>
       <div class="boards" id="boards"></div>
     </div>
   </section>
@@ -72,7 +95,9 @@
 </main>
 
 <footer class="footer">
-  <p class="footer-nav"><a href="/">Accueil</a> · <a href="/zones/">Zones</a> · <a href="/prix/">Prix</a> · <a href="/carte/">Coordonnées</a> · <a href="/equipe/">Équipe</a> · <a href="/classements/">Classements</a> · <a href="/guide/">Guide</a></p>
+  <p class="footer-brand"><span class="medal"><img src="https://cdn.jsdelivr.net/gh/InventivetalentDev/minecraft-assets@1.21.1/assets/minecraft/textures/item/emerald.png" alt="" width="20" height="20"></span> Warp Cash</p>
+  <p class="footer-nav"><span>Le warp</span> <a href="/">Accueil</a> · <a href="/zones/">Zones</a> · <a href="/prix/">Prix</a> · <a href="/carte/">Coordonnées</a> · <a href="/equipe/">Équipe</a> · <a href="/guide/">Guide</a></p>
+  <p class="footer-nav"><span>Outils serveur</span> <a href="/classements/">Classements</a> · <a href="/cabine/">Cabine d&#x27;essayage</a></p>
   <p>Site de joueurs fait par et pour le warp Cash · non affilié à VikingCraft · données <a href="https://api.vikingcraft.fr" target="_blank" rel="noopener">api.vikingcraft.fr</a></p>
   <p class="muted">Site non officiel Minecraft, ni approuvé par Mojang ou Microsoft, ni associé à eux. Minecraft et ses textures © Mojang AB.</p>
   <p><a href="/mentions-legales/">Mentions légales &amp; confidentialité</a> · <a href="/gestion/" class="staff-link">Espace équipe</a></p>
@@ -104,7 +129,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="/js/config.js?v=18"></script>
-<script src="/js/app.js?v=18"></script>
+<script src="/js/config.js?v=54"></script>
+<script src="/js/app.js?v=54"></script>
 </body>
 </html>
