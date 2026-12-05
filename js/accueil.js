@@ -5,7 +5,7 @@
 //  - visite guidée sur rails (étapes dans js/config.js → visite)
 //  Les shops viennent de js/app.js (window.WC.shops + événement « wc:shops »).
 // =====================================================================
-import { lanceMaquette } from "./maquette.js?v=54";
+import { lanceMaquette } from "./maquette.js?v=55";
 
 const C = window.CONFIG;
 const WC = window.WC;

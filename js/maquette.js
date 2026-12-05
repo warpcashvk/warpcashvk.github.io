@@ -121,7 +121,7 @@ export async function lanceMaquette(conteneur, opts = {}) {
 
   let info = null, taille = [1, 1, 1];
   await new Promise((ok, ko) => {
-    const w = new Worker(new URL("./maquette-worker.js?v=54", import.meta.url));
+    const w = new Worker(new URL("./maquette-worker.js?v=55", import.meta.url));
     w.onmessage = ({ data: d }) => {
       if (d.erreur) { ko(new Error(d.erreur)); w.terminate(); return; }
       if (d.info) { info = d.info; taille = d.taille; return; }
