@@ -5,7 +5,7 @@
 //  - visite guidée sur rails (étapes dans js/config.js → visite)
 //  Les shops viennent de js/app.js (window.WC.shops + événement « wc:shops »).
 // =====================================================================
-import { lanceMaquette } from "./maquette.js?v=55";
+import { lanceMaquette } from "./maquette.js?v=56";
 
 const C = window.CONFIG;
 const WC = window.WC;
@@ -16,7 +16,7 @@ const large = () => innerWidth > 900;
 const esc = WC.esc;
 
 // plan de départ : l'île entière, qui tourne doucement
-const ACCUEIL = { cible: [127, 32, 322], az: -0.6, el: 0.4, dist: 250 };
+const ACCUEIL = { cible: [99, 148, 172], az: -0.6, el: 0.4, dist: 250 };
 // où placer l'île à l'écran selon ce qui est ouvert (fractions de l'écran)
 const DECALAGE = {
   accueil: () => (large() ? [0.27, 0.02] : [0, -0.27]),

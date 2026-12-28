@@ -121,7 +121,7 @@ export async function lanceMaquette(conteneur, opts = {}) {
 
   let info = null, taille = [1, 1, 1];
   await new Promise((ok, ko) => {
-    const w = new Worker(new URL("./maquette-worker.js?v=55", import.meta.url));
+    const w = new Worker(new URL("./maquette-worker.js?v=56", import.meta.url));
     w.onmessage = ({ data: d }) => {
       if (d.erreur) { ko(new Error(d.erreur)); w.terminate(); return; }
       if (d.info) { info = d.info; taille = d.taille; return; }
@@ -221,7 +221,7 @@ export async function lanceMaquette(conteneur, opts = {}) {
   { const a = vers(AMBIANCES[opts.ambiance] || AMBIANCES.jour); applique(a, a, 1); }
 
   // ── caméra
-  const ile = new THREE.Vector3(127, 32, 322);   // centre de l'île (repères de la maquette)
+  const ile = new THREE.Vector3(99, 148, 172);   // centre de l'île (repères de la maquette)
   const cam = { az: -0.6, el: 0.42, dist: 175, cible: ile.clone(), vitesse: reduit ? 0 : 0.035 };
   const enXY = d => (Array.isArray(d) ? d : [d || 0, 0]);
   let decalage = enXY(opts.decalage), decalageVu = [...decalage];

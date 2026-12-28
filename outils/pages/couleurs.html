@@ -1,0 +1,79 @@
+  <section class="section page-tete">
+    <div class="wrap">
+      <p class="over">Colore tes textes</p>
+      <h1 class="h2">Codes couleurs</h1>
+      <p class="lead">Écris ton texte, colore-le d'un clic et copie la commande prête à coller en jeu : nom d'armor stand ou préfixe de guilde avec dégradé.</p>
+
+      <div class="couleurs-modes" role="group" aria-label="Que veux-tu renommer ?">
+        <button type="button" class="couleurs-mode" data-type="stand" aria-pressed="true">Armor stand</button>
+        <button type="button" class="couleurs-mode" data-type="guilde" aria-pressed="false">Guilde</button>
+      </div>
+
+      <div class="couleurs-grille">
+        <div class="couleurs-pile couleurs-reglages">
+
+          <section class="couleurs-carte couleurs-saisie">
+            <label for="texte" id="titreTexte">Ton texte</label>
+            <div class="couleurs-ligne">
+              <input class="field couleurs-champ" id="texte" autocomplete="off" spellcheck="false">
+              <button class="btn btn-sm" type="button" id="annuler" title="Annuler (Ctrl+Z)">Annuler</button>
+            </div>
+            <p class="couleurs-cible"><span>Les couleurs s'appliquent à : <strong id="cible"></strong></span><button class="couleurs-lien" type="button" id="toutPrendre" hidden>Reprendre tout le texte</button></p>
+          </section>
+
+          <section class="couleurs-carte">
+            <h2>Couleur et style</h2>
+            <div class="couleurs-bloc couleurs-palette" id="couleurs"></div>
+            <div class="couleurs-bloc"><h3>Mise en forme</h3><div class="couleurs-rang" id="formats"></div></div>
+            <div class="couleurs-bloc"><h3>Écriture</h3><div class="couleurs-rang" id="ecritures"></div></div>
+          </section>
+
+          <section class="couleurs-carte">
+            <h2 id="titreSuite"></h2>
+            <div class="couleurs-bloc couleurs-suites" id="suites"></div>
+            <div class="couleurs-bloc"><h3 id="titreArrets"></h3><div class="couleurs-rang" id="arrets"></div></div>
+            <div class="couleurs-bloc" id="blocRepartition"><h3>Répartition</h3><div class="couleurs-rang" id="repartition"></div></div>
+          </section>
+
+          <section class="couleurs-carte" id="carteSymboles">
+            <h2>Symboles</h2>
+            <h3>Cadres autour du texte</h3><div class="couleurs-symb couleurs-cadres" id="cadres"></div>
+            <div id="symboles"></div>
+          </section>
+
+          <div class="couleurs-duo">
+            <section class="couleurs-carte">
+              <h2>Mes styles</h2>
+              <button class="btn couleurs-large" type="button" id="garder">Enregistrer ce style</button>
+              <ul class="couleurs-liste" id="styles"></ul><p class="couleurs-vide" id="stylesVide">Enregistre un style pour le remettre sur un autre texte en un clic.</p>
+            </section>
+            <section class="couleurs-carte">
+              <h2>Historique</h2>
+              <ul class="couleurs-liste" id="historique"></ul><p class="couleurs-vide" id="histoVide">Les textes que tu copies arrivent ici.</p>
+            </section>
+          </div>
+        </div>
+
+        <div class="couleurs-pile couleurs-cote">
+          <div class="couleurs-scene" role="img" aria-label="Aperçu en jeu">
+            <div class="couleurs-stand" id="mannequin" title="Glisse pour faire tourner l'armor stand"></div>
+            <div class="couleurs-plaque" id="plaque"><span><canvas id="apercuStand"></canvas></span></div>
+            <div class="couleurs-chat" id="chat"><p><canvas id="apercuG1"></canvas></p><p><canvas id="apercuG2"></canvas></p></div>
+          </div>
+          <section class="couleurs-carte couleurs-resultat">
+            <h2>Commande à coller en jeu</h2>
+            <p class="couleurs-code" id="commande"></p>
+            <div class="couleurs-compte"><span id="compteNom"></span><span id="compte"></span></div>
+            <div class="couleurs-jauge" id="jauge"><i></i></div>
+            <ul class="couleurs-avis" id="avis"></ul>
+            <div class="couleurs-actions">
+              <button class="btn btn-accent" type="button" id="copier">Copier la commande</button>
+              <button class="btn" type="button" id="copierTexte">Copier seulement le texte</button>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <p class="couleurs-note">Ton brouillon, tes styles et ton historique restent dans ton navigateur : rien n'est envoyé.</p>
+    </div>
+  </section>

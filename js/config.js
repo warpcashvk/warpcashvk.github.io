@@ -22,12 +22,10 @@ window.CONFIG = {
   //   az : tour autour du point (radians, 0 = vue depuis le sud), el : hauteur (0 = à plat, 1.5 = vue du dessus)
   //   dist : distance en blocs. Textes provisoires, à corriger librement.
   visite: [
-    { titre: "Bienvenue au Warp Cash", texte: "Une île au milieu de l'océan : le palais au sud, les fermes et les shops au nord.", cible: [116, 32, 250], az: -0.65, el: 0.5, dist: 340 },
-    { titre: "Le hall", texte: "L'arrivée sur l'île : l'allée, la fontaine et les jardins jusqu'au palais.", cible: [118, 38, 325], az: 0, el: 0.16, dist: 95 },
-    { titre: "La galerie du palais", texte: "Une rangée de shops : bâton de Blaze, fusées, papier, sucre, ficelle, os…", cible: [101, 38, 300], az: 0.35, el: 0.38, dist: 30, coupe: 6 },
-    { titre: "La tour des cultures", texte: "Une tour ronde à étages, cultivée du toit jusqu'au rez-de-chaussée.", cible: [98, 58, 128], az: -0.5, el: 0.18, dist: 65 },
-    { titre: "Les fermes en terrasses", texte: "Des étages de blé, carottes et pommes de terre récoltés automatiquement, face à la mer.", cible: [158, 40, 80], az: 0.45, el: 0.15, dist: 75 },
-    { titre: "La ferme à canne", texte: "Un puits vitré de cannes à sucre sur toute la hauteur, récoltées par pistons.", cible: [131, 45, 100], az: 0, el: 0.9, dist: 50 },
+    { titre: "Bienvenue au Warp Cash", texte: "Une île au milieu de l'océan : le palais au sud, les fermes et les shops au nord.", cible: [99, 148, 150], az: -0.65, el: 0.5, dist: 340 },
+    { titre: "Le hall", texte: "L'arrivée sur l'île : l'allée, la fontaine et les jardins jusqu'au palais.", cible: [90, 154, 175], az: 0, el: 0.16, dist: 95 },
+    { titre: "La galerie du palais", texte: "Une rangée de shops : bâton de Blaze, fusées, papier, sucre, ficelle, os…", cible: [70, 155, 165], az: 0.9, el: 1.05, dist: 70, coupe: 5 },
+    { titre: "Le port du nord", texte: "Derrière le palais : les jardins, le quai et ses shops, face à la mer.", cible: [115, 150, 30], az: 2.7, el: 0.35, dist: 100 },
   ],
 
   // Photos en jeu des boutiques (accueil) : au clic sur un repère, la caméra plonge vers la

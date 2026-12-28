@@ -11,7 +11,7 @@ import html
 import io
 import os
 
-VERSION = "55"
+VERSION = "56"
 SITE = "https://warpcashvk.github.io"
 TEX = "https://cdn.jsdelivr.net/gh/InventivetalentDev/minecraft-assets@1.21.1/assets/minecraft/textures/"
 ICI = os.path.dirname(os.path.abspath(__file__))
@@ -30,6 +30,7 @@ GROUPES = [
     ("serveur", "Outils serveur", [
         ("classements", "/classements/", "Classements", "item/totem_of_undying", "Les tops de VikingCraft"),
         ("cabine", "/cabine/", "Cabine d'essayage", "item/armor_stand", "Armures et armes du serveur en 3D"),
+        ("couleurs", "/couleurs/", "Codes couleurs", "item/red_dye", "Colore tes armor stands et ta guilde"),
     ]),
 ]
 MENU = [(k, u, n) for _, _, liens in GROUPES for k, u, n, _, _ in liens]
@@ -49,6 +50,8 @@ PAGES = [
          desc="Le top 100 de tous les classements publics de VikingCraft FR (fortune, niveau, mini-jeux, collections…), avec les places de GambaleSempai et shadowyahit."),
     dict(page="cabine", dossier="cabine", module="cabine", titre="Cabine d'essayage VikingCraft – essaie les armures du serveur en 3D",
          desc="Tape ton pseudo Minecraft et essaie en 3D, sur ton skin, toutes les armures moddées de VikingCraft FR, pièce par pièce."),
+    dict(page="couleurs", dossier="couleurs", module="couleurs", titre="Codes couleurs VikingCraft – armor stands et préfixes de guilde",
+         desc="Colore le nom de tes armor stands et le préfixe de ta guilde sur VikingCraft FR : couleurs, dégradés HEX, symboles, et la commande prête à copier."),
     dict(page="guide", dossier="guide", titre="Guide du joueur – Warp Cash VikingCraft", classe="guide",
          desc="Venir au warp Cash (/warp cash), acheter et vendre sur les shops de GambaleSempai et shadowyahit, les retrouver avec /market : le guide du joueur sur VikingCraft FR."),
     dict(page="mentions", dossier="mentions-legales", titre="Mentions légales et confidentialité – Warp Cash", classe="guide",
