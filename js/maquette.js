@@ -7,6 +7,7 @@
 import * as THREE from "./vendor/three.module.min.js";
 
 const BASE = new URL("../maquette/", import.meta.url).href;
+const VMAQ = "?v=57"; // mis à jour par outils/construire.py : force le rechargement des fichiers de la maquette
 const mobile = matchMedia("(pointer: coarse)").matches || Math.min(screen.width, screen.height) < 600;
 const reduit = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -65,7 +66,7 @@ export async function lanceMaquette(conteneur, opts = {}) {
   ciel.renderOrder = -1;
   scene.add(ciel);
 
-  const atlas = await new THREE.TextureLoader().loadAsync(BASE + "atlas.png");
+  const atlas = await new THREE.TextureLoader().loadAsync(BASE + "atlas.png" + VMAQ);
   atlas.colorSpace = THREE.SRGBColorSpace;
   atlas.magFilter = THREE.NearestFilter;
   atlas.minFilter = THREE.NearestMipmapLinearFilter;
@@ -121,7 +122,7 @@ export async function lanceMaquette(conteneur, opts = {}) {
 
   let info = null, taille = [1, 1, 1];
   await new Promise((ok, ko) => {
-    const w = new Worker(new URL("./maquette-worker.js?v=56", import.meta.url));
+    const w = new Worker(new URL("./maquette-worker.js?v=57", import.meta.url));
     w.onmessage = ({ data: d }) => {
       if (d.erreur) { ko(new Error(d.erreur)); w.terminate(); return; }
       if (d.info) { info = d.info; taille = d.taille; return; }
@@ -145,7 +146,7 @@ export async function lanceMaquette(conteneur, opts = {}) {
       if (d.fini) { w.terminate(); ok(d.quads); }
     };
     w.onerror = e => ko(new Error(e.message || "worker"));
-    w.postMessage({ base: BASE, mobile });
+    w.postMessage({ base: BASE, v: VMAQ, mobile });
   }).catch(e => { surErreur?.(e); throw e; });
 
   // mer infinie : surface animée + fond bleu profond (le fond marin est retiré à la conversion)
@@ -165,7 +166,7 @@ export async function lanceMaquette(conteneur, opts = {}) {
   const fondMat = coupable(new THREE.MeshBasicMaterial({ color: 0x14325e }));
   const teinteEau = new THREE.Color().setHex(info.teinteEau, THREE.SRGBColorSpace), fondBase = new THREE.Color(0x14325e);
   if (info.mer >= 0) {
-    const bande = await new THREE.ImageLoader().loadAsync(BASE + "eau.png");
+    const bande = await new THREE.ImageLoader().loadAsync(BASE + "eau.png" + VMAQ);
     const n = Math.max(1, Math.round(bande.height / bande.width)), w = bande.width;
     const toile = document.createElement("canvas"); toile.width = toile.height = w;
     const ctx = toile.getContext("2d");

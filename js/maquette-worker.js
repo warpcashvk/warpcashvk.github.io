@@ -7,10 +7,10 @@ const AO = [0.5, 0.66, 0.83, 1];
 const lin = c => Math.pow(c, 2.2);   // les couleurs de sommet sont multipliées en espace linéaire
 const TRANCHE = 32;
 
-async function charge(base) {
+async function charge(base, v = "") {
   const [info, bin] = await Promise.all([
-    fetch(base + "blocs.json").then(r => { if (!r.ok) throw new Error("blocs.json " + r.status); return r.json(); }),
-    fetch(base + "monde.bin").then(r => { if (!r.ok) throw new Error("monde.bin " + r.status); return r.body.pipeThrough(new DecompressionStream("gzip")); })
+    fetch(base + "blocs.json" + v).then(r => { if (!r.ok) throw new Error("blocs.json " + r.status); return r.json(); }),
+    fetch(base + "monde.bin" + v).then(r => { if (!r.ok) throw new Error("monde.bin " + r.status); return r.body.pipeThrough(new DecompressionStream("gzip")); })
       .then(s => new Response(s).arrayBuffer()),
   ]);
   const dv = new DataView(bin);
@@ -179,7 +179,7 @@ function maille(d, x0, z0) {
 
 self.onmessage = async e => {
   try {
-    const d = await charge(e.data.base);
+    const d = await charge(e.data.base, e.data.v);
     d.P = prepare(d.info);
     d.L = eclaire(d);
     const { info, sx, sy, sz } = d;

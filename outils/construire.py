@@ -11,7 +11,7 @@ import html
 import io
 import os
 
-VERSION = "56"
+VERSION = "57"
 SITE = "https://warpcashvk.github.io"
 TEX = "https://cdn.jsdelivr.net/gh/InventivetalentDev/minecraft-assets@1.21.1/assets/minecraft/textures/"
 ICI = os.path.dirname(os.path.abspath(__file__))
@@ -270,6 +270,7 @@ def versionne_modules():
     regles = [
         ("js/accueil.js", r'from "\./maquette\.js(\?v=\w+)?"', f'from "./maquette.js?v={VERSION}"'),
         ("js/maquette.js", r'"\./maquette-worker\.js(\?v=\w+)?"', f'"./maquette-worker.js?v={VERSION}"'),
+        ("js/maquette.js", r'const VMAQ = "\?v=\w+"', f'const VMAQ = "?v={VERSION}"'),
     ]
     for fichier, motif, remplace in regles:
         chemin = os.path.join(RACINE, fichier)
