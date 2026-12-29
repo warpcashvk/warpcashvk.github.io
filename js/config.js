@@ -57,13 +57,18 @@ window.CONFIG = {
     },
   ],
 
+  // Petits personnages 3D de l'accueil : ce qu'ils disent quand on clique dessus (dans l'ordre).
+  coucous: ["Coucou !", "Moi, c'est {pseudo} !", "Bienvenue au Warp Cash !", "Passe voir nos shops !"],
+
   // Pseudos EXACTS tels que l'API les connaît. Tous leurs shops sont affichés.
   // Le « grade » affiché est le niveau serveur renvoyé par l'API.
-  // skin : fichier PNG du skin (64×64) dans img/skins/. Le site dessine le perso et la tête
-  //        à partir de ce fichier. Laisser vide ("") = skin Steve par défaut.
+  // Le skin affiché est celui du compte Minecraft, relu en direct : il suit tout seul un changement de skin.
+  // compte : le pseudo du compte Minecraft, majuscules comprises (mc-heads.net garde parfois un vieux
+  //          skin par défaut pour une autre orthographe). Sans lui, on prend « pseudo ».
+  // skin   : fichier PNG (64×64) dans img/skins/, affiché seulement si le skin en direct est indisponible.
   fondateurs: [
-    { pseudo: "GambaleSempai", role: "Fondateur", skin: "img/skins/GambaleSempai.png" },
-    { pseudo: "shadowyahit", role: "Fondateur", skin: "img/skins/shadowyahit.png?v=2" },   // skin C.C. (minecraftskins.com, mrjerkthatsnake4)
+    { pseudo: "GambaleSempai", compte: "GambaleSempai", role: "Fondateur", skin: "img/skins/GambaleSempai.png" },
+    { pseudo: "shadowyahit", compte: "Shadowyahit", role: "Fondateur", skin: "img/skins/shadowyahit.png?v=2" },   // skin C.C. (minecraftskins.com, mrjerkthatsnake4)
   ],
 
   // Lien d'invitation Discord. Laisser vide ("") pour cacher le bouton.

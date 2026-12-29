@@ -53,6 +53,7 @@ lanceMaquette(scene, {
   scene.classList.add("pret");
   charge.classList.add("fini");
   if (WC.shops) recoit(WC.shops);
+  import("./bonshommes.js?v=60").then(b => b.lanceBonshommes($("#hero"))).catch(e => console.error(e));
 }).catch(e => {
   console.error(e);
   charge.textContent = "3D indisponible sur cet appareil";

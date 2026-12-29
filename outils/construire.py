@@ -271,6 +271,7 @@ def versionne_modules():
     import re
     regles = [
         ("js/accueil.js", r'from "\./maquette\.js(\?v=\w+)?"', f'from "./maquette.js?v={VERSION}"'),
+        ("js/accueil.js", r'"\./bonshommes\.js(\?v=\w+)?"', f'"./bonshommes.js?v={VERSION}"'),
         ("js/maquette.js", r'"\./maquette-worker\.js(\?v=\w+)?"', f'"./maquette-worker.js?v={VERSION}"'),
         ("js/maquette.js", r'const VMAQ = "\?v=\w+"', f'const VMAQ = "?v={VERSION}"'),
     ]
