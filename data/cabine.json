@@ -31,6 +31,7 @@
     "shovel",
     "hoe",
     "hammer",
+    "mace",
     "scythe",
     "spear",
     "trident",
@@ -39,6 +40,18 @@
     "crossbow",
     "fishing_rod",
     "shield"
+   ],
+   "cosmetiques": [
+    {
+     "o": "cosmetics_helmet",
+     "ou": "tete",
+     "nom": "Chapeau"
+    },
+    {
+     "o": "cosmetics_wings",
+     "ou": "dos",
+     "nom": "Ailes"
+    }
    ]
   },
   {
@@ -59,6 +72,7 @@
     "shovel",
     "hoe",
     "hammer",
+    "mace",
     "scythe",
     "spear",
     "trident",
@@ -67,6 +81,18 @@
     "crossbow",
     "fishing_rod",
     "shield"
+   ],
+   "cosmetiques": [
+    {
+     "o": "cosmetics_helmet",
+     "ou": "tete",
+     "nom": "Chapeau"
+    },
+    {
+     "o": "cosmetics_wings",
+     "ou": "dos",
+     "nom": "Ailes"
+    }
    ]
   },
   {
@@ -87,6 +113,7 @@
     "shovel",
     "hoe",
     "hammer",
+    "mace",
     "scythe",
     "spear",
     "trident",
@@ -95,6 +122,18 @@
     "crossbow",
     "fishing_rod",
     "shield"
+   ],
+   "cosmetiques": [
+    {
+     "o": "cosmetics_helmet",
+     "ou": "tete",
+     "nom": "Chapeau"
+    },
+    {
+     "o": "cosmetics_wings",
+     "ou": "dos",
+     "nom": "Ailes"
+    }
    ]
   },
   {
@@ -123,6 +162,18 @@
     "crossbow",
     "fishing_rod",
     "shield"
+   ],
+   "cosmetiques": [
+    {
+     "o": "cosmetics_helmet",
+     "ou": "tete",
+     "nom": "Chapeau"
+    },
+    {
+     "o": "cosmetics_wings",
+     "ou": "dos",
+     "nom": "Ailes"
+    }
    ]
   },
   {
@@ -151,6 +202,18 @@
     "crossbow",
     "fishing_rod",
     "shield"
+   ],
+   "cosmetiques": [
+    {
+     "o": "cosmetics_helmet",
+     "ou": "tete",
+     "nom": "Chapeau"
+    },
+    {
+     "o": "cosmetics_wings",
+     "ou": "dos",
+     "nom": "Ailes"
+    }
    ]
   },
   {
@@ -176,6 +239,18 @@
     "crossbow",
     "fishing_rod",
     "shield"
+   ],
+   "cosmetiques": [
+    {
+     "o": "cosmetics_helmet",
+     "ou": "tete",
+     "nom": "Chapeau"
+    },
+    {
+     "o": "cosmetics_wings",
+     "ou": "dos",
+     "nom": "Ailes"
+    }
    ]
   },
   {
@@ -204,6 +279,18 @@
     "crossbow",
     "fishing_rod",
     "shield"
+   ],
+   "cosmetiques": [
+    {
+     "o": "cosmetics_axolotl_tail",
+     "ou": "dos",
+     "nom": "Queue"
+    },
+    {
+     "o": "cosmetics_helmet",
+     "ou": "tete",
+     "nom": "Chapeau"
+    }
    ]
   },
   {
@@ -230,6 +317,18 @@
     "crossbow",
     "fishing_rod",
     "shield"
+   ],
+   "cosmetiques": [
+    {
+     "o": "cosmetics_backpack",
+     "ou": "dos",
+     "nom": "Sac à dos"
+    },
+    {
+     "o": "cosmetics_helmet",
+     "ou": "tete",
+     "nom": "Chapeau"
+    }
    ]
   },
   {
@@ -258,6 +357,51 @@
     "crossbow",
     "fishing_rod",
     "shield"
+   ],
+   "cosmetiques": [
+    {
+     "o": "cosmetics_flag",
+     "ou": "dos",
+     "nom": "Drapeau"
+    },
+    {
+     "o": "cosmetics_helmet",
+     "ou": "tete",
+     "nom": "Chapeau"
+    }
+   ]
+  },
+  {
+   "id": "noel_cosmetiques",
+   "nom": "Cosmétiques de Noël",
+   "pieces": {},
+   "outils": [],
+   "cosmetiques": [
+    {
+     "o": "elf_gift",
+     "ou": "dos",
+     "nom": "Cadeau de lutin"
+    },
+    {
+     "o": "elf_hat",
+     "ou": "tete",
+     "nom": "Bonnet de lutin"
+    },
+    {
+     "o": "gift_sack",
+     "ou": "dos",
+     "nom": "Hotte de cadeaux"
+    },
+    {
+     "o": "nutcracker_hat",
+     "ou": "tete",
+     "nom": "Casse-noisette"
+    },
+    {
+     "o": "santa_hat",
+     "ou": "tete",
+     "nom": "Bonnet de Noël"
+    }
    ]
   },
   {
@@ -286,6 +430,18 @@
     "crossbow",
     "fishing_rod",
     "shield"
+   ],
+   "cosmetiques": [
+    {
+     "o": "set_cosmetics_helmet",
+     "ou": "tete",
+     "nom": "Chapeau"
+    },
+    {
+     "o": "set_cosmetics_wings",
+     "ou": "dos",
+     "nom": "Ailes"
+    }
    ]
   },
   {
@@ -309,6 +465,23 @@
     "crossbow",
     "fishing_rod",
     "shield"
+   ],
+   "cosmetiques": [
+    {
+     "o": "cosmetics_bouquet",
+     "ou": "dos",
+     "nom": "Bouquet"
+    },
+    {
+     "o": "cosmetics_head",
+     "ou": "tete",
+     "nom": "Chapeau"
+    },
+    {
+     "o": "cosmetics_wings",
+     "ou": "dos",
+     "nom": "Ailes"
+    }
    ]
   },
   {
@@ -338,6 +511,18 @@
     "crossbow",
     "fishing_rod",
     "shield"
+   ],
+   "cosmetiques": [
+    {
+     "o": "cosmetics_helmet",
+     "ou": "tete",
+     "nom": "Chapeau"
+    },
+    {
+     "o": "cosmetics_wings",
+     "ou": "dos",
+     "nom": "Ailes"
+    }
    ]
   },
   {
@@ -365,6 +550,18 @@
     "crossbow",
     "fishing_rod",
     "shield"
+   ],
+   "cosmetiques": [
+    {
+     "o": "cosmetics_helmet",
+     "ou": "tete",
+     "nom": "Chapeau"
+    },
+    {
+     "o": "cosmetics_wings",
+     "ou": "dos",
+     "nom": "Ailes"
+    }
    ]
   },
   {
@@ -391,6 +588,18 @@
     "staff",
     "bow",
     "fishing_rod"
+   ],
+   "cosmetiques": [
+    {
+     "o": "cosmetics_wing",
+     "ou": "dos",
+     "nom": "Ailes"
+    },
+    {
+     "o": "head",
+     "ou": "tete",
+     "nom": "Chapeau"
+    }
    ]
   },
   {
@@ -416,6 +625,18 @@
     "crossbow",
     "fishing_rod",
     "shield"
+   ],
+   "cosmetiques": [
+    {
+     "o": "cosmetics_helmet",
+     "ou": "tete",
+     "nom": "Chapeau"
+    },
+    {
+     "o": "cosmetics_wings",
+     "ou": "dos",
+     "nom": "Ailes"
+    }
    ]
   },
   {
@@ -445,6 +666,23 @@
     "crossbow",
     "fishing_rod",
     "shield"
+   ],
+   "cosmetiques": [
+    {
+     "o": "cosmetics_backpack",
+     "ou": "dos",
+     "nom": "Sac à dos"
+    },
+    {
+     "o": "cosmetics_helmet",
+     "ou": "tete",
+     "nom": "Chapeau"
+    },
+    {
+     "o": "cosmetics_wings",
+     "ou": "dos",
+     "nom": "Ailes"
+    }
    ]
   },
   {
@@ -473,6 +711,18 @@
     "crossbow",
     "fishing_rod",
     "shield"
+   ],
+   "cosmetiques": [
+    {
+     "o": "cosmetics_helmet",
+     "ou": "tete",
+     "nom": "Chapeau"
+    },
+    {
+     "o": "cosmetics_wings",
+     "ou": "dos",
+     "nom": "Ailes"
+    }
    ]
   },
   {
@@ -493,11 +743,19 @@
     "shovel",
     "hoe",
     "hammer",
+    "mace",
     "spear",
     "staff",
     "bow",
     "fishing_rod",
     "shield"
+   ],
+   "cosmetiques": [
+    {
+     "o": "helmet_2",
+     "ou": "tete",
+     "nom": "Chapeau"
+    }
    ]
   },
   {
@@ -526,6 +784,18 @@
     "crossbow",
     "fishing_rod",
     "shield"
+   ],
+   "cosmetiques": [
+    {
+     "o": "cosmetics_helmet",
+     "ou": "tete",
+     "nom": "Chapeau"
+    },
+    {
+     "o": "cosmetics_wings",
+     "ou": "dos",
+     "nom": "Ailes"
+    }
    ]
   },
   {
@@ -547,6 +817,7 @@
     "shovel",
     "hoe",
     "hammer",
+    "mace",
     "scythe",
     "spear",
     "trident",
@@ -555,6 +826,23 @@
     "crossbow",
     "fishing_rod",
     "shield"
+   ],
+   "cosmetiques": [
+    {
+     "o": "cosmetics_backpack",
+     "ou": "dos",
+     "nom": "Sac à dos"
+    },
+    {
+     "o": "cosmetics_hat",
+     "ou": "tete",
+     "nom": "Chapeau"
+    },
+    {
+     "o": "cosmetics_wings",
+     "ou": "dos",
+     "nom": "Ailes"
+    }
    ]
   },
   {
@@ -582,6 +870,18 @@
     "crossbow",
     "fishing_rod",
     "shield"
+   ],
+   "cosmetiques": [
+    {
+     "o": "cosmetics_helmet",
+     "ou": "tete",
+     "nom": "Chapeau"
+    },
+    {
+     "o": "cosmetics_wings",
+     "ou": "dos",
+     "nom": "Ailes"
+    }
    ]
   },
   {
@@ -611,24 +911,18 @@
     "crossbow",
     "fishing_rod",
     "shield"
-   ]
-  },
-  {
-   "id": "noel",
-   "nom": "Noel",
-   "pieces": {},
-   "outils": [
-    "sword",
-    "greatsword",
-    "axe",
-    "pickaxe",
-    "shovel",
-    "hoe",
-    "hammer",
-    "scythe",
-    "spear",
-    "trident",
-    "staff"
+   ],
+   "cosmetiques": [
+    {
+     "o": "cosmetics_3d_helmet",
+     "ou": "tete",
+     "nom": "Chapeau"
+    },
+    {
+     "o": "cosmetics_wings",
+     "ou": "dos",
+     "nom": "Ailes"
+    }
    ]
   },
   {
@@ -653,6 +947,43 @@
     "crossbow",
     "fishing_rod",
     "shield"
+   ],
+   "cosmetiques": [
+    {
+     "o": "cosmetics_helmet",
+     "ou": "tete",
+     "nom": "Chapeau"
+    },
+    {
+     "o": "cosmetics_wings",
+     "ou": "dos",
+     "nom": "Ailes"
+    }
+   ]
+  },
+  {
+   "id": "noel",
+   "nom": "Noël",
+   "pieces": {},
+   "outils": [
+    "sword",
+    "greatsword",
+    "axe",
+    "pickaxe",
+    "shovel",
+    "hoe",
+    "hammer",
+    "scythe",
+    "spear",
+    "trident",
+    "staff"
+   ],
+   "cosmetiques": [
+    {
+     "o": "hat",
+     "ou": "tete",
+     "nom": "Chapeau"
+    }
    ]
   },
   {
@@ -682,6 +1013,28 @@
     "crossbow",
     "fishing_rod",
     "shield"
+   ],
+   "cosmetiques": [
+    {
+     "o": "cosmetics_backpack",
+     "ou": "dos",
+     "nom": "Sac à dos"
+    },
+    {
+     "o": "cosmetics_head",
+     "ou": "tete",
+     "nom": "Chapeau"
+    },
+    {
+     "o": "cosmetics_wings",
+     "ou": "dos",
+     "nom": "Ailes"
+    },
+    {
+     "o": "newyear_hat",
+     "ou": "tete",
+     "nom": "Chapeau du Nouvel an"
+    }
    ]
   },
   {
@@ -706,6 +1059,18 @@
     "crossbow",
     "fishing_rod",
     "shield"
+   ],
+   "cosmetiques": [
+    {
+     "o": "cosmetics_helmet",
+     "ou": "tete",
+     "nom": "Chapeau"
+    },
+    {
+     "o": "cosmetics_wings",
+     "ou": "dos",
+     "nom": "Ailes"
+    }
    ]
   },
   {
@@ -734,6 +1099,23 @@
     "crossbow",
     "fishing_rod",
     "shield"
+   ],
+   "cosmetiques": [
+    {
+     "o": "cosmetics_helmet",
+     "ou": "tete",
+     "nom": "Chapeau"
+    },
+    {
+     "o": "cosmetics_wings",
+     "ou": "dos",
+     "nom": "Ailes"
+    },
+    {
+     "o": "plny_newyear_2026_set_cosmetics_helmet",
+     "ou": "tete",
+     "nom": "Chapeau du Nouvel an"
+    }
    ]
   },
   {
@@ -758,6 +1140,28 @@
     "crossbow",
     "fishing_rod",
     "shield"
+   ],
+   "cosmetiques": [
+    {
+     "o": "cosmetics_backpack",
+     "ou": "dos",
+     "nom": "Sac à dos"
+    },
+    {
+     "o": "cosmetics_bamboo_backpack",
+     "ou": "dos",
+     "nom": "Sac bambou"
+    },
+    {
+     "o": "cosmetics_head",
+     "ou": "tete",
+     "nom": "Chapeau"
+    },
+    {
+     "o": "cosmetics_hood",
+     "ou": "tete",
+     "nom": "Capuche"
+    }
    ]
   },
   {
@@ -783,6 +1187,18 @@
     "crossbow",
     "fishing_rod",
     "shield"
+   ],
+   "cosmetiques": [
+    {
+     "o": "cosmetics_backpack",
+     "ou": "dos",
+     "nom": "Sac à dos"
+    },
+    {
+     "o": "cosmetics_crocodile_hat",
+     "ou": "tete",
+     "nom": "Chapeau crocodile"
+    }
    ]
   },
   {
@@ -806,6 +1222,23 @@
     "crossbow",
     "fishing_rod",
     "shield"
+   ],
+   "cosmetiques": [
+    {
+     "o": "cosmetics_backpack",
+     "ou": "dos",
+     "nom": "Sac à dos"
+    },
+    {
+     "o": "cosmetics_easter_helmet",
+     "ou": "tete",
+     "nom": "Chapeau"
+    },
+    {
+     "o": "cosmetics_wings",
+     "ou": "dos",
+     "nom": "Ailes"
+    }
    ]
   },
   {
@@ -835,6 +1268,18 @@
     "crossbow",
     "fishing_rod",
     "shield"
+   ],
+   "cosmetiques": [
+    {
+     "o": "cosmetics_backpack",
+     "ou": "dos",
+     "nom": "Sac à dos"
+    },
+    {
+     "o": "cosmetics_helmet",
+     "ou": "tete",
+     "nom": "Chapeau"
+    }
    ]
   },
   {
@@ -862,6 +1307,18 @@
     "crossbow",
     "fishing_rod",
     "shield"
+   ],
+   "cosmetiques": [
+    {
+     "o": "cosmetics_helmet",
+     "ou": "tete",
+     "nom": "Chapeau"
+    },
+    {
+     "o": "cosmetics_wings",
+     "ou": "dos",
+     "nom": "Ailes"
+    }
    ]
   },
   {
@@ -891,6 +1348,38 @@
     "crossbow",
     "fishing_rod",
     "shield"
+   ],
+   "cosmetiques": [
+    {
+     "o": "backpack_fox",
+     "ou": "dos",
+     "nom": "Sac renard"
+    },
+    {
+     "o": "cosmetics_fox_tails_v1",
+     "ou": "dos",
+     "nom": "Queues"
+    },
+    {
+     "o": "cosmetics_fox_tails_v2",
+     "ou": "dos",
+     "nom": "Neuf queues"
+    },
+    {
+     "o": "cosmetics_helmet",
+     "ou": "tete",
+     "nom": "Chapeau"
+    },
+    {
+     "o": "cosmetics_little_fox_hat",
+     "ou": "tete",
+     "nom": "Petit renard"
+    },
+    {
+     "o": "cosmetics_wings",
+     "ou": "dos",
+     "nom": "Ailes"
+    }
    ]
   },
   {
@@ -910,12 +1399,153 @@
     "pickaxe",
     "shovel",
     "hoe",
+    "mace",
     "spear",
     "staff",
     "bow",
     "crossbow",
     "fishing_rod",
     "shield"
+   ],
+   "cosmetiques": [
+    {
+     "o": "cosmetics_hat",
+     "ou": "tete",
+     "nom": "Chapeau"
+    },
+    {
+     "o": "cosmetics_wings",
+     "ou": "dos",
+     "nom": "Ailes"
+    }
+   ]
+  },
+  {
+   "id": "slimelab",
+   "nom": "SlimeLab",
+   "pieces": {},
+   "outils": [],
+   "cosmetiques": [
+    {
+     "o": "astronaut_hat",
+     "ou": "tete",
+     "nom": "Astronaute"
+    },
+    {
+     "o": "business_hat",
+     "ou": "tete",
+     "nom": "Homme d'affaires"
+    },
+    {
+     "o": "can_hat",
+     "ou": "tete",
+     "nom": "Casque à canettes"
+    },
+    {
+     "o": "captain_hat",
+     "ou": "tete",
+     "nom": "Capitaine"
+    },
+    {
+     "o": "chef_hat",
+     "ou": "tete",
+     "nom": "Toque de chef"
+    },
+    {
+     "o": "chicken_hat",
+     "ou": "tete",
+     "nom": "Poulet"
+    },
+    {
+     "o": "chief_hat",
+     "ou": "tete",
+     "nom": "Toque beige"
+    },
+    {
+     "o": "clown_hat",
+     "ou": "tete",
+     "nom": "Clown"
+    },
+    {
+     "o": "fantasy_hat",
+     "ou": "tete",
+     "nom": "Steampunk"
+    },
+    {
+     "o": "funnel_hat",
+     "ou": "tete",
+     "nom": "Chapeau rayé"
+    },
+    {
+     "o": "gentle_hat",
+     "ou": "tete",
+     "nom": "Chapeau à plume"
+    },
+    {
+     "o": "horn_hat",
+     "ou": "tete",
+     "nom": "Casque à cornes"
+    },
+    {
+     "o": "judge_hat",
+     "ou": "tete",
+     "nom": "Juge"
+    },
+    {
+     "o": "leprechaun_hat",
+     "ou": "tete",
+     "nom": "Leprechaun"
+    },
+    {
+     "o": "long_hat",
+     "ou": "tete",
+     "nom": "Haut-de-forme"
+    },
+    {
+     "o": "magician_hat",
+     "ou": "tete",
+     "nom": "Magicien"
+    },
+    {
+     "o": "miner_backpack",
+     "ou": "dos",
+     "nom": "Sac de mineur"
+    },
+    {
+     "o": "miner_hat",
+     "ou": "tete",
+     "nom": "Mineur"
+    },
+    {
+     "o": "pilot_hat",
+     "ou": "tete",
+     "nom": "Pilote"
+    },
+    {
+     "o": "rugby_hat",
+     "ou": "tete",
+     "nom": "Rugby"
+    },
+    {
+     "o": "sheriff_hat",
+     "ou": "tete",
+     "nom": "Shérif"
+    },
+    {
+     "o": "straw_hat",
+     "ou": "tete",
+     "nom": "Chapeau de paille"
+    },
+    {
+     "o": "traffic_cone_hat",
+     "ou": "tete",
+     "nom": "Cône de chantier"
+    },
+    {
+     "o": "tv_hat",
+     "ou": "tete",
+     "nom": "Télé"
+    }
    ]
   },
   {
@@ -944,6 +1574,18 @@
     "crossbow",
     "fishing_rod",
     "shield"
+   ],
+   "cosmetiques": [
+    {
+     "o": "cosmetics_helmet",
+     "ou": "tete",
+     "nom": "Chapeau"
+    },
+    {
+     "o": "cosmetics_wings",
+     "ou": "dos",
+     "nom": "Ailes"
+    }
    ]
   },
   {
@@ -969,6 +1611,18 @@
     "crossbow",
     "fishing_rod",
     "shield"
+   ],
+   "cosmetiques": [
+    {
+     "o": "cosmetics_hat",
+     "ou": "tete",
+     "nom": "Chapeau"
+    },
+    {
+     "o": "cosmetics_wings",
+     "ou": "dos",
+     "nom": "Ailes"
+    }
    ]
   },
   {
@@ -996,6 +1650,18 @@
     "crossbow",
     "fishing_rod",
     "shield"
+   ],
+   "cosmetiques": [
+    {
+     "o": "cosmetics_tengu_helmet",
+     "ou": "tete",
+     "nom": "Chapeau"
+    },
+    {
+     "o": "cosmetics_wings",
+     "ou": "dos",
+     "nom": "Ailes"
+    }
    ]
   },
   {
@@ -1016,6 +1682,7 @@
     "shovel",
     "hoe",
     "hammer",
+    "mace",
     "scythe",
     "spear",
     "trident",
@@ -1024,6 +1691,18 @@
     "crossbow",
     "fishing_rod",
     "shield"
+   ],
+   "cosmetiques": [
+    {
+     "o": "cosmetics_helmet",
+     "ou": "tete",
+     "nom": "Chapeau"
+    },
+    {
+     "o": "cosmetics_wings",
+     "ou": "dos",
+     "nom": "Ailes"
+    }
    ]
   },
   {
@@ -1051,6 +1730,18 @@
     "crossbow",
     "fishing_rod",
     "shield"
+   ],
+   "cosmetiques": [
+    {
+     "o": "cosmetics_cape",
+     "ou": "dos",
+     "nom": "Cape"
+    },
+    {
+     "o": "cosmetics_hat",
+     "ou": "tete",
+     "nom": "Chapeau"
+    }
    ]
   },
   {
@@ -1092,6 +1783,18 @@
     "crossbow",
     "fishing_rod",
     "shield"
+   ],
+   "cosmetiques": [
+    {
+     "o": "cosmetics_cape",
+     "ou": "dos",
+     "nom": "Cape"
+    },
+    {
+     "o": "cosmetics_helmet",
+     "ou": "tete",
+     "nom": "Chapeau"
+    }
    ]
   },
   {
@@ -1121,6 +1824,18 @@
     "crossbow",
     "fishing_rod",
     "shield"
+   ],
+   "cosmetiques": [
+    {
+     "o": "cosmetics_helmet",
+     "ou": "tete",
+     "nom": "Chapeau"
+    },
+    {
+     "o": "cosmetics_wings",
+     "ou": "dos",
+     "nom": "Ailes"
+    }
    ]
   }
  ],
@@ -1132,6 +1847,7 @@
   "shovel": "Pelle",
   "hoe": "Houe",
   "hammer": "Marteau",
+  "mace": "Masse",
   "scythe": "Faux",
   "spear": "Lance",
   "trident": "Trident",
@@ -1140,5 +1856,63 @@
   "crossbow": "Arbalète",
   "fishing_rod": "Canne à pêche",
   "shield": "Bouclier"
+ },
+ "cartes": {
+  "bee": "Abeille",
+  "allay": "Allay",
+  "spider": "Araignée",
+  "cave_spider": "Araignée venimeuse",
+  "strider": "Arpenteur",
+  "axolotl": "Axolotl",
+  "blaze": "Blaze",
+  "breeze": "Breeze",
+  "mooshroom": "Champimeuh",
+  "bat": "Chauve-souris",
+  "horse": "Cheval",
+  "skeleton_horse": "Cheval-squelette",
+  "goat": "Chèvre",
+  "pig": "Cochon",
+  "creeper": "Creeper",
+  "magma_cube": "Cube de magma",
+  "dolphin": "Dauphin",
+  "bogged": "Embourbé",
+  "enderman": "Enderman",
+  "endermite": "Endermite",
+  "evoker": "Évocateur",
+  "guardian": "Gardien",
+  "ghast": "Ghast",
+  "hoglin": "Hoglin",
+  "wolf": "Loup",
+  "sheep": "Mouton",
+  "drowned": "Noyé",
+  "ocelot": "Ocelot",
+  "parrot": "Perroquet",
+  "phantom": "Phantom",
+  "piglin": "Piglin",
+  "piglin_brute": "Piglin barbare",
+  "zombified_piglin": "Piglin zombifié",
+  "pillager": "Pillard",
+  "silverfish": "Poisson d'argent",
+  "pufferfish": "Poisson-globe",
+  "chicken": "Poulet",
+  "ravager": "Ravageur",
+  "fox": "Renard",
+  "shulker": "Shulker",
+  "slime": "Slime",
+  "witch": "Sorcière",
+  "skeleton": "Squelette",
+  "turtle": "Tortue",
+  "cow": "Vache",
+  "stray": "Vagabond",
+  "vex": "Vex",
+  "villager": "Villageois",
+  "vindicator": "Vindicateur",
+  "warden": "Warden",
+  "wither": "Wither",
+  "wither_skeleton": "Wither squelette",
+  "zoglin": "Zoglin",
+  "zombie": "Zombie",
+  "husk": "Zombie momifié",
+  "zombie_villager": "Zombie-villageois"
  }
 }

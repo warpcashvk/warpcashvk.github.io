@@ -20,7 +20,7 @@ const PSEUDO_OK = /^[A-Za-z0-9_]{3,16}$/;
 // icône vanilla de chaque type d'outil (le bouclier n'en a pas : dessiné en CSS)
 const ICONES_OUTILS = {
   sword: "item/iron_sword", greatsword: "item/netherite_sword", axe: "item/iron_axe", pickaxe: "item/iron_pickaxe",
-  shovel: "item/iron_shovel", hoe: "item/iron_hoe", hammer: "item/mace", scythe: "item/netherite_hoe",
+  shovel: "item/iron_shovel", hoe: "item/iron_hoe", hammer: "item/mace", mace: "item/mace", scythe: "item/netherite_hoe",
   spear: "item/arrow", trident: "item/trident", staff: "item/blaze_rod", bow: "item/bow",
   crossbow: "item/crossbow_standby", fishing_rod: "item/fishing_rod",
 };
@@ -33,7 +33,9 @@ const vue = $("#cabineVue"), charge = $("#cabineCharge"), etatPseudo = $("#pseud
 const champ = $("#pseudo"), filtre = $("#filtre"), liste = $("#tenues"), portee = $("#portee");
 let tenues = [], nomsOutils = {}, onglet = "armures", typeOutil = "sword";
 const porte = { casque: null, plastron: null, jambieres: null, bottes: null };   // id de la tenue par pièce
-const mains = { droite: null, gauche: null };   // { id: tenue, o: outil } par main
+const mains = { droite: null, gauche: null, tete: null, dos: null };   // { id: tenue, o: objet } par main, et cosmétiques portés
+const EMPLACEMENTS = { droite: "Main droite", gauche: "Main gauche", tete: "Sur la tête", dos: "Dans le dos" };
+let cartes = {}, typeCosm = "tete";   // cartes légendaires (tenues dans la main droite)
 
 // ---------- 3D ----------
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
@@ -151,7 +153,8 @@ async function construitArmure() {
   // pièces qui se touchent (jambe contre jambe, bras contre torse) : chacune est gonflée d'un poil
   // de plus que sa voisine, sinon leurs faces sont dans le même plan et scintillent
   const b = (w, h, d, u, v, g) => boite(w, h, d, u, v, g, 64, 32);
-  if (haut.casque) pose("haut", os.tete, b(8, 8, 8, 0, 0, 1), haut.casque, 0, 4, 0);
+  // un chapeau prend la place du casque
+  if (haut.casque && !mains.tete) pose("haut", os.tete, b(8, 8, 8, 0, 0, 1), haut.casque, 0, 4, 0);
   if (haut.plastron) {
     pose("haut", os.corps, b(8, 12, 4, 16, 16, 1), haut.plastron, 0, -6, 0);
     pose("haut", os.brasD, b(4, 12, 4, 40, 16, 1.04), haut.plastron, -1, -4, 0);
@@ -178,16 +181,27 @@ for (const [cote, bras, sx] of [["droite", os.brasD, -1], ["gauche", os.brasG, 1
   bras.add(g);
   main[cote] = g;
 }
+// cosmétiques : posés comme un objet « sur la tête » en jeu (CustomHeadLayer) ; ceux du dos suivent le corps
+for (const [ou, parent] of [["tete", os.tete], ["dos", os.corps]]) {
+  const g = new THREE.Group();
+  g.position.set(0, 4, 0);
+  g.rotation.y = Math.PI;
+  g.scale.setScalar(0.625);
+  parent.add(g);
+  main[ou] = g;
+}
 const modeles = new Map(), texOutils = new Map();
 const chargeModele = url => {
   if (!modeles.has(url)) modeles.set(url, fetch(url).then(r => { if (!r.ok) throw new Error(url); return r.json(); }));
   return modeles.get(url);
 };
-const matOutil = (url, images) => {
+const matOutil = (url, images, recto) => {
   if (!texOutils.has(url)) texOutils.set(url, new THREE.TextureLoader().loadAsync(url).then(t => {
     pixel(t);
     if (images > 1) { t.repeat.set(1, 1 / images); t.offset.set(0, 1 - 1 / images); }   // texture animée : 1re image
-    return matTexture(t);
+    const mat = matTexture(t);
+    if (recto) mat.side = THREE.FrontSide;
+    return mat;
   }));
   return texOutils.get(url);
 };
@@ -236,7 +250,7 @@ async function construitObjet(base, m) {
     geo.setAttribute("position", new THREE.Float32BufferAttribute(d.pos, 3));
     geo.setAttribute("uv", new THREE.Float32BufferAttribute(d.uv, 2));
     geo.computeVertexNormals();
-    const mesh = new THREE.Mesh(geo, await matOutil(base + tx.url, tx.images));
+    const mesh = new THREE.Mesh(geo, await matOutil(base + tx.url, tx.images, m.recto));
     mesh.position.set(-8, -8, -8);
     g.add(mesh);
   }
@@ -314,7 +328,7 @@ let tourMains = 0;
 async function construitMains() {
   const n = ++tourMains;
   const prets = {};
-  for (const cote of ["droite", "gauche"]) {
+  for (const cote in mains) {
     const h = mains[cote];
     if (!h) continue;
     try {
@@ -322,7 +336,7 @@ async function construitMains() {
       const m = await chargeModele(`${base}outils/${h.o}.json`);
       const objet = await construitObjet(base, m);
       // réglage « en main » du modèle ; la main gauche est le miroir de la droite
-      const d = (cote === "droite" ? m.droite : m.gauche || m.droite) || {};
+      const d = m.porte || (cote === "droite" ? m.droite : m.gauche || m.droite) || {};
       const t = d.translation || [0, 0, 0], r = d.rotation || [0, 0, 0], s = d.scale || [1, 1, 1];
       const g = cote === "gauche" ? -1 : 1, rad = Math.PI / 180;
       const affichage = new THREE.Group();
@@ -334,7 +348,8 @@ async function construitMains() {
     } catch (e) { console.warn("objet introuvable", h, e); }
   }
   if (n !== tourMains) return;
-  for (const cote of ["droite", "gauche"]) {
+  resize();
+  for (const cote in mains) {
     main[cote].children.forEach(c => { c.traverse(o => o.geometry?.dispose()); main[cote].remove(c); });
     if (prets[cote]) main[cote].add(prets[cote]);
   }
@@ -360,7 +375,8 @@ const resize = () => {
   renderer.setSize(w, h, false);
   camera.aspect = w / h;
   // sur un écran étroit, on recule pour garder le perso entier
-  camera.position.z = 92 * Math.max(1, 0.75 / camera.aspect);
+  // … et un peu plus avec un chapeau ou des ailes
+  camera.position.z = (mains.tete || mains.dos ? 110 : 92) * Math.max(1, 0.75 / camera.aspect);
   camera.updateProjectionMatrix();
 };
 new ResizeObserver(resize).observe(vue);
@@ -379,8 +395,8 @@ renderer.setAnimationLoop(() => {
     if (inactif > 2.5 && !reduit) angle += dt * 0.35;   // tourne doucement tout seul
   }
   joueur.rotation.y = angle;
-  // un bras qui tient un objet se lève un peu vers l'avant, comme en jeu
-  const leveD = mains.droite ? -0.314 : 0, leveG = mains.gauche ? -0.314 : 0;
+  // un bras qui tient un objet se lève un peu vers l'avant, comme en jeu (plus haut pour montrer une carte)
+  const leveD = mains.droite ? (mains.droite.id === "cartes" ? -1.25 : -0.314) : 0, leveG = mains.gauche ? -0.314 : 0;
   if (marche && !reduit) {
     tMarche += dt * 6;
     const s = Math.sin(tMarche) * 0.7;
@@ -427,23 +443,52 @@ $("#pseudoForm").addEventListener("submit", e => { e.preventDefault(); chargeSki
 // ---------- Liste des tenues ----------
 const icone = (t, p) => (t.pieces[p] ? `/img/cabine/${t.id}/${p}.png` : TEX + PIECES.find(x => x[0] === p)[2] + ".png");
 const typesOutils = $("#typesOutils"), astuce = $("#astuce");
-const tient = (t, o) => { const h = mains[mainDe(o)]; return !!h && h.id === t.id && h.o === o; };
+// nom et collection d'un objet porté (outil, cosmétique ou carte)
+function decrit(h, cote) {
+  if (h.id === "cartes") return `Carte ${cartes[h.o] || h.o}`;
+  const t = tenues.find(x => x.id === h.id);
+  const c = (cote === "tete" || cote === "dos") && t?.cosmetiques?.find(x => x.o === h.o);
+  return `${c ? c.nom : nomsOutils[h.o] || h.o} ${t?.nom || ""}`;
+}
+const COMMUNES = new Set(["slimelab", "noel_cosmetiques"]);   // pas une tenue : on met le nom de l'objet en premier
+const existe = (h, cote) => {
+  if (h.id === "cartes") return cote === "droite" && h.o in cartes;
+  const t = tenues.find(x => x.id === h.id);
+  if (cote === "tete" || cote === "dos") return !!t?.cosmetiques?.some(c => c.o === h.o && c.ou === cote);
+  return mainDe(h.o) === cote && !!t?.outils?.includes(h.o);
+};
+const bouton = (id, o, cote, nom, detail) => {
+  const h = mains[cote], oui = !!h && h.id === id && h.o === o;
+  return `<button type="button" class="arme${oui ? " portee-ok" : ""}" data-arme="${esc(id)}" data-objet="${esc(o)}" data-cote="${cote}" aria-pressed="${oui}">
+        ${icoArme(id, o)}<span><b>${esc(nom)}</b><small>${esc(oui ? (cote === "tete" || cote === "dos" ? "Porté" : "En main") : detail)}</small></span></button>`;
+};
 function dessineTypes() {
+  if (onglet === "cosmetiques") {
+    typesOutils.innerHTML = [["tete", "Tête"], ["dos", "Dos"]].map(([k, nom]) =>
+      `<button type="button" class="type-outil type-texte" data-type="${k}" aria-pressed="${k === typeCosm}"><span>${nom}</span></button>`).join("");
+    return;
+  }
   const dispo = Object.keys(nomsOutils).filter(o => tenues.some(t => t.outils?.includes(o)));
   typesOutils.innerHTML = dispo.map(o =>
     `<button type="button" class="type-outil" data-type="${o}" aria-pressed="${o === typeOutil}">${icoOutil(o)}<span>${esc(nomsOutils[o])}</span></button>`).join("");
 }
 function dessineListe() {
   const q = filtre.value.trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
-  const cherche = t => !q || t.nom.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").includes(q);
+  const contient = nom => !q || nom.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").includes(q);
+  const cherche = t => contient(t.nom);
+  if (onglet === "cosmetiques" || onglet === "cartes") {
+    const vus = onglet === "cartes"
+      ? Object.entries(cartes).filter(([, nom]) => contient(nom)).map(([o, nom]) => bouton("cartes", o, "droite", nom, "Légendaire"))
+      : tenues.flatMap(t => (t.cosmetiques || []).filter(c => c.ou === typeCosm && contient(`${c.nom} ${t.nom}`)).map(c => bouton(t.id, c.o, c.ou, ...(COMMUNES.has(t.id) ? [c.nom, t.nom] : [t.nom, c.nom]))));
+    $("#nbTenues").textContent = vus.length;
+    liste.innerHTML = vus.join("") || `<p class="cabine-vide">Rien ne correspond.</p>`;
+    guetteVignettes(liste);
+    return;
+  }
   if (onglet === "outils") {
     const vus = tenues.filter(t => t.outils?.includes(typeOutil) && cherche(t));
     $("#nbTenues").textContent = vus.length;
-    liste.innerHTML = vus.map(t => {
-      const oui = tient(t, typeOutil);
-      return `<button type="button" class="arme${oui ? " portee-ok" : ""}" data-arme="${esc(t.id)}" aria-pressed="${oui}">
-        ${icoArme(t.id, typeOutil)}<span><b>${esc(t.nom)}</b><small>${oui ? "En main" : typeOutil === "shield" ? "Main gauche" : "Main droite"}</small></span></button>`;
-    }).join("") || `<p class="cabine-vide">Aucune collection ne correspond.</p>`;
+    liste.innerHTML = vus.map(t => bouton(t.id, typeOutil, mainDe(typeOutil), t.nom, EMPLACEMENTS[mainDe(typeOutil)])).join("") || `<p class="cabine-vide">Aucune collection ne correspond.</p>`;
     guetteVignettes(liste);
     return;
   }
@@ -467,11 +512,12 @@ function dessinePortee() {
       <span><b>${esc(nom)}</b><small>${t ? esc(t.nom) : "Rien"}</small></span>
       ${t ? `<button class="porte-x" type="button" data-retire="${p}" aria-label="Retirer : ${esc(nom)}">✕</button>` : ""}
     </div>`;
-  }).join("") + [["droite", "Main droite"], ["gauche", "Main gauche"]].map(([cote, nom]) => {
-    const h = mains[cote], t = h && tenues.find(x => x.id === h.id);
+  }).join("") + Object.entries(EMPLACEMENTS).map(([cote, nom]) => {
+    const t = mains[cote], h = t;
+    const videIco = { droite: "sword", gauche: "shield" }[cote];
     return `<div class="porte${t ? " pleine" : ""}">
-      ${t ? icoArme(t.id, h.o) : icoOutil(cote === "gauche" ? "shield" : "sword")}
-      <span><b>${nom}</b><small>${t ? esc(`${nomsOutils[h.o] || h.o} ${t.nom}`) : "Rien"}</small></span>
+      ${t ? icoArme(h.id, h.o) : videIco ? icoOutil(videIco) : `<img src="${TEX}item/${cote === "tete" ? "carved_pumpkin" : "elytra"}.png" alt="" width="28" height="28">`}
+      <span><b>${nom}</b><small>${t ? esc(decrit(h, cote)) : "Rien"}</small></span>
       ${t ? `<button class="porte-x" type="button" data-retire="${cote}" aria-label="Retirer : ${nom}">✕</button>` : ""}
     </div>`;
   }).join("") + `<button class="btn btn-sm porte-tout" type="button" data-retire="tout">Tout retirer</button>`;
@@ -481,11 +527,19 @@ function maj() { dessineListe(); dessinePortee(); construitArmure(); construitMa
 function changeOnglet(o) {
   onglet = o;
   document.querySelectorAll("[data-onglet]").forEach(b => b.setAttribute("aria-pressed", b.dataset.onglet === o));
-  typesOutils.hidden = o !== "outils";
-  astuce.textContent = o === "outils"
-    ? "Choisis un type d'objet, puis une collection. Le bouclier va dans la main gauche, le reste dans la droite."
-    : "Clique sur le nom pour mettre toute la tenue, ou sur une pièce pour la mettre seule.";
-  liste.classList.toggle("armes", o === "outils");
+  typesOutils.hidden = o === "armures" || o === "cartes";
+  astuce.textContent = {
+    armures: "Clique sur le nom pour mettre toute la tenue, ou sur une pièce pour la mettre seule.",
+    outils: "Choisis un type d'objet, puis une collection. Le bouclier va dans la main gauche, le reste dans la droite.",
+    cosmetiques: "Un chapeau remplace le casque. Les ailes, sacs et capes vont dans le dos.",
+    cartes: "Les cartes à collectionner légendaires, à tenir dans la main droite.",
+  }[o];
+  liste.classList.toggle("armes", o !== "armures");
+  $("#titreListe").textContent = { cosmetiques: "Cosmétiques", cartes: "Cartes" }[o] || "Collections";
+  filtre.placeholder = o === "cartes" ? "Chercher une carte…" : "Chercher une collection…";
+  filtre.setAttribute("aria-label", filtre.placeholder.slice(0, -1));
+  filtre.value = "";
+  dessineTypes();
   dessineListe();
 }
 document.querySelector(".cabine-onglets").addEventListener("click", e => {
@@ -495,15 +549,15 @@ document.querySelector(".cabine-onglets").addEventListener("click", e => {
 typesOutils.addEventListener("click", e => {
   const b = e.target.closest("[data-type]");
   if (!b) return;
-  typeOutil = b.dataset.type;
+  if (onglet === "cosmetiques") typeCosm = b.dataset.type; else typeOutil = b.dataset.type;
   dessineTypes(); dessineListe();
 });
 
 liste.addEventListener("click", e => {
   const tout = e.target.closest("[data-tout]"), piece = e.target.closest("[data-piece]"), arme = e.target.closest("[data-arme]");
   if (arme) {
-    const cote = mainDe(typeOutil), t = tenues.find(x => x.id === arme.dataset.arme);
-    mains[cote] = tient(t, typeOutil) ? null : { id: t.id, o: typeOutil };
+    const { arme: id, objet: o, cote } = arme.dataset, h = mains[cote];
+    mains[cote] = h && h.id === id && h.o === o ? null : { id, o };
   } else if (tout) {
     const t = tenues.find(x => x.id === tout.dataset.tout);
     const deja = PIECES.every(([p]) => !(p in t.pieces) || porte[p] === t.id);
@@ -518,7 +572,7 @@ portee.addEventListener("click", e => {
   const b = e.target.closest("[data-retire]");
   if (!b) return;
   const r = b.dataset.retire;
-  if (r === "tout") { for (const p in porte) porte[p] = null; mains.droite = mains.gauche = null; }
+  if (r === "tout") { for (const p in porte) porte[p] = null; for (const c in mains) mains[c] = null; }
   else if (r in mains) mains[r] = null; else porte[r] = null;
   maj();
 });
@@ -544,15 +598,19 @@ $("#partage").addEventListener("click", () => (WC.copy ? WC.copy(lien(), "Lien")
     const d = await fetch("/data/cabine.json", { cache: "no-cache" }).then(r => r.json());
     tenues = d.tenues || [];
     nomsOutils = d.outils || {};
+    cartes = d.cartes || {};
     const q = new URLSearchParams(location.search);
     for (const [p] of PIECES) { const id = q.get(p); if (id && tenues.some(t => t.id === id)) porte[p] = id; }
     for (const cote in mains) {
       const v = q.get(cote) || "", i = v.lastIndexOf(".");
       const id = v.slice(0, i), o = v.slice(i + 1);
-      if (mainDe(o) === cote && tenues.some(t => t.id === id && t.outils?.includes(o))) mains[cote] = { id, o };
+      if (existe({ id, o }, cote)) mains[cote] = { id, o };
     }
     dessineTypes();
-    if (mains.droite || mains.gauche) { typeOutil = (mains.droite || mains.gauche).o; dessineTypes(); changeOnglet("outils"); }
+    const enMain = mains.droite || mains.gauche;
+    if (enMain?.id === "cartes") changeOnglet("cartes");
+    else if (enMain) { typeOutil = enMain.o; changeOnglet("outils"); }
+    else if (mains.tete || mains.dos) { typeCosm = mains.tete ? "tete" : "dos"; changeOnglet("cosmetiques"); }
     const pseudo = q.get("pseudo") || (() => { try { return localStorage.getItem("wc_pseudo"); } catch { return null; } })() || "";
     champ.value = PSEUDO_OK.test(pseudo) ? pseudo : "";
     maj();

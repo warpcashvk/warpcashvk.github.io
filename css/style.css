@@ -729,13 +729,14 @@ body:not([data-page="accueil"]) {
   background: url("https://cdn.jsdelivr.net/gh/InventivetalentDev/minecraft-assets@1.21.1/assets/minecraft/textures/entity/shield_base_nopattern.png") -1.25px -1.25px / 80px 80px no-repeat;
   image-rendering: pixelated;
 }
-.cabine-onglets { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; margin-top: 6px; border-radius: 999px; background: var(--inset); border: 1px solid var(--line); }
+.cabine-onglets { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; margin-top: 6px; border-radius: 26px; background: var(--inset); border: 1px solid var(--line); }
 .cabine-onglet { min-height: 40px; border: 0; border-radius: 999px; background: none; color: var(--soft); font: 700 14px var(--display); cursor: pointer; }
 .cabine-onglet[aria-pressed="true"] { background: var(--panel); color: var(--text); box-shadow: var(--ombre); }
 .types-outils { display: flex; flex-wrap: wrap; gap: 6px; }
 .types-outils[hidden] { display: none; }
 .type-outil { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 4px 12px 4px 6px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--text); font: 600 13px var(--body); cursor: pointer; }
 .type-outil img { width: 28px; height: 28px; image-rendering: pixelated; }
+.type-outil.type-texte { padding: 4px 16px; }
 .type-outil .ico-bouclier { transform: scale(.85); margin: 0 4px; }
 .type-outil[aria-pressed="true"] { background: var(--ink); color: var(--ink-text); border-color: var(--ink); }
 .tenues.armes { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; }
