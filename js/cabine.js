@@ -516,7 +516,7 @@ function dessinePortee() {
     const t = mains[cote], h = t;
     const videIco = { droite: "sword", gauche: "shield" }[cote];
     return `<div class="porte${t ? " pleine" : ""}">
-      ${t ? icoArme(h.id, h.o) : videIco ? icoOutil(videIco) : `<img src="${TEX}item/${cote === "tete" ? "carved_pumpkin" : "elytra"}.png" alt="" width="28" height="28">`}
+      ${t ? icoArme(h.id, h.o) : videIco ? icoOutil(videIco) : `<img src="${TEX}${cote === "tete" ? "block/carved_pumpkin" : "item/elytra"}.png" alt="" width="28" height="28">`}
       <span><b>${nom}</b><small>${t ? esc(decrit(h, cote)) : "Rien"}</small></span>
       ${t ? `<button class="porte-x" type="button" data-retire="${cote}" aria-label="Retirer : ${nom}">✕</button>` : ""}
     </div>`;
