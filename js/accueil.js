@@ -5,7 +5,7 @@
 //  - visite guidée sur rails (étapes dans js/config.js → visite)
 //  Les shops viennent de js/app.js (window.WC.shops + événement « wc:shops »).
 // =====================================================================
-import { lanceMaquette } from "./maquette.js?v=59";
+import { lanceMaquette } from "./maquette.js?v=60";
 
 const C = window.CONFIG;
 const WC = window.WC;
@@ -62,7 +62,6 @@ lanceMaquette(scene, {
 
 document.addEventListener("wc:mode", () => M?.setAmbiance(ambiance(), 1.6));
 document.addEventListener("wc:shops", e => recoit(e.detail));
-document.addEventListener("wc:panier", () => { if (etat.actif) remplitFiche(); });
 addEventListener("resize", () => M?.setDecalage(DECALAGE[etat.vue]()));
 
 // ---------- Boutiques de la maquette ----------
@@ -347,16 +346,6 @@ function fermeBulle(rendFocus = false) {
 
 hero.addEventListener("click", e => { if (bulleShop && !e.target.closest(".bulle-photo, .point-photo")) fermeBulle(); });
 addEventListener("resize", () => { if (photoActive) placePoints(); });
-document.addEventListener("wc:panier", () => {
-  // le panier a changé : on redessine la carte de la bulle (quantités)
-  const bulle = points.querySelector(".bulle-photo");
-  if (!bulle || !bulleShop) return;
-  const s = (WC.shops || []).find(o => o.id === bulleShop.s.id) || bulleShop.s;
-  bulleShop.s = s;
-  bulle.querySelector(".card")?.remove();
-  bulle.insertAdjacentHTML("beforeend", WC.shopCard(s));
-});
-
 function remplitFiche() {
   const G = etat.actif;
   if (!G) return;

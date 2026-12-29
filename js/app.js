@@ -455,6 +455,7 @@ function cmpLine(s) {
   return u > c.max ? { cls: "good", txt: `Ailleurs jusqu'à ${money(c.max)}` } : null;
 }
 
+const addTitre = (nom, dedans) => `aria-label="${dedans ? "Retirer" : "Ajouter"} ${esc(nom)} ${dedans ? "du" : "au"} panier" title="${dedans ? "Dans le panier (cliquer pour retirer)" : "Ajouter au panier"}"`;
 function shopCard(s) {
   const sell = s.type === "sell", out = s.remainingStock <= 0, u = unit(s);
   const pct = Math.min(100, s.remainingStock / Math.max(FULL_STOCK, s.remainingStock) * 100);
@@ -464,7 +465,7 @@ function shopCard(s) {
     : (out ? `<span class="badge b-out">Complet</span>` : `Encore ${num(s.remainingStock)}`);
   const cmp = cmpLine(s), inCart = S.cart[s.id];
   return `
-  <article class="card panel${out ? " out" : ""}">
+  <article class="card panel${out ? " out" : ""}" data-id="${esc(s.id)}">
     <div class="card-top">
       <span class="slot">${icon(s.material)}</span>
       <div class="card-badges">${s.promo ? `<span class="badge b-promo">${esc(s.promo)}</span>` : ""}${publicBadge(s)}</div>
@@ -476,7 +477,7 @@ function shopCard(s) {
     ${cmp ? `<div class="card-cmp tip ${cmp.cls}" tabindex="0" data-tip="${esc(compareTip(s))}">${esc(cmp.txt)}</div>` : ""}
     <div class="card-foot">
       <div class="card-stock">${stockTxt}<div class="bar ${barCls}"><i style="width:${pct}%"></i></div></div>
-      ${sell ? `<button class="add${inCart ? " in" : ""}" type="button" data-add="${esc(s.id)}" ${out ? "disabled" : ""} aria-label="${inCart ? "Retirer" : "Ajouter"} ${esc(s.name)} ${inCart ? "du" : "au"} panier" title="${inCart ? "Dans le panier (cliquer pour retirer)" : "Ajouter au panier"}">${inCart ? "✓" : "+"}</button>` : ""}
+      ${sell ? `<button class="add${inCart ? " in" : ""}" type="button" data-add="${esc(s.id)}" data-nom="${esc(s.name)}" ${out ? "disabled" : ""} ${addTitre(s.name, !!inCart)}><span class="add-txt">Ajouter au panier</span><svg class="add-ok" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15.5" pathLength="1"/><path d="m13.2 20.6 4.7 4.7 9.2-10" pathLength="1"/></svg></button>` : ""}
     </div>
   </article>`;
 }
@@ -493,14 +494,53 @@ function renderShops() {
   $("#modeHint").textContent = v.mode === "sell"
     ? "Ce que tu peux acheter sur nos shops. Survole « Ailleurs dès » (quand il apparaît) pour le détail des autres shops et de l'HDV."
     : "Ce qu'on te rachète : viens vendre tes items sur ces shops.";
-  if (!list.length) { $("#shopList").innerHTML = `<p class="empty panel">Aucun shop ne correspond.</p>`; return; }
-  $("#shopList").innerHTML = catOrder(new Set(list.map(s => s.cat))).map(c => {
+  const html = !list.length ? `<p class="empty panel">Aucun shop ne correspond.</p>` : catOrder(new Set(list.map(s => s.cat))).map(c => {
     const g = list.filter(s => s.cat === c);
     // ruptures en fin de groupe
     const sorted = [...g.filter(s => s.remainingStock > 0), ...g.filter(s => s.remainingStock <= 0)];
-    return `<section class="cat-group"><h3 class="cat-title">${esc(c)} <small>${g.length}</small></h3>
+    return `<section class="cat-group"><h3 class="cat-title" data-id="cat:${esc(c)}">${esc(c)} <small>${g.length}</small></h3>
       <div class="cards">${sorted.map(shopCard).join("")}</div></section>`;
   }).join("");
+  glisseListe($("#shopList"), html);
+}
+
+// Remplace la liste en faisant glisser les cartes restantes vers leur nouvelle place ;
+// les nouvelles arrivent en fondu, les autres s'effacent. Une carte identique est réutilisée
+// telle quelle (son image ne clignote pas).
+const calme = matchMedia("(prefers-reduced-motion: reduce)");
+function glisseListe(box, html) {
+  box.querySelectorAll(".fantome").forEach(f => f.remove());
+  const avant = new Map(), origine = box.getBoundingClientRect();
+  const visible = r => r.bottom > -100 && r.top < innerHeight + 100;
+  for (const el of box.querySelectorAll("[data-id]")) avant.set(el.dataset.id, { el, r: el.getBoundingClientRect() });
+  box.innerHTML = html;
+  for (const el of [...box.querySelectorAll("[data-id]")]) {
+    const src = el.outerHTML, a = avant.get(el.dataset.id);
+    if (a?.el._src === src) { a.el.getAnimations().forEach(x => x.cancel()); el.replaceWith(a.el); }
+    else el._src = src;
+  }
+  if (!avant.size || calme.matches) return;
+  const bouge = [];
+  for (const el of box.querySelectorAll("[data-id]")) {
+    const a = avant.get(el.dataset.id), r = el.getBoundingClientRect();
+    avant.delete(el.dataset.id);
+    const dx = a ? a.r.left - r.left : 0, dy = a ? a.r.top - r.top : 0;
+    if (!visible(r) && !(a && visible(a.r))) continue;
+    if (a && !dx && !dy) continue;
+    // un trajet plus long que l'écran se lirait comme un éclair : simple fondu
+    bouge.push([el, a && Math.hypot(dx, dy) < innerHeight ? [{ transform: `translate(${dx}px, ${dy}px)` }, { transform: "none" }]
+      : [{ opacity: 0, transform: "scale(.96)" }, { opacity: 1, transform: "none" }]]);
+  }
+  for (const { el, r } of avant.values()) {
+    if (!visible(r)) continue;
+    el.getAnimations().forEach(x => x.cancel());
+    el.classList.add("fantome"); el.inert = true;
+    delete el.dataset.id;
+    Object.assign(el.style, { left: `${r.left - origine.left}px`, top: `${r.top - origine.top}px`, width: `${r.width}px`, height: `${r.height}px` });
+    box.append(el);
+    el.animate([{ opacity: 1 }, { opacity: 0, transform: "scale(.96)" }], { duration: 150, easing: "ease-in", fill: "forwards" }).finished.then(() => el.remove(), () => {});
+  }
+  for (const [el, pas] of bouge) el.animate(pas, { duration: 250, easing: "cubic-bezier(.2, .7, .2, 1)" });
 }
 function refreshList() { renderFilters(); renderShops(); }
 
@@ -524,10 +564,37 @@ function renderTeamPeek() {
     </div>`;
   }).join("");
 }
+// Le panier a changé : seuls les boutons changent d'état (la page n'est pas redessinée,
+// l'animation se joue et le bouton garde le focus)
 function refreshCards() {
-  if ($("#shopList")) renderShops();
-  if ($("#deals")) renderDeals();
-  document.dispatchEvent(new Event("wc:panier"));
+  for (const b of document.querySelectorAll("[data-add]")) {
+    const dedans = !!S.cart[b.dataset.add];
+    if (b.classList.contains("in") === dedans) continue;
+    b.classList.toggle("in", dedans);
+    b.setAttribute("aria-label", `${dedans ? "Retirer" : "Ajouter"} ${b.dataset.nom} ${dedans ? "du" : "au"} panier`);
+    b.title = dedans ? "Dans le panier (cliquer pour retirer)" : "Ajouter au panier";
+  }
+}
+
+// L'icône de l'objet vole de sa carte au bouton du panier, puis le compteur rebondit
+function voleAuPanier(bouton) {
+  const img = bouton?.closest(".card")?.querySelector(".slot img"), but = $("#cartBtn img"), n = $("#cartCount");
+  if (calme.matches || !img || !but) return;
+  const a = img.getBoundingClientRect(), b = but.getBoundingClientRect();
+  const o = img.cloneNode();
+  o.className = "vol-objet"; o.removeAttribute("loading"); o.setAttribute("aria-hidden", "true");
+  Object.assign(o.style, { left: `${a.left}px`, top: `${a.top}px`, width: `${a.width}px`, height: `${a.height}px` });
+  document.body.append(o);
+  const dx = b.left + b.width / 2 - a.left - a.width / 2, dy = b.top + b.height / 2 - a.top - a.height / 2;
+  const haut = Math.min(0, dy) * .75 - 40;   // la trajectoire monte d'abord, puis file vers le panier
+  o.animate([
+    { transform: "none", opacity: 1 },
+    { transform: `translate(${dx * .4}px, ${haut}px) scale(1.15)`, opacity: 1, offset: .5 },
+    { transform: `translate(${dx}px, ${dy}px) scale(.35)`, opacity: .6 },
+  ], { duration: 620, easing: "cubic-bezier(.45, .05, .4, 1)" }).finished.catch(() => {}).then(() => {
+    o.remove();
+    n.animate([{ transform: "scale(1)" }, { transform: "scale(1.45)" }, { transform: "scale(.92)" }, { transform: "scale(1)" }], { duration: 380, easing: "ease-out" });
+  });
 }
 
 // ---------- Panier ----------
@@ -543,10 +610,10 @@ function loadCart() {
   return out;
 }
 const snap = (s, q) => ({ q, n: s.name, m: s.material, u: unit(s), o: s.ownerName, max: Math.max(1, s.remainingStock) });
-function addToCart(id) {
+function addToCart(id, bouton) {
   const s = S.ours.find(x => x.id === id); if (!s) return;
   if (S.cart[id]) { delete S.cart[id]; toast(`${s.name} retiré du panier`); }
-  else { S.cart[id] = snap(s, Math.min(64 * (s.stackAmount || 1), s.remainingStock)); toast(`${s.name} ajouté au panier`); }
+  else { S.cart[id] = snap(s, Math.min(64 * (s.stackAmount || 1), s.remainingStock)); toast(`${s.name} ajouté au panier`); voleAuPanier(bouton); }
   saveCart(); renderCart(); refreshCards();
 }
 // Avec des données fraîches : prix et stocks à jour, shops disparus oubliés
@@ -569,6 +636,7 @@ function renderCart() {
       <span class="slot">${icon(l.m)}</span>
       <div class="nm">${esc(l.n)}<small>${money(l.u)} l'unité · ${esc(l.o)}</small></div>
       <input type="number" min="1" max="${l.max}" value="${int(l.q)}" data-qty="${esc(l.id)}" aria-label="Quantité de ${esc(l.n)}">
+      <button class="cart-del" type="button" data-del="${esc(l.id)}" aria-label="Retirer ${esc(l.n)} du panier" title="Retirer">✕</button>
     </div>`).join("") : `<p class="hint">Ton panier est vide. Ajoute des items depuis <a href="/prix/">la liste des prix</a>.</p>`;
   $("#cartTotal").textContent = money(lines.reduce((a, l) => a + l.u * l.q, 0));
 }
@@ -1260,9 +1328,9 @@ function bind() {
     const t = e.target.closest("[data-copy],[data-add],[data-zone],[data-cat],[data-sort],.seg-btn");
     if (!t) return;
     if (t.dataset.copy) copy(t.dataset.copy.trim());
-    else if (t.dataset.add) addToCart(t.dataset.add);
+    else if (t.dataset.add) addToCart(t.dataset.add, t);
     else if (t.dataset.zone) openZone(+t.dataset.zone);
-    else if (t.dataset.cat !== undefined) { S.view.cat = t.dataset.cat; refreshList(); }
+    else if (t.dataset.cat !== undefined) { S.view.cat = t.dataset.cat; refreshList(); [...document.querySelectorAll("[data-cat]")].find(b => b.dataset.cat === S.view.cat)?.focus({ preventScroll: true }); }
     else if (t.dataset.sort) {
       document.querySelectorAll("[data-sort]").forEach(b => b.classList.toggle("on", b === t));
       S.view.sort = t.dataset.sort; renderShops();
@@ -1283,6 +1351,20 @@ function bind() {
     const l = S.cart[e.target.dataset.qty]; if (!l) return;
     const v = Math.max(1, Math.min(l.max || 1, Math.round(+e.target.value || 1)));
     l.q = v; e.target.value = v; saveCart(); renderCart();
+  });
+
+  $("#cartItems").addEventListener("click", async e => {
+    const b = e.target.closest("[data-del]"); if (!b || b.disabled) return;
+    b.disabled = true;
+    const ligne = b.closest(".cart-line"), rang = [...ligne.parentNode.children].indexOf(ligne);
+    if (!calme.matches) {
+      ligne.style.overflow = "hidden";
+      await ligne.animate([{ height: `${ligne.offsetHeight}px`, opacity: 1 }, { height: 0, marginBottom: "-8px", opacity: 0, transform: "translateX(24px)" }], { duration: 180, easing: "ease-in" }).finished.catch(() => {});
+    }
+    delete S.cart[b.dataset.del];
+    saveCart(); renderCart(); refreshCards();
+    const suite = $("#cartItems").querySelectorAll("[data-del]");
+    (suite[Math.min(rang, suite.length - 1)] || $("#cartClose")).focus();
   });
 
   $("#lbClose").addEventListener("click", () => $("#lightbox").close());

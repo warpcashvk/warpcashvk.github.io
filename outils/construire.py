@@ -11,7 +11,7 @@ import html
 import io
 import os
 
-VERSION = "59"
+VERSION = "60"
 SITE = "https://warpcashvk.github.io"
 TEX = "https://cdn.jsdelivr.net/gh/InventivetalentDev/minecraft-assets@1.21.1/assets/minecraft/textures/"
 ICI = os.path.dirname(os.path.abspath(__file__))
@@ -146,6 +146,8 @@ def head(p):
     out += f'<link rel="stylesheet" href="/css/polices.css?v={VERSION}">\n'
     out += f'<link rel="stylesheet" href="/css/style.css?v={VERSION}">\n'
     out += f'<script src="/js/theme.js?v={VERSION}"></script>\n'
+    # premier affichage après js/app.js : le fondu entre les pages montre la page déjà remplie
+    out += '<link rel="expect" href="#fin" blocking="render">\n'
     return out
 
 
@@ -238,7 +240,7 @@ def pied():
 def page(p):
     contenu = io.open(os.path.join(ICI, "pages", p["page"] + ".html"), encoding="utf-8").read().rstrip() + "\n"
     classe = f' class="{p["classe"]}"' if p.get("classe") else ""
-    scripts = f'<script src="/js/config.js?v={VERSION}"></script>\n<script src="/js/app.js?v={VERSION}"></script>\n'
+    scripts = f'<script src="/js/config.js?v={VERSION}"></script>\n<script src="/js/app.js?v={VERSION}"></script>\n<span id="fin" hidden></span>\n'
     if p.get("module"):
         scripts += f'<script type="module" src="/js/{p["module"]}.js?v={VERSION}"></script>\n'
     return ("<!doctype html>\n<html lang=\"fr\">\n<head>\n<!-- Page générée par outils/construire.py : modifier outils/pages/"
