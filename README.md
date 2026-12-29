@@ -76,6 +76,13 @@ Les navigateurs gardent les fichiers en cache. Après une modification de `css/`
 augmentez `VERSION` en haut de `outils/construire.py` puis relancez le script :
 tout le monde verra la nouvelle version tout de suite.
 
+## Meilleures ventes
+
+La page `/ventes/` (`js/ventes.js`) lit les ventes des shops en direct dans l'API. Pour l'hôtel des ventes,
+l'API ne donne que les 30 dernières minutes : `.github/workflows/ventes-hdv.yml` lance `outils/ventes_hdv.py`
+toutes les 10 minutes et garde 7 jours de ventes, sans pseudo, dans la branche `donnees`.
+Pour l'arrêter : onglet Actions du dépôt, « Ventes HDV », « Disable workflow ».
+
 ## Mentions légales et données
 
 La page `/mentions-legales/` (fichier `outils/pages/mentions.html`) contient les mentions légales

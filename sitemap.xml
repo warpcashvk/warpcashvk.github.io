@@ -5,6 +5,7 @@
   <url><loc>https://warpcashvk.github.io/prix/</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://warpcashvk.github.io/carte/</loc><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://warpcashvk.github.io/equipe/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://warpcashvk.github.io/ventes/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://warpcashvk.github.io/classements/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://warpcashvk.github.io/cabine/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://warpcashvk.github.io/couleurs/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>

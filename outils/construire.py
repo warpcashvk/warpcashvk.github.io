@@ -11,7 +11,7 @@ import html
 import io
 import os
 
-VERSION = "60"
+VERSION = "61"
 SITE = "https://warpcashvk.github.io"
 TEX = "https://cdn.jsdelivr.net/gh/InventivetalentDev/minecraft-assets@1.21.1/assets/minecraft/textures/"
 ICI = os.path.dirname(os.path.abspath(__file__))
@@ -28,6 +28,7 @@ GROUPES = [
         ("guide", "/guide/", "Guide", "item/book", "Venir, acheter et vendre"),
     ]),
     ("serveur", "Outils serveur", [
+        ("ventes", "/ventes/", "Meilleures ventes", "item/diamond", "Le top des shops et de l'AH"),
         ("classements", "/classements/", "Classements", "item/totem_of_undying", "Les tops de VikingCraft"),
         ("cabine", "/cabine/", "Cabine d'essayage", "item/armor_stand", "Armures et armes du serveur en 3D"),
         ("couleurs", "/couleurs/", "Codes couleurs", "item/red_dye", "Colore tes armor stands et ta guilde"),
@@ -46,6 +47,8 @@ PAGES = [
          desc="Les coordonnées X Y Z de tous les shops de GambaleSempai et shadowyahit sur VikingCraft FR, rangées par secteur, avec prix et stock."),
     dict(page="equipe", dossier="equipe", titre="L'équipe du warp Cash – GambaleSempai et shadowyahit",
          desc="GambaleSempai et shadowyahit, les fondateurs du warp Cash sur VikingCraft FR : qui est en ligne et comment les contacter sur Discord."),
+    dict(page="ventes", dossier="ventes", module="ventes", titre="Meilleures ventes VikingCraft – shops et hôtel des ventes",
+         desc="Les objets les plus vendus en ce moment sur VikingCraft FR, dans les shops des joueurs et à l'hôtel des ventes (AH), sur 24 heures et 7 jours."),
     dict(page="classements", dossier="classements", titre="Classements VikingCraft FR – le top 100 de chaque classement",
          desc="Le top 100 de tous les classements publics de VikingCraft FR (fortune, niveau, mini-jeux, collections…), avec les places de GambaleSempai et shadowyahit."),
     dict(page="cabine", dossier="cabine", module="cabine", titre="Cabine d'essayage VikingCraft – essaie les armures du serveur en 3D",
@@ -64,7 +67,7 @@ CSP = ("default-src 'self'; script-src 'self'; "
        "style-src 'self' 'unsafe-inline'; "
        "font-src 'self'; "
        "img-src 'self' data: https://cdn.jsdelivr.net https://mc-heads.net; "
-       "connect-src 'self' https://api.vikingcraft.fr https://api.github.com; "
+       "connect-src 'self' https://api.vikingcraft.fr https://api.github.com https://raw.githubusercontent.com; "
        "object-src 'none'; base-uri 'self'; form-action 'self'")
 
 

@@ -1,0 +1,36 @@
+# Relève les ventes de l'hôtel des ventes pour la page /ventes/.
+# Le résultat va dans la branche « donnees » (un seul commit, remplacé à chaque fois) :
+# la branche main et le site publié ne sont jamais touchés.
+name: Ventes HDV
+on:
+  schedule:
+    - cron: "3,13,23,33,43,53 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: ventes-hdv
+jobs:
+  releve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - name: Relever et publier
+        run: |
+          set -e
+          mkdir /tmp/d && cd /tmp/d && git init -q -b donnees
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # l'absence de branche est normale au premier passage ; toute autre panne doit arrêter
+          # le relevé, sinon l'historique serait remplacé par un fichier presque vide
+          existe=$(git -C "$GITHUB_WORKSPACE" ls-remote --heads origin donnees)
+          if [ -n "$existe" ]; then
+            git -C "$GITHUB_WORKSPACE" fetch -q --depth 1 origin donnees
+            git -C "$GITHUB_WORKSPACE" show FETCH_HEAD:ventes-hdv.json > ventes-hdv.json
+            cp ventes-hdv.json /tmp/avant.json
+          fi
+          python3 "$GITHUB_WORKSPACE/outils/ventes_hdv.py" ventes-hdv.json
+          if [ -f /tmp/avant.json ] && cmp -s ventes-hdv.json /tmp/avant.json; then exit 0; fi
+          git add ventes-hdv.json && git commit -qm "Ventes HDV"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" donnees

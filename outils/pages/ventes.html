@@ -1,0 +1,32 @@
+  <section class="section page-tete">
+    <div class="wrap">
+      <p class="over">Tout le serveur</p>
+      <h1 class="h2">Ce qui se vend le mieux</h1>
+      <p class="lead">Les objets les plus vendus en ce moment sur VikingCraft, dans les shops des joueurs et à l'hôtel des ventes (AH). <span class="muted" id="vtMaj"></span></p>
+
+      <div class="toolbar panel" id="vtOutils">
+        <div class="seg" role="group" aria-label="Période">
+          <button class="seg-btn on" data-vt-periode="24h" aria-pressed="true" type="button">24 heures</button>
+          <button class="seg-btn" data-vt-periode="7j" aria-pressed="false" type="button">7 jours</button>
+        </div>
+        <div class="sorts" role="group" aria-label="Classer par">
+          <button class="chip on" type="button" data-vt-tri="ventes" aria-pressed="true">Nombre de ventes</button>
+          <button class="chip" type="button" data-vt-tri="qte" aria-pressed="false">Quantité</button>
+          <button class="chip" type="button" data-vt-tri="argent" aria-pressed="false">Argent</button>
+        </div>
+      </div>
+
+      <div class="vt-grille">
+        <section class="vt-bloc" aria-labelledby="vtTitreShops">
+          <div class="vt-tete"><h2 id="vtTitreShops">Dans les shops</h2><p id="vtInfoShops"></p></div>
+          <div id="vtShops"><p class="loading">Chargement des ventes…</p></div>
+        </section>
+        <section class="vt-bloc" aria-labelledby="vtTitreHdv">
+          <div class="vt-tete"><h2 id="vtTitreHdv">À l'hôtel des ventes</h2><p id="vtInfoHdv"></p></div>
+          <div id="vtHdv"><p class="loading">Chargement des ventes…</p></div>
+        </section>
+      </div>
+
+      <p class="hint">Une vente = un achat ou un rachat, peu importe la quantité. Pour les shops, l'API ne donne pas le nom des objets spéciaux (livres enchantés, potions…) : ceux qu'on ne peut pas reconnaître sont regroupés.</p>
+    </div>
+  </section>

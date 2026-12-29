@@ -1349,7 +1349,7 @@ function bindMenu() {
 // ---------- Événements ----------
 function bind() {
   document.addEventListener("click", e => {
-    const t = e.target.closest("[data-copy],[data-add],[data-zone],[data-cat],[data-sort],.seg-btn");
+    const t = e.target.closest("[data-copy],[data-add],[data-zone],[data-cat],[data-sort],.seg-btn[data-mode]");
     if (!t) return;
     if (t.dataset.copy) copy(t.dataset.copy.trim());
     else if (t.dataset.add) addToCart(t.dataset.add, t);
@@ -1410,7 +1410,7 @@ function bind() {
 
 // ---------- Démarrage ----------
 // Outils partagés avec les modules de page (js/accueil.js)
-const WC = window.WC = { shops: null, shopCard, money, unit, icon, esc, num, copy, toast, skins };
+const WC = window.WC = { shops: null, api, isOurs, shopCard, money, unit, icon, esc, num, copy, toast, skins };
 S.cart = loadCart();
 // /prix/?q=sucre : recherche déjà remplie (lien depuis la recherche de l'accueil)
 {
