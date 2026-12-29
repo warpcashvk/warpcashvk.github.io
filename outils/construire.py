@@ -120,14 +120,14 @@ def head(p):
             f'<meta property="og:title" content="{t}">',
             f'<meta property="og:description" content="{d}">',
             f'<meta property="og:url" content="{url}">',
-            f'<meta property="og:image" content="{SITE}/img/og.jpg">',
+            f'<meta property="og:image" content="{SITE}/img/og.jpg?v=2">',
             '<meta property="og:image:width" content="1200">',
             '<meta property="og:image:height" content="630">',
             '<meta property="og:image:alt" content="Warp Cash sur VikingCraft FR : /warp cash">',
             '<meta name="twitter:card" content="summary_large_image">',
             f'<meta name="twitter:title" content="{t}">',
             f'<meta name="twitter:description" content="{d}">',
-            f'<meta name="twitter:image" content="{SITE}/img/og.jpg">',
+            f'<meta name="twitter:image" content="{SITE}/img/og.jpg?v=2">',
         ]
     lignes += ['<meta name="color-scheme" content="light dark">',
                '<meta name="theme-color" content="#f4f6f9">']
