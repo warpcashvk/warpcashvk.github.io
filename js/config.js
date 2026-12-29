@@ -87,6 +87,16 @@ window.CONFIG = {
   // Descriptions provisoires écrites d'après les screenshots — à corriger au fur et à mesure.
   zones: [
     {
+      image: "img/zones/palais.webp",
+      titre: "Le palais",
+      texte: "L'arrivée au Warp Cash : l'allée, les jardins et la grande façade CASH aux toits rouges.",
+    },
+    {
+      image: "img/zones/cour.webp",
+      titre: "La cour intérieure",
+      texte: "Un grand arbre en fleurs au cœur du palais, entouré de lanternes et de jardins.",
+    },
+    {
       image: "img/zones/hall.webp",
       titre: "Le hall CASH!",
       texte: "L'entrée principale : tapis rouge, grandes verrières et le panneau CASH! en lampes. Toutes les zones partent d'ici.",
