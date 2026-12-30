@@ -63,12 +63,12 @@ window.CONFIG = {
   // Pseudos EXACTS tels que l'API les connaît. Tous leurs shops sont affichés.
   // Le « grade » affiché est le niveau serveur renvoyé par l'API.
   // Le skin affiché est celui du compte Minecraft, relu en direct : il suit tout seul un changement de skin.
-  // compte : le pseudo du compte Minecraft, majuscules comprises (mc-heads.net garde parfois un vieux
-  //          skin par défaut pour une autre orthographe). Sans lui, on prend « pseudo ».
+  // uuid : identifiant du compte Minecraft (ne change jamais, même si le pseudo change). Toutes les heures
+  //        environ, .github/workflows/skins.yml copie le skin depuis Mojang dans la branche « skins ».
   // skin   : fichier PNG (64×64) dans img/skins/, affiché seulement si le skin en direct est indisponible.
   fondateurs: [
-    { pseudo: "GambaleSempai", compte: "GambaleSempai", role: "Fondateur", skin: "img/skins/GambaleSempai.png" },
-    { pseudo: "shadowyahit", compte: "Shadowyahit", role: "Fondateur", skin: "img/skins/shadowyahit.png?v=2" },   // skin C.C. (minecraftskins.com, mrjerkthatsnake4)
+    { pseudo: "GambaleSempai", uuid: "a73e3efabca64ad289a7d79e5025a88d", role: "Fondateur", skin: "img/skins/GambaleSempai.png" },
+    { pseudo: "shadowyahit", uuid: "75c0e792da82473facf6ac355fc5a2ac", role: "Fondateur", skin: "img/skins/shadowyahit.png?v=2" },   // skin C.C. (minecraftskins.com, mrjerkthatsnake4)
   ],
 
   // Lien d'invitation Discord. Laisser vide ("") pour cacher le bouton.

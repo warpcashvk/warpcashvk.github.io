@@ -109,17 +109,8 @@ function drawSkin(img) {
   hx.drawImage(src, 40, 8, 8, 8, 0, 0, 8 * S, 8 * S);
   return { body: b.toDataURL(), head: h.toDataURL() };
 }
-// Skin du compte en direct (mc-heads.net), sinon null : le fichier de img/skins/ sert alors de secours.
-// mc-heads renvoie le skin par défaut quand il ne trouve pas le compte : on le reconnaît à son empreinte.
-const SKIN_DEFAUT = 3477703952;
-function empreinte(img) {
-  const c = document.createElement("canvas"); c.width = img.width; c.height = img.height;
-  const x = c.getContext("2d"); x.drawImage(img, 0, 0);
-  const d = x.getImageData(0, 0, c.width, c.height).data;
-  let s = 0;
-  for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 127) s = (s * 31 + (d[i] >> 3) * 1024 + (d[i + 1] >> 3) * 32 + (d[i + 2] >> 3)) >>> 0;
-  return s;
-}
+// Skin du compte, copié depuis Mojang dans la branche « skins » du dépôt (outils/skins.py), sinon null :
+// le fichier de img/skins/ sert alors de secours.
 const chargeImg = (src, distant) => new Promise(ok => {
   const i = new Image();
   if (distant) i.crossOrigin = "anonymous";
@@ -128,7 +119,7 @@ const chargeImg = (src, distant) => new Promise(ok => {
 });
 const skins = {};   // pseudo en minuscules → { direct, secours } : deux promesses d'image (ou null)
 function loadSkins() {
-  const tranche = Math.floor(Date.now() / 216e5);   // nouvelle adresse toutes les 6 h : pas de vieux skin gardé en cache
+  const tranche = Math.floor(Date.now() / 6e5);   // nouvelle adresse toutes les 10 min : pas de vieux skin gardé en cache
   for (const f of C.fondateurs) {
     const k = f.pseudo.toLowerCase();
     let enDirect = false;
@@ -138,8 +129,7 @@ function loadSkins() {
       document.querySelectorAll("img[data-body]").forEach(i => { if (i.dataset.body === k) i.src = s.body; });
     };
     const secours = f.skin ? chargeImg(asset(f.skin)) : Promise.resolve(null);
-    const direct = chargeImg(`https://mc-heads.net/skin/${encodeURIComponent(f.compte || f.pseudo)}?t=${tranche}`, true)
-      .then(img => { try { return img && empreinte(img) !== SKIN_DEFAUT ? img : null; } catch { return null; } });
+    const direct = chargeImg(`https://raw.githubusercontent.com/${C.github.depot}/skins/${encodeURIComponent(k)}.png?t=${tranche}`, true);
     secours.then(img => { if (img && !enDirect) pose(img); });
     direct.then(img => { if (img) { enDirect = true; pose(img); } });
     skins[k] = { direct, secours };

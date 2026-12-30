@@ -11,7 +11,7 @@ import html
 import io
 import os
 
-VERSION = "62"
+VERSION = "63"
 SITE = "https://warpcashvk.github.io"
 TEX = "https://cdn.jsdelivr.net/gh/InventivetalentDev/minecraft-assets@1.21.1/assets/minecraft/textures/"
 ICI = os.path.dirname(os.path.abspath(__file__))
@@ -66,7 +66,7 @@ PAGES = [
 CSP = ("default-src 'self'; script-src 'self'; "
        "style-src 'self' 'unsafe-inline'; "
        "font-src 'self'; "
-       "img-src 'self' data: https://cdn.jsdelivr.net https://mc-heads.net; "
+       "img-src 'self' data: https://cdn.jsdelivr.net https://mc-heads.net https://raw.githubusercontent.com; "
        "connect-src 'self' https://api.vikingcraft.fr https://api.github.com https://raw.githubusercontent.com; "
        "object-src 'none'; base-uri 'self'; form-action 'self'")
 

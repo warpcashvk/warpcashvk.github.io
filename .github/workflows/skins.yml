@@ -1,0 +1,40 @@
+# Copie les skins des deux fondateurs depuis Mojang pour l'accueil et la page Équipe.
+# Le résultat va dans la branche « skins » (un seul commit, remplacé quand un skin change) :
+# la branche main et le site publié ne sont jamais touchés.
+name: Skins
+on:
+  schedule:
+    - cron: "17 * * * *"
+  push:
+    branches: [main]
+    paths: [outils/skins.py, .github/workflows/skins.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: skins
+jobs:
+  copie:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - name: Copier et publier
+        run: |
+          set -e
+          mkdir /tmp/s && cd /tmp/s && git init -q -b skins
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          existe=$(git -C "$GITHUB_WORKSPACE" ls-remote --heads origin skins)
+          if [ -n "$existe" ]; then
+            git -C "$GITHUB_WORKSPACE" fetch -q --depth 1 origin skins
+            git -C "$GITHUB_WORKSPACE" archive FETCH_HEAD | tar x
+          fi
+          avant=$(sha256sum -- *.png 2>/dev/null || true)
+          rate=0; python3 "$GITHUB_WORKSPACE/outils/skins.py" . || rate=1
+          apres=$(sha256sum -- *.png 2>/dev/null || true)
+          if [ "$avant" != "$apres" ]; then
+            git add -- *.png && git commit -qm "Skins des fondateurs"
+            git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" skins
+          fi
+          exit $rate
