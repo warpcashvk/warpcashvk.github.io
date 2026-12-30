@@ -218,10 +218,11 @@ html[data-mode="sombre"] .nav-lien.on .nav-txt small { color: var(--vert); }
   .nav-grp.ici:not(.nav-plat) .nav-btn { color: var(--ink-text); background: var(--ink); }
   .nav-plat + .nav-grp { margin-left: 6px; padding-left: 10px; border-left: 1px solid var(--line); }
 }
-@media (min-width: 861px) and (max-width: 1180px) {
+@media (min-width: 861px) and (max-width: 1310px) {
   .nav-plat .nav-ico { display: none; }
   .nav-plat .nav-lien { padding: 8px 11px; }
 }
+@media (min-width: 861px) and (max-width: 910px) { .nav-plat .nav-lien { padding: 8px 7px; } }
 .bar-actions { display: flex; align-items: center; gap: 6px; flex: none; }
 .icon-btn {
   display: grid; place-items: center; width: 40px; height: 40px; padding: 0; flex: none;
@@ -1192,8 +1193,8 @@ kbd { font: 700 13px var(--mono); padding: 1px 7px; border-radius: 6px; backgrou
   .nav-plat + .nav-grp.ouvert .nav-panneau { transform: none; }
 }
 /* écrans moyens : on gagne de la place pour que tout tienne sur une ligne */
-@media (min-width: 861px) and (max-width: 1180px) { .cart-label { display: none; } .cart-toggle { padding: 6px 6px 6px 10px; } }
-@media (min-width: 861px) and (max-width: 1000px) { .brand-name { display: none; } .topbar { gap: 8px; } }
+@media (min-width: 861px) and (max-width: 1310px) { .cart-label { display: none; } .cart-toggle { padding: 6px 6px 6px 10px; } }
+@media (min-width: 861px) and (max-width: 1060px) { .brand-name { display: none; } .topbar { gap: 8px; } }
 /* ---------- Classements : le vrai top 100 ---------- */
 button.fort { font: inherit; text-align: left; color: inherit; cursor: pointer; transition: transform .15s, box-shadow .15s; }
 button.fort:hover { transform: translateY(-2px); }

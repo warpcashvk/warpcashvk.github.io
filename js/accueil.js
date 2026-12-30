@@ -5,7 +5,7 @@
 //  - visite guidée sur rails (étapes dans js/config.js → visite)
 //  Les shops viennent de js/app.js (window.WC.shops + événement « wc:shops »).
 // =====================================================================
-import { lanceMaquette } from "./maquette.js?v=61";
+import { lanceMaquette } from "./maquette.js?v=62";
 
 const C = window.CONFIG;
 const WC = window.WC;
@@ -53,7 +53,7 @@ lanceMaquette(scene, {
   scene.classList.add("pret");
   charge.classList.add("fini");
   if (WC.shops) recoit(WC.shops);
-  import("./bonshommes.js?v=61").then(b => b.lanceBonshommes($("#hero"))).catch(e => console.error(e));
+  import("./bonshommes.js?v=62").then(b => b.lanceBonshommes($("#hero"))).catch(e => console.error(e));
 }).catch(e => {
   console.error(e);
   charge.textContent = "3D indisponible sur cet appareil";
