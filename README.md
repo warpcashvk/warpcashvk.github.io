@@ -35,7 +35,7 @@ Tout se passe dans `js/config.js` :
 Le site change de thème tout seul, chaque année (fichier `js/theme.js`) :
 
 - **Halloween** du 1er au 31 octobre : orange et violet, citrouilles, toiles d'araignée, chauves-souris ;
-- **Noël** du 1er novembre au 1er janvier inclus : rouge et vert, neige qui tombe, guirlande, lanternes ;
+- **Noël** du 1er novembre au 31 décembre inclus : rouge et vert, neige qui tombe, guirlande, lanternes ;
 - le reste de l'année : thème classique.
 
 Les visiteurs peuvent couper le thème avec le bouton 🎃 / 🎄 en bas à gauche (coupé seulement tant que l'onglet reste ouvert).

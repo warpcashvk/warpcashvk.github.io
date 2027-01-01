@@ -1,7 +1,7 @@
 // =====================================================================
 //  Thèmes de saison, chaque année :
 //    Halloween : du 1er au 31 octobre
-//    Noël      : du 1er novembre au 1er janvier inclus
+//    Noël      : du 1er novembre au 31 décembre inclus
 //  Le reste du temps, thème classique. Les visiteurs peuvent couper le thème
 //  avec le petit bouton en bas à gauche (retenu jusqu'à la saison suivante).
 //  Pour tester : ajouter ?theme=halloween, ?theme=noel ou ?theme=classique à l'adresse.
@@ -59,7 +59,6 @@ function season(d) {
   const m = d.getMonth();
   if (m === 9) return { id: "halloween", an: d.getFullYear() };
   if (m === 10 || m === 11) return { id: "noel", an: d.getFullYear() };
-  if (m === 0 && d.getDate() === 1) return { id: "noel", an: d.getFullYear() - 1 };
   return null;
 }
 
