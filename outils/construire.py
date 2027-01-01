@@ -11,7 +11,7 @@ import html
 import io
 import os
 
-VERSION = "64"
+VERSION = "65"
 SITE = "https://warpcashvk.github.io"
 TEX = "https://cdn.jsdelivr.net/gh/InventivetalentDev/minecraft-assets@1.21.1/assets/minecraft/textures/"
 ICI = os.path.dirname(os.path.abspath(__file__))
@@ -20,7 +20,7 @@ RACINE = os.path.dirname(ICI)
 # menu en deux catégories : (clé, titre, [(page, lien, nom, icône Minecraft, phrase), …])
 GROUPES = [
     ("warp", "Le warp", [
-        ("accueil", "/", "Accueil", "item/emerald", "Le warp en 3D, shop par shop"),
+        ("accueil", "/", "Accueil", "block/gold_block", "Le warp en 3D, shop par shop"),
         ("zones", "/zones/", "Zones", "item/map", "La visite du warp en images"),
         ("prix", "/prix/", "Prix", "item/gold_ingot", "Nos prix en direct, comparés"),
         ("carte", "/carte/", "Coordonnées", "item/compass_00", "Les X Y Z de chaque shop"),
@@ -89,7 +89,7 @@ JSON_LD = """<script type="application/ld+json">
       "@id": "https://warpcashvk.github.io/#org",
       "name": "Warp Cash",
       "url": "https://warpcashvk.github.io/",
-      "logo": "https://warpcashvk.github.io/img/icones/emeraude-512.png",
+      "logo": "https://warpcashvk.github.io/img/icones/piece-512.png",
       "founder": [
         { "@type": "Person", "name": "GambaleSempai" },
         { "@type": "Person", "name": "shadowyahit" }
@@ -123,14 +123,14 @@ def head(p):
             f'<meta property="og:title" content="{t}">',
             f'<meta property="og:description" content="{d}">',
             f'<meta property="og:url" content="{url}">',
-            f'<meta property="og:image" content="{SITE}/img/og.jpg?v=2">',
+            f'<meta property="og:image" content="{SITE}/img/og.jpg?v=3">',
             '<meta property="og:image:width" content="1200">',
             '<meta property="og:image:height" content="630">',
             '<meta property="og:image:alt" content="Warp Cash sur VikingCraft FR : /warp cash">',
             '<meta name="twitter:card" content="summary_large_image">',
             f'<meta name="twitter:title" content="{t}">',
             f'<meta name="twitter:description" content="{d}">',
-            f'<meta name="twitter:image" content="{SITE}/img/og.jpg?v=2">',
+            f'<meta name="twitter:image" content="{SITE}/img/og.jpg?v=3">',
         ]
     lignes += ['<meta name="color-scheme" content="light dark">',
                '<meta name="theme-color" content="#f4f6f9">']
@@ -139,7 +139,7 @@ def head(p):
         out += JSON_LD
     # Icône hébergée sur le site, carrée et multiple de 48 px : sinon Google affiche un globe gris
     out += ('<link rel="icon" href="/favicon.ico" sizes="48x48">\n'
-            '<link rel="icon" type="image/png" sizes="192x192" href="/img/icones/emeraude-192.png">\n'
+            '<link rel="icon" type="image/png" sizes="192x192" href="/img/icones/piece-192.png">\n'
             '<link rel="apple-touch-icon" href="/img/icones/apple-touch-icon.png">\n')
     # Polices hébergées sur le site : aucun appel à Google Fonts (RGPD)
     out += '<link rel="preload" href="/polices/inter-latin.woff2" as="font" type="font/woff2" crossorigin>\n'
@@ -177,7 +177,7 @@ def entete(p):
     return f"""<a class="skip" href="#main">Aller au contenu</a>
 <header class="topbar" id="topbar">
   <a class="brand" href="/" aria-label="Warp Cash, accueil">
-    <span class="medal"><img src="{TEX}item/emerald.png" alt="" width="20" height="20"></span>
+    <span class="medal"><img src="/img/icones/piece-96.png" alt="" width="36" height="36"></span>
     <span class="brand-name">Warp Cash</span>
   </a>
   <nav class="nav" id="nav" aria-label="Menu">
@@ -205,7 +205,7 @@ def pied():
         f'  <p class="footer-nav"><span>{titre}</span> ' + " · ".join(f'<a href="{u}">{html.escape(n)}</a>' for k, u, n, _, _ in items) + "</p>"
         for _, titre, items in GROUPES)
     return f"""<footer class="footer">
-  <p class="footer-brand"><span class="medal"><img src="{TEX}item/emerald.png" alt="" width="20" height="20"></span> Warp Cash</p>
+  <p class="footer-brand"><span class="medal"><img src="/img/icones/piece-96.png" alt="" width="36" height="36"></span> Warp Cash</p>
 {liens}
   <p>Site de joueurs fait par et pour le warp Cash · non affilié à VikingCraft · données <a href="https://api.vikingcraft.fr" target="_blank" rel="noopener">api.vikingcraft.fr</a></p>
   <p class="muted">Site non officiel Minecraft, ni approuvé par Mojang ou Microsoft, ni associé à eux. Minecraft et ses textures © Mojang AB.</p>

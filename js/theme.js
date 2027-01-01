@@ -19,7 +19,7 @@ function pose() {
   const m = mode();
   root.dataset.mode = m;
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta && !root.dataset.theme) meta.content = m === "sombre" ? "#070b14" : "#f4f6f9";
+  if (meta && !root.dataset.theme) meta.content = m === "sombre" ? "#070c20" : "#f4f6f9";
   const b = document.getElementById("modeBtn");
   if (b) {
     const t = m === "sombre" ? "Passer en mode clair" : "Passer en mode sombre";
@@ -89,7 +89,7 @@ function apply(on) {
   const logo = document.querySelector(".brand img");
   if (logo) { saved.logo ??= logo.src; logo.src = on ? TEX + S.logo + ".png" : saved.logo; }
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.content = on ? S.couleur : root.dataset.mode === "sombre" ? "#070b14" : "#f4f6f9";
+  if (meta) meta.content = on ? S.couleur : root.dataset.mode === "sombre" ? "#070c20" : "#f4f6f9";
   const btn = document.querySelector(".season-toggle");
   if (btn) {
     btn.classList.toggle("off", !on);

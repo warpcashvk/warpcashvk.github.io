@@ -7,7 +7,7 @@
 import * as THREE from "./vendor/three.module.min.js";
 
 const BASE = new URL("../maquette/", import.meta.url).href;
-const VMAQ = "?v=64"; // mis à jour par outils/construire.py : force le rechargement des fichiers de la maquette
+const VMAQ = "?v=65"; // mis à jour par outils/construire.py : force le rechargement des fichiers de la maquette
 const mobile = matchMedia("(pointer: coarse)").matches || Math.min(screen.width, screen.height) < 600;
 const reduit = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -122,7 +122,7 @@ export async function lanceMaquette(conteneur, opts = {}) {
 
   let info = null, taille = [1, 1, 1];
   await new Promise((ok, ko) => {
-    const w = new Worker(new URL("./maquette-worker.js?v=64", import.meta.url));
+    const w = new Worker(new URL("./maquette-worker.js?v=65", import.meta.url));
     w.onmessage = ({ data: d }) => {
       if (d.erreur) { ko(new Error(d.erreur)); w.terminate(); return; }
       if (d.info) { info = d.info; taille = d.taille; return; }
